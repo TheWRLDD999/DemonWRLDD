@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,22 +6,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#10091c">
 <title>DEMON WRLDD | WRLDD Studios</title>
-
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
-
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08060d;color:white;font-family:Inter,Arial,sans-serif}
 button{font-family:inherit;cursor:pointer}
 #game{position:fixed;inset:0}
 canvas{display:block}
 .hidden{display:none!important}
-
-.screen{
- position:fixed;inset:0;z-index:10;display:flex;align-items:center;
- justify-content:center;background:radial-gradient(ellipse at center,#241333 0%,#10091c 55%,#07050b 100%);
-}
-.panel{width:min(600px,92vw);padding:35px;border:1px solid #75439a66;border-radius:20px;background:#100b1beF;box-shadow:0 0 70px #6b27a522}
+.screen{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#241333 0%,#10091c 55%,#07050b 100%)}
+.panel{width:min(600px,92vw);padding:35px;border:1px solid #75439a66;border-radius:20px;background:#100b1bef;box-shadow:0 0 70px #6b27a522}
 .logo{font-family:Orbitron,sans-serif;font-size:clamp(36px,8vw,66px);font-weight:900;letter-spacing:3px;color:#d7b2ff;text-shadow:0 0 25px #a34dff88;text-align:center}
 .subtitle{text-align:center;color:#a995bd;letter-spacing:5px;font-size:10px;margin-top:8px}
 .description{text-align:center;color:#b8a9c8;font-size:13px;line-height:1.7;margin:25px 0}
@@ -33,7 +28,6 @@ h2{font-family:Orbitron,sans-serif;letter-spacing:2px;color:#d8b5ff;font-size:20
 .setting{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #ffffff12;color:#cbbbdc;font-size:13px}
 input[type=range]{width:130px;accent-color:#b47aff}
 select{background:#21142e;color:white;border:1px solid #67458a;padding:8px;border-radius:6px}
-
 #hud{position:fixed;inset:0;z-index:4;pointer-events:none}
 #crosshair{position:absolute;left:50%;top:50%;width:5px;height:5px;background:#fff;border-radius:50%;box-shadow:0 0 7px white;transform:translate(-50%,-50%)}
 #stats{position:absolute;top:20px;left:20px;background:#0b0719c9;border:1px solid #75439a66;padding:13px 16px;border-radius:10px;font-size:12px;line-height:1.8;min-width:155px}
@@ -60,16 +54,10 @@ select{background:#21142e;color:white;border:1px solid #67458a;padding:8px;borde
 .mobileBtn{width:52px;height:52px;border-radius:50%;border:1px solid #b17bdf88;background:#160d25bb;color:white;font-weight:900}
 @media(max-width:700px){#mobileControls{display:flex}#controls{display:none}#stats{font-size:10px;top:8px;left:8px;padding:8px}#floorLabel{top:8px;right:8px}#noiseMeter{bottom:8px;left:8px}}
 </style>
-
 <script type="importmap">
-{
- "imports":{
-  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
- }
-}
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
 </script>
 </head>
-
 <body>
 <div id="game"></div>
 <div id="glitch"></div>
@@ -111,13 +99,8 @@ select{background:#21142e;color:white;border:1px solid #67458a;padding:8px;borde
  <div class="panel">
   <h2>HOW TO PLAY</h2>
   <div class="description" style="text-align:left">
-   <b>W A S D</b> — Move<br>
-   <b>MOUSE</b> — Look around<br>
-   <b>E</b> — Interact, open doors, search and hide<br>
-   <b>F</b> — Toggle flashlight<br>
-   <b>SHIFT</b> — Run<br>
-   <b>ESC</b> — Pause<br><br>
-   Find four keys and discover the exit code. Listen for footsteps. Avoid making unnecessary noise. Beds and certain hiding places can help you stay out of sight.
+   <b>W A S D</b> — Move<br><b>MOUSE</b> — Look around<br><b>E</b> — Interact, open doors, search and hide<br><b>F</b> — Toggle flashlight<br><b>SHIFT</b> — Run<br><b>ESC</b> — Pause<br><br>
+   Find four keys and discover the exit code. You can enter the code whenever you find it, even before collecting the keys. You need both the entered code and all four keys to escape.
   </div>
   <button class="mainButton" id="howBack">BACK</button>
  </div>
@@ -177,58 +160,24 @@ select{background:#21142e;color:white;border:1px solid #67458a;padding:8px;borde
 
 <script type="module">
 import * as THREE from "three";
-
 const $=id=>document.getElementById(id);
 const game=$("game");
 
 let scene,camera,renderer,clock;
 let flashlight,beam,ambient,hemi,directional;
 let running=false,paused=false,gameStarted=false;
-let worldBuilt=false;
-let floorLevel=0;
-let lives=3,keysFound=0,hasCode=false,codeValue="";
-let playerHidden=false,hiddenBed=null;
-let flashlightOn=false;
-let brightness=.6;
-let noise=0;
-let lastNoise=0;
-let lastWarning=0;
-let lastFloorAlert=0;
-let lastProximity=0;
-let catchLock=false;
-let scareLock=false;
-let audioCtx=null;
-let masterGain=null;
-let lastFootstep=0;
-let lastDemonSound=0;
-let lastDemonMove=0;
-let currentTarget=null;
-let gameMode="normal";
-let drawerScares=4;
-let scareDrawers=[];
-let keys=[];
-let interactables=[];
-let colliders=[];
-let furniture=[];
-let doors=[];
-let rooms=[];
-let roamPoints=[];
-let objectMeshes=[];
-let pressed={};
-let mouseSensitivity=.002;
-let yaw=0,pitch=0;
-let playerVelocity=new THREE.Vector3();
-let demon, demonEyes=[];
-let demonFloor=0;
-let demonAlert=false;
-let demonTarget=null;
-let demonRoamIndex=0;
-let demonState="roaming";
-let demonLastSeen=0;
-let demonLastNoise=0;
-let playerPosition=new THREE.Vector3(0,1.7,14);
+let worldBuilt=false,floorLevel=0;
+let lives=3,keysFound=0,hasCode=false,codeAccepted=false,codeValue="";
+let codeNote=null;
+let playerHidden=false,hiddenBed=null,flashlightOn=false;
+let brightness=.6,noise=0,lastNoise=0,lastWarning=0,lastFloorAlert=0,lastProximity=0;
+let catchLock=false,scareLock=false,audioCtx=null,masterGain=null;
+let lastFootstep=0,lastDemonSound=0,currentTarget=null,gameMode="normal";
+let keys=[],interactables=[],colliders=[],furniture=[],doors=[],roamPoints=[],objectMeshes=[],roomLights=[];
+let pressed={},mouseSensitivity=.002,yaw=0,pitch=0;
+let demon,demonEyes=[],demonTarget=null,demonRoamIndex=0,demonState="roaming";
+let demonLastSeen=0,demonLastNoise=0,playerPosition=new THREE.Vector3(0,1.7,17);
 let gameTime=0;
-let previousFrame=0;
 
 const WORLD={width:60,depth:48,roomW:15,roomD:12,levels:2,height:5.2};
 const PLAYER_RADIUS=.42;
@@ -282,7 +231,7 @@ function warning(message,time=2400){
 function updateHUD(){
  $("lives").textContent=lives;
  $("keys").textContent=keysFound+" / 4";
- $("codeStatus").textContent=hasCode?"FOUND":"UNKNOWN";
+ $("codeStatus").textContent=codeAccepted?"ENTERED":hasCode?"FOUND":"UNKNOWN";
  $("status").textContent=playerHidden?"HIDING":demonState==="chasing"?"HUNTED":"EXPLORING";
  $("floorLabel").textContent=floorLevel===0?"GROUND FLOOR":"SECOND FLOOR";
  $("noiseFill").style.width=Math.min(100,noise*100)+"%";
@@ -309,7 +258,6 @@ function addLight(x,y,z,color,intensity,distance){
  const l=new THREE.PointLight(color,intensity,distance,2);
  l.position.set(x,y,z);scene.add(l);roomLights.push(l);return l;
 }
-let roomLights=[];
 function addWall(x,z,w,d,y=2.6,level=0){
  return addBox(x,level*WORLD.height+y,z,w,5.2,d,makeMat(0x282330),true);
 }
@@ -321,17 +269,15 @@ function addFloor(level){
  ceiling.rotation.x=Math.PI/2;ceiling.position.set(0,y+5.2,0);scene.add(ceiling);
 }
 function addWallRun(x1,z1,x2,z2,level,gap=0,gapCenter=0){
- const y=level*WORLD.height+2.6;
  if(Math.abs(x2-x1)>Math.abs(z2-z1)){
-  const length=Math.abs(x2-x1),mid=(x1+x2)/2;
-  if(!gap){addWall(mid,(z1+z2)/2,length,.35,2.6,level);return}
-  const left=gapCenter-gap/2,right=gapCenter+gap/2;
-  const start=Math.min(x1,x2),end=Math.max(x1,x2);
-  if(left>start)addWall((start+left)/2,z1,left-start,.35,2.6,level);
-  if(right<end)addWall((right+end)/2,z1,end-right,.35,2.6,level);
+  const length=Math.abs(x2-x1),start=Math.min(x1,x2),end=Math.max(x1,x2);
+  if(!gap){addWall((x1+x2)/2,z1,length,.35,2.6,level);return}
+  const a=gapCenter-gap/2,b=gapCenter+gap/2;
+  if(a>start)addWall((start+a)/2,z1,a-start,.35,2.6,level);
+  if(b<end)addWall((b+end)/2,z1,end-b,.35,2.6,level);
  }else{
-  const length=Math.abs(z2-z1),start=Math.min(z1,z2),end=Math.max(z1,z2);
-  if(!gap){addWall(x1,(z1+z2)/2,.35,length,2.6,level);return}
+  const start=Math.min(z1,z2),end=Math.max(z1,z2);
+  if(!gap){addWall(x1,(z1+z2)/2,.35,end-start,2.6,level);return}
   const a=gapCenter-gap/2,b=gapCenter+gap/2;
   if(a>start)addWall(x1,(start+a)/2,.35,a-start,2.6,level);
   if(b<end)addWall(x1,(b+end)/2,.35,end-b,2.6,level);
@@ -340,17 +286,27 @@ function addWallRun(x1,z1,x2,z2,level,gap=0,gapCenter=0){
 function makeDoor(x,z,axis,level){
  const y=level*WORLD.height;
  const group=new THREE.Group();group.position.set(x,y,z);scene.add(group);
- const door=new THREE.Mesh(new THREE.BoxGeometry(axis==="x"?2.3:.22,3.4,axis==="x"?.22:2.3),makeMat(0x49304f));
+ const wood=makeMat(0x382419,.55);
+ const door=new THREE.Mesh(new THREE.BoxGeometry(axis==="x"?2.3:.22,3.4,axis==="x"?.22:2.3),wood);
  door.position.y=1.7;group.add(door);
- const handle=addSphere(axis==="x"?-.8:0,1.65,axis==="x"?0:.8,.07,makeMat(0xc49a57),group);
- const data={group,door,axis,level,x,z,open:false,hinge:group,userData:{type:"door"}};
+ const handle=addSphere(axis==="x"?-.8:0,1.65,axis==="x"?0:.8,.07,makeMat(0xc49a57,.3,.7),group);
+ const data={type:"door",group,door,axis,level,x,z,open:false,angle:0,targetAngle:0};
  group.userData=data;interactables.push(group);doors.push(data);
  colliders.push({minX:x-1.15,maxX:x+1.15,minZ:z-1.15,maxZ:z+1.15,door:data});
  return data;
 }
 function toggleDoor(d){
- if(d.open){d.open=false;d.door.rotation.y=0;toast("DOOR CLOSED");}
- else{d.open=true;d.door.rotation.y=d.axis==="x"?-1.2:1.2;tone(95,.18,"triangle",.07);toast("DOOR OPENED");}
+ d.open=!d.open;
+ d.targetAngle=d.open?(d.axis==="x"?-1.25:1.25):0;
+ tone(d.open?115:85,.2,"triangle",.07);
+ toast(d.open?"DOOR OPENING":"DOOR CLOSING");
+}
+function updateDoors(dt){
+ for(const d of doors){
+  const diff=d.targetAngle-d.angle;
+  d.angle+=diff*Math.min(1,dt*5.5);
+  d.door.rotation.y=d.angle;
+ }
 }
 function makeCarpet(x,z,w,d,color,level){
  const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshStandardMaterial({color,roughness:1}));
@@ -367,8 +323,7 @@ function makeBed(x,z,level){
  }
  addBox(x,y+.3,z,3.6,.6,4.5,makeMat(0x241b2b),true);
  const hide={type:"bed",x,z,level,group};
- group.userData=hide;interactables.push(group);
- furniture.push(group);
+ group.userData=hide;interactables.push(group);furniture.push(group);
 }
 function makeSofa(x,z,level){
  const y=level*WORLD.height;
@@ -387,7 +342,6 @@ function makeTV(x,z,level){
  addBox(x,y+1.2,z,2.8,1.6,.3,makeMat(0x08080c),true);
  const screen=new THREE.Mesh(new THREE.PlaneGeometry(2.5,1.3),new THREE.MeshBasicMaterial({color:0x100d1d}));
  screen.position.set(x,y+1.25,z+.17);scene.add(screen);
- const stand=addBox(x,y+.35,z,.5,.7,.5,makeMat(0x25202c),true);
 }
 function makeCabinet(x,z,level,scare=false){
  const y=level*WORLD.height;
@@ -396,7 +350,7 @@ function makeCabinet(x,z,level,scare=false){
  for(let i=0;i<2;i++){
   const drawer=new THREE.Mesh(new THREE.BoxGeometry(1.85,.62,.12),makeMat(0x74537b));
   drawer.position.set(0,.55+i*.85,.47);group.add(drawer);
-  const knob=addSphere(0,.55+i*.85,.57,.07,makeMat(0xc9a5d4),group);
+  addSphere(0,.55+i*.85,.57,.07,makeMat(0xc9a5d4),group);
   drawer.userData={type:"drawer",group,scare:scare&&i===0,opened:false,level};
   interactables.push(drawer);
  }
@@ -406,29 +360,18 @@ function makeCabinet(x,z,level,scare=false){
 function makeDining(x,z,level){
  const y=level*WORLD.height;
  addBox(x,y+.85,z,4,.25,2.8,makeMat(0x59415b),true);
- for(let dx of [-1.5,1.5])for(let dz of [-.8,.8]){
-  addBox(x+dx,y+.4,z+dz,.18,.8,.18,makeMat(0x392b3c),true);
- }
- for(let dx of [-2.8,2.8]){
-  addBox(x+dx,y+.6,z,1.1,1.2,1,makeMat(0x55405d),true);
- }
+ for(let dx of [-1.5,1.5])for(let dz of [-.8,.8])addBox(x+dx,y+.4,z+dz,.18,.8,.18,makeMat(0x392b3c),true);
+ for(let dx of [-2.8,2.8])addBox(x+dx,y+.6,z,1.1,1.2,1,makeMat(0x55405d),true);
 }
 function addStairs(){
- const y=0;
- for(let i=0;i<12;i++){
-  const step=addBox(-1.8+i*.3,y+.18+i*.22,0,3,.36,.9,makeMat(0x65516a),true);
- }
+ for(let i=0;i<12;i++)addBox(-1.8+i*.3,.18+i*.22,0,3,.36,.9,makeMat(0x65516a),true);
  const zone=new THREE.Group();zone.position.set(0,0,0);zone.userData={type:"stairs"};
  const marker=new THREE.Mesh(new THREE.BoxGeometry(3,5,.9),new THREE.MeshBasicMaterial({visible:false}));
  zone.add(marker);scene.add(zone);interactables.push(zone);
- const upper=addBox(0,WORLD.height+.1,-1.5,3,.2,4,makeMat(0x51405a),false);
+ addBox(0,WORLD.height+.1,-1.5,3,.2,4,makeMat(0x51405a),false);
 }
 function addRoomFurniture(level){
- const positions=[
-  [-22,-15],[-7,-15],[8,-15],[22,-15],
-  [-22,0],[-7,0],[8,0],[22,0],
-  [-22,15],[-7,15],[8,15],[22,15]
- ];
+ const positions=[[-22,-15],[-7,-15],[8,-15],[22,-15],[-22,0],[-7,0],[8,0],[22,0],[-22,15],[-7,15],[8,15],[22,15]];
  positions.forEach(([x,z],i)=>{
   if(i%3===0){makeBed(x,z,level);makeCarpet(x,z+3,5,3,0x46324e,level);}
   else if(i%3===1){makeSofa(x,z,level);makeTV(x,z-3,level);makeCarpet(x,z+2,6,4,0x49334f,level);}
@@ -439,64 +382,70 @@ function addRoomFurniture(level){
 }
 function buildFloor(level){
  addFloor(level);
- const y=level*WORLD.height;
- // Outer perimeter with a front entrance gap.
  addWallRun(-30,-24,30,-24,level,level===0?3:0,0);
  addWallRun(-30,24,30,24,level,0,0);
  addWallRun(-30,-24,-30,24,level);
  addWallRun(30,-24,30,24,level);
- // Interior divisions, each with door openings.
- [-10,10].forEach(x=>{
-  [-12,0,12].forEach(z=>{
-   addWallRun(x,z-6,x,z+6,level,2.5,z);
-   makeDoor(x,z,"z",level);
-  });
- });
- [-8,8].forEach(z=>{
-  [-20,0,20].forEach(x=>{
-   addWallRun(x-10,z,x+10,z,level,2.5,x);
-   makeDoor(x,z,"x",level);
-  });
- });
- // Decorative columns.
- for(let x of [-28,28])for(let z of [-22,22])addBox(x,y+2.5,z,.8,5,.8,makeMat(0x4a3b51),true);
+ [-10,10].forEach(x=>[-12,0,12].forEach(z=>{addWallRun(x,z-6,x,z+6,level,2.5,z);makeDoor(x,z,"z",level);}));
+ [-8,8].forEach(z=>[-20,0,20].forEach(x=>{addWallRun(x-10,z,x+10,z,level,2.5,x);makeDoor(x,z,"x",level);}));
+ for(let x of [-28,28])for(let z of [-22,22])addBox(x,level*WORLD.height+2.5,z,.8,5,.8,makeMat(0x4a3b51),true);
  addRoomFurniture(level);
- // Hallway lighting.
- addLight(0,y+4,0,0xc49bff,1.3,20);
+ addLight(0,level*WORLD.height+4,0,0xc49bff,1.3,20);
 }
-function buildWorld(){
- if(worldBuilt)return;
- worldBuilt=true;
- buildFloor(0);buildFloor(1);addStairs();
- // Entrance lobby and exit door.
- const exit=new THREE.Group();exit.position.set(0,0,23.8);scene.add(exit);
- const door=new THREE.Mesh(new THREE.BoxGeometry(3.3,4,.3),makeMat(0x503858));door.position.y=2;exit.add(door);
- exit.userData={type:"exit"};interactables.push(exit);
- addBox(-2,2,23.8,.4,4,.5,makeMat(0x38253d),true);
- addBox(2,2,23.8,.4,4,.5,makeMat(0x38253d),true);
- // Keypad beside exit.
- const pad=addBox(2.7,1.6,23.2,.5,.8,.18,makeMat(0x9c5acb),false);
- pad.userData={type:"keypad"};interactables.push(pad);
- // Main entrance light.
- addLight(0,4,18,0xffd5a0,2,18);
- // Four key locations, one on each level and distributed rooms.
- const keyLocations=[[-20,0,-15,0],[20,0,15,0],[-20,1,15,1],[20,1,-15,1]];
- keyLocations.forEach((p,i)=>makeKey(p[0],p[1],p[2],p[3],i));
- // Exit code note.
- const note=addBox(-3,.9,19,.5,.7,.12,makeMat(0xe4d9b8),false);
- note.userData={type:"note"};interactables.push(note);
- // Roaming route points across both floors.
- for(let level=0;level<2;level++){
-  for(let x of [-23,-8,8,23])for(let z of [-18,-5,7,18])roamPoints.push(new THREE.Vector3(x,level*WORLD.height,z));
- }
- makeDemon();
-}
-function makeKey(x,z,yLevel,index){
- const group=new THREE.Group();group.position.set(x,yLevel*WORLD.height+.8,z);scene.add(group);
- const ring=new THREE.Mesh(new THREE.TorusGeometry(.22,.06,8,18),makeMat(0xf3c76d,.4,.7));ring.rotation.x=Math.PI/2;group.add(ring);
- const stem=new THREE.Mesh(new THREE.BoxGeometry(.12,.5,.12),makeMat(0xf3c76d,.4,.7));stem.position.y=-.25;group.add(stem);
- group.userData={type:"key",index,level:yLevel};
+function makeKey(x,z,level,index){
+ const group=new THREE.Group();group.position.set(x,level*WORLD.height+.8,z);scene.add(group);
+ const gold=makeMat(0xf3c76d,.4,.7);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(.22,.06,8,18),gold);ring.rotation.x=Math.PI/2;group.add(ring);
+ const stem=new THREE.Mesh(new THREE.BoxGeometry(.12,.5,.12),gold);stem.position.y=-.25;group.add(stem);
+ group.userData={type:"key",index,level};
  interactables.push(group);keys.push(group);
+ return group;
+}
+function makeCodeNote(x,z,level){
+ const note=new THREE.Group();note.position.set(x,level*WORLD.height+.9,z);scene.add(note);
+ const paper=new THREE.Mesh(new THREE.BoxGeometry(.55,.7,.09),makeMat(0xe4d9b8));
+ note.add(paper);
+ const mark=new THREE.Mesh(new THREE.BoxGeometry(.28,.035,.02),makeMat(0x34243c));
+ mark.position.z=.06;note.add(mark);
+ note.userData={type:"note",level};
+ interactables.push(note);codeNote=note;
+}
+const collectibleSpots=[
+ [-24,-17,0],[-18,-5,0],[-7,-17,0],[7,-17,0],[18,-5,0],[24,17,0],
+ [-24,17,0],[-18,5,0],[-7,17,0],[7,17,0],[18,5,0],[24,-17,0],
+ [-24,-17,1],[-18,-5,1],[-7,-17,1],[7,-17,1],[18,-5,1],[24,17,1],
+ [-24,17,1],[-18,5,1],[-7,17,1],[7,17,1],[18,5,1],[24,-17,1]
+];
+function chooseCollectibleSpots(count){
+ const pool=collectibleSpots.map(p=>p.slice());
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+ return pool.slice(0,count);
+}
+function removeCollectibles(){
+ for(const k of keys)scene.remove(k);
+ if(codeNote)scene.remove(codeNote);
+ const old=new Set([...keys,codeNote].filter(Boolean));
+ interactables=interactables.filter(o=>!old.has(o));
+ keys=[];codeNote=null;
+}
+function spawnCollectibles(){
+ removeCollectibles();
+ const spots=chooseCollectibleSpots(5);
+ for(let i=0;i<4;i++){
+  const [x,z,level]=spots[i];
+  makeKey(x,z,level,i);
+ }
+ const [nx,nz,nLevel]=spots[4];
+ makeCodeNote(nx,nz,nLevel);
+}
+function resetHuntAfterDeath(){
+ keysFound=0;
+ hasCode=false;
+ codeAccepted=false;
+ codeValue=String(Math.floor(1000+Math.random()*9000));
+ spawnCollectibles();
+ updateHUD();
+ toast("THE HUNT HAS RESET · FIND THE NEW KEYS AND CODE",3500);
 }
 function makeDemon(){
  demon=new THREE.Group();scene.add(demon);
@@ -529,17 +478,14 @@ function createRenderer(){
 function init(){
  scene=new THREE.Scene();scene.background=new THREE.Color(0x090710);scene.fog=new THREE.FogExp2(0x090710,.009);
  camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,180);
- camera.rotation.order="YXZ";
- scene.add(camera);
- camera.position.copy(playerPosition);
+ camera.rotation.order="YXZ";scene.add(camera);
  ambient=new THREE.AmbientLight(0xffffff,.34);scene.add(ambient);
  hemi=new THREE.HemisphereLight(0xb9a0d8,0x17111e,.5);scene.add(hemi);
  directional=new THREE.DirectionalLight(0xffdcb6,.24);directional.position.set(-15,30,12);scene.add(directional);
  createRenderer();
  flashlight=new THREE.SpotLight(0xffe9d0,850,48,.48,.65,1.4);
  flashlight.position.set(0,0,0);flashlight.target.position.set(0,0,-1);
- flashlight.castShadow=false;
- camera.add(flashlight);camera.add(flashlight.target);flashlight.visible=false;
+ flashlight.castShadow=false;camera.add(flashlight);camera.add(flashlight.target);flashlight.visible=false;
  beam=new THREE.Mesh(new THREE.ConeGeometry(4,18,32,1,true),new THREE.MeshBasicMaterial({color:0xffe9d0,transparent:true,opacity:.018,depthWrite:false,side:THREE.DoubleSide}));
  beam.rotation.x=-Math.PI/2;beam.position.set(0,-.2,-9);camera.add(beam);beam.visible=false;
  clock=new THREE.Clock();
@@ -559,9 +505,7 @@ function onResize(){
 }
 function applyBrightness(){
  if(!ambient)return;
- ambient.intensity=.18+brightness*.35;
- hemi.intensity=.25+brightness*.45;
- directional.intensity=.08+brightness*.25;
+ ambient.intensity=.18+brightness*.35;hemi.intensity=.25+brightness*.45;directional.intensity=.08+brightness*.25;
  roomLights.forEach(l=>l.intensity=brightness<.2?0:brightness*1.8);
 }
 function onKeyDown(e){
@@ -574,8 +518,7 @@ function onKeyDown(e){
 }
 function onMouseMove(e){
  if(!running||paused||document.pointerLockElement!==renderer.domElement||playerHidden)return;
- yaw-=e.movementX*mouseSensitivity;
- pitch-=e.movementY*mouseSensitivity;
+ yaw-=e.movementX*mouseSensitivity;pitch-=e.movementY*mouseSensitivity;
  pitch=Math.max(-1.45,Math.min(1.45,pitch));
  camera.rotation.set(pitch,yaw,0);
 }
@@ -583,21 +526,20 @@ function toggleFlashlight(){
  flashlightOn=!flashlightOn;flashlight.visible=flashlightOn;beam.visible=flashlightOn;
  tone(flashlightOn?620:300,.06,"square",.035);
 }
+function clearWorld(){
+ while(scene.children.length)scene.remove(scene.children[0]);
+ interactables=[];colliders=[];furniture=[];doors=[];roomLights=[];roamPoints=[];keys=[];codeNote=null;objectMeshes=[];
+}
 function startGame(){
  audio();ambience();
  gameMode=$("difficulty").value;
- lives=3;keysFound=0;hasCode=false;codeValue=String(Math.floor(1000+Math.random()*9000));
+ lives=3;keysFound=0;hasCode=false;codeAccepted=false;
+ codeValue=String(Math.floor(1000+Math.random()*9000));
  playerHidden=false;hiddenBed=null;flashlightOn=false;noise=0;
  floorLevel=0;yaw=0;pitch=0;playerPosition.set(0,1.7,17);
- demonState="roaming";demonFloor=0;demonTarget=null;demonLastSeen=0;
+ demonState="roaming";demonTarget=null;demonLastSeen=0;demonLastNoise=0;
  catchLock=false;scareLock=false;gameTime=0;
- keys.forEach(k=>scene.remove(k));
- keys=[];interactables=[];colliders=[];doors=[];furniture=[];roomLights=[];roamPoints=[];
- worldBuilt=false;
- if(scene){
-  // The world is built once per run; clear the old scene before rebuilding.
-  while(scene.children.length>0)scene.remove(scene.children[0]);
- }
+ if(scene)clearWorld();
  scene=new THREE.Scene();scene.background=new THREE.Color(0x090710);scene.fog=new THREE.FogExp2(0x090710,.009);
  camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,180);camera.rotation.order="YXZ";scene.add(camera);
  ambient=new THREE.AmbientLight(0xffffff,.34);scene.add(ambient);
@@ -616,21 +558,32 @@ function startGame(){
  else if(gameMode==="hard")demon.userData.speed=3.6;
  else demon.userData.speed=2.4;
  if(gameMode==="explore"){demonState="frozen";demon.position.set(0,0,21);}
- $("hud").classList.remove("hidden");
- setScreen(null);
+ $("hud").classList.remove("hidden");setScreen(null);
  $("pause").classList.add("hidden");$("gameOver").classList.add("hidden");
- running=true;paused=false;gameStarted=true;
- updateHUD();
+ running=true;paused=false;gameStarted=true;updateHUD();
  renderer.domElement.requestPointerLock?.();
- clock.getDelta();
- requestAnimationFrame(animate);
+ clock.getDelta();requestAnimationFrame(animate);
+}
+function buildWorld(){
+ if(worldBuilt)return;
+ worldBuilt=true;
+ buildFloor(0);buildFloor(1);addStairs();
+ const exit=new THREE.Group();exit.position.set(0,0,23.8);scene.add(exit);
+ const door=new THREE.Mesh(new THREE.BoxGeometry(3.3,4,.3),makeMat(0x503858));door.position.y=2;exit.add(door);
+ exit.userData={type:"exit"};interactables.push(exit);
+ addBox(-2,2,23.8,.4,4,.5,makeMat(0x38253d),true);
+ addBox(2,2,23.8,.4,4,.5,makeMat(0x38253d),true);
+ const pad=addBox(2.7,1.6,23.2,.5,.8,.18,makeMat(0x9c5acb),false);
+ pad.userData={type:"keypad"};interactables.push(pad);
+ addLight(0,4,18,0xffd5a0,2,18);
+ spawnCollectibles();
+ for(let level=0;level<2;level++)for(let x of [-23,-8,8,23])for(let z of [-18,-5,7,18])roamPoints.push(new THREE.Vector3(x,level*WORLD.height,z));
+ makeDemon();
 }
 function pauseGame(){
  if(!running)return;
- paused=!paused;
- $("pause").classList.toggle("hidden",!paused);
- if(paused)document.exitPointerLock?.();
- else renderer.domElement.requestPointerLock?.();
+ paused=!paused;$("pause").classList.toggle("hidden",!paused);
+ if(paused)document.exitPointerLock?.();else renderer.domElement.requestPointerLock?.();
 }
 function collides(x,z,y){
  for(const c of colliders){
@@ -650,8 +603,7 @@ function movePlayer(dt){
  if(pressed.KeyD||pressed.ArrowRight)dir.add(right);
  if(pressed.KeyA||pressed.ArrowLeft)dir.sub(right);
  if(dir.lengthSq()>0){
-  dir.normalize();
-  const runningFast=pressed.ShiftLeft||pressed.ShiftRight;
+  dir.normalize();const runningFast=pressed.ShiftLeft||pressed.ShiftRight;
   const speed=runningFast?7.2:4.2;
   const nx=playerPosition.x+dir.x*speed*dt,nz=playerPosition.z+dir.z*speed*dt;
   if(!collides(nx,playerPosition.z,playerPosition.y))playerPosition.x=nx;
@@ -661,9 +613,8 @@ function movePlayer(dt){
   if(noise>.25&&gameTime-lastNoise>1.2){demonLastNoise=gameTime;lastNoise=gameTime;}
  }else noise=Math.max(0,noise-dt*.16);
  camera.position.copy(playerPosition);
- // Stair interaction switches levels when the player reaches the stair landing.
  if(Math.abs(playerPosition.x)<2.5&&Math.abs(playerPosition.z)<2.5){
-  if(floorLevel===0&&playerPosition.z<-.5){floorLevel=1;playerPosition.y=WORLD.height+1.7;playerPosition.z=-2.8;warning("SOMETHING HAS ENTERED THE SECOND FLOOR");lastFloorAlert=gameTime;}
+  if(floorLevel===0&&playerPosition.z<-.5){floorLevel=1;playerPosition.y=WORLD.height+1.7;playerPosition.z=-2.8;warning("SOMETHING HAS ENTERED THE SECOND FLOOR");}
   else if(floorLevel===1&&playerPosition.z>1.5){floorLevel=0;playerPosition.y=1.7;playerPosition.z=2.8;}
   camera.position.copy(playerPosition);
  }
@@ -674,15 +625,23 @@ function getTarget(){
  const hits=raycaster.intersectObjects(interactables,true);
  for(const hit of hits){
   let obj=hit.object;
-  while(obj&&!obj.userData.type&&!obj.userData.opened&&!obj.userData.scare)obj=obj.parent;
+  while(obj&&!obj.userData.type)obj=obj.parent;
   if(obj&&obj.userData.type)return obj;
-  if(hit.object.userData.scare!==undefined)return hit.object;
-  if(hit.object.userData.type)return hit.object;
  }
  return null;
 }
 function interact(){
- if(!running||paused||playerHidden)return;
+ if(!running||paused)return;
+ // E always exits the hiding spot before checking for another target.
+ if(playerHidden){
+  playerHidden=false;
+  if(hiddenBed){
+   playerPosition.set(hiddenBed.x,hiddenBed.level*WORLD.height+1.7,hiddenBed.z+2.5);
+   floorLevel=hiddenBed.level;
+  }
+  hiddenBed=null;camera.position.copy(playerPosition);
+  toast("YOU LEFT THE HIDING PLACE");updateHUD();return;
+ }
  const target=getTarget();
  if(!target){toast("NOTHING TO INTERACT WITH",900);return;}
  const data=target.userData;
@@ -692,43 +651,46 @@ function interact(){
  }
  if(data.type==="key"){
   if(data.level!==floorLevel)return;
-  keysFound++;scene.remove(target);interactables=interactables.filter(x=>x!==target);keys=keys.filter(x=>x!==target);
+  keysFound++;scene.remove(target);
+  interactables=interactables.filter(x=>x!==target);keys=keys.filter(x=>x!==target);
   tone(720,.15,"sine",.08);toast("KEY FOUND · "+keysFound+"/4");updateHUD();return;
  }
  if(data.type==="drawer"){
   if(data.level!==floorLevel)return;
-  data.opened=!data.opened;
-  target.rotation.x=data.opened?-.45:0;
+  data.opened=!data.opened;target.rotation.x=data.opened?-.45:0;
   tone(140,.12,"triangle",.07);
-  if(data.scare&&!data.scareUsed){
-   data.scareUsed=true;triggerDrawerScare();
-  }else if(Math.random()<.2)toast("THE DRAWER IS EMPTY");
+  if(data.scare&&!data.scareUsed){data.scareUsed=true;triggerDrawerScare();}
+  else if(Math.random()<.2)toast("THE DRAWER IS EMPTY");
   else toast("YOU SEARCH THE DRAWER");
   return;
  }
  if(data.type==="bed"){
   if(data.level!==floorLevel)return;
-  playerHidden=true;hiddenBed=data;playerPosition.y=data.level*WORLD.height+.45;
-  camera.position.y=playerPosition.y;camera.position.x=data.x;camera.position.z=data.z;
-  toast("HOLD E TO LEAVE HIDING PLACE");updateHUD();return;
+  playerHidden=true;hiddenBed=data;
+  playerPosition.y=data.level*WORLD.height+.45;
+  camera.position.set(data.x,playerPosition.y,data.z);
+  toast("PRESS E TO LEAVE HIDING PLACE");updateHUD();return;
  }
- if(data.type==="stairs"){
-  toast("USE THE STAIRCASE TO CHANGE FLOORS");return;
- }
+ if(data.type==="stairs"){toast("USE THE STAIRCASE TO CHANGE FLOORS");return;}
  if(data.type==="note"){
   hasCode=true;toast("EXIT CODE DISCOVERED: "+codeValue,4000);updateHUD();return;
  }
  if(data.type==="keypad"){
-  if(keysFound<4){toast("YOU NEED ALL FOUR KEYS");return;}
-  if(!hasCode){toast("YOU STILL NEED THE CODE");return;}
+  if(!hasCode){toast("FIND THE CODE NOTE FIRST");return;}
   const entered=prompt("ENTER THE FOUR-DIGIT CODE");
-  if(entered===codeValue){toast("ACCESS GRANTED");hasCode=true;}
-  else toast("INCORRECT CODE");
-  return;
+  if(entered===null)return;
+  if(entered.trim()===codeValue){
+   codeAccepted=true;tone(850,.25,"sine",.1);
+   toast("CODE ACCEPTED · NOW FIND ALL FOUR KEYS");
+  }else{
+   tone(100,.2,"square",.08);toast("INCORRECT CODE");
+  }
+  updateHUD();return;
  }
  if(data.type==="exit"){
-  if(keysFound===4&&hasCode){winGame();}
-  else toast("THE EXIT IS STILL LOCKED");
+  if(keysFound===4&&codeAccepted){winGame();}
+  else if(!codeAccepted)toast("YOU STILL NEED TO ENTER THE CODE");
+  else toast("YOU STILL NEED ALL FOUR KEYS");
  }
 }
 function triggerDrawerScare(){
@@ -739,9 +701,6 @@ function triggerDrawerScare(){
  noiseSound(.55,.35,1600);tone(90,.5,"sawtooth",.24,-55);
  renderer.domElement.style.filter="contrast(1.7) brightness(1.8)";
  setTimeout(()=>{overlay.style.display="none";face.style.opacity=0;face.style.transform="scale(.3)";renderer.domElement.style.filter="";scareLock=false;},650);
-}
-function demonDistance(){
- return demon.position.distanceTo(new THREE.Vector3(playerPosition.x,playerPosition.y-1.7,playerPosition.z));
 }
 function demonAI(dt){
  if(!demon||gameMode==="explore"||!demon.visible)return;
@@ -760,27 +719,20 @@ function demonAI(dt){
  if(demonState==="investigating"&&demonTarget&&demon.position.distanceTo(demonTarget)<2){demonState="roaming";demonTarget=null;}
  if(demonTarget){
   const dir=demonTarget.clone().sub(demon.position);dir.y=0;
-  if(dir.length()>0.1){
+  if(dir.length()>.1){
    dir.normalize();
    const speed=demonState==="chasing"?demon.userData.speed:(demonState==="investigating"?2.2:1.05);
-   demon.position.addScaledVector(dir,speed*dt);
-   demon.rotation.y=Math.atan2(dir.x,dir.z);
+   demon.position.addScaledVector(dir,speed*dt);demon.rotation.y=Math.atan2(dir.x,dir.z);
   }
  }
- // Demon moves between floors using the central stair landing.
  const demonNearStairs=Math.abs(demon.position.x)<2.5&&Math.abs(demon.position.z)<2.5;
  if(demonNearStairs&&Math.random()<dt*.25){
   demon.position.y=demon.position.y<WORLD.height/2?WORLD.height:0;
   if(gameTime-lastFloorAlert>8){warning(demon.position.y>0?"SOMETHING HAS ENTERED THE SECOND FLOOR":"SOMETHING HAS LEFT THE SECOND FLOOR");lastFloorAlert=gameTime;}
  }
- // Proximity visual warning without a loud sound.
- if(distance<11&&gameTime-lastProximity>12&&!playerHidden){
-  lastProximity=gameTime;proximityGlitch();
- }
+ if(distance<11&&gameTime-lastProximity>12&&!playerHidden){lastProximity=gameTime;proximityGlitch();}
  if(distance<1.5&&sameFloor&&!playerHidden)catchPlayer();
- if(demonState==="chasing"&&gameTime-lastDemonSound>2.6){
-  tone(48,.4,"sawtooth",.07,-10);lastDemonSound=gameTime;
- }
+ if(demonState==="chasing"&&gameTime-lastDemonSound>2.6){tone(48,.4,"sawtooth",.07,-10);lastDemonSound=gameTime;}
  demon.rotation.z=Math.sin(gameTime*4)*.025;
 }
 function lineOfSight(from,to){
@@ -791,31 +743,27 @@ function lineOfSight(from,to){
  return !hits.length||hits[0].distance>dist;
 }
 function proximityGlitch(){
- const el=$("glitch");el.style.opacity=.9;
- warning("SOMETHING IS NEARBY",1800);
- const original=camera.rotation.z;
- camera.rotation.z=.035;
+ const el=$("glitch");el.style.opacity=.9;warning("SOMETHING IS NEARBY",1800);
+ const original=camera.rotation.z;camera.rotation.z=.035;
  setTimeout(()=>{el.style.opacity=0;camera.rotation.z=original;},160);
  setTimeout(()=>{el.style.opacity=.65;},210);
  setTimeout(()=>{el.style.opacity=0;},280);
 }
 function catchPlayer(){
  if(catchLock||playerHidden)return;
- catchLock=true;
- lives--;playerHidden=false;hiddenBed=null;
+ catchLock=true;lives--;playerHidden=false;hiddenBed=null;
  document.exitPointerLock?.();
+ // Every catch resets all hunt progress and creates a new code and new item positions.
+ resetHuntAfterDeath();
  const overlay=$("scareOverlay"),face=$("scareFace");
  overlay.style.display="flex";face.style.opacity=1;face.style.transform="scale(2.2)";
  $("scareText").textContent="IT FOUND YOU";
- // Short original distorted scream-like sound.
  noiseSound(.8,.5,2400);tone(180,.7,"sawtooth",.35,-150);
  renderer.domElement.style.filter="contrast(2) brightness(2)";
- renderer.domElement.style.transform="translate(5px,0)";
  let shake=0;
  const shakeTimer=setInterval(()=>{
   renderer.domElement.style.transform=`translate(${Math.random()*18-9}px,${Math.random()*18-9}px)`;
-  shake++;
-  if(shake>12){clearInterval(shakeTimer);renderer.domElement.style.transform="";}
+  shake++;if(shake>12){clearInterval(shakeTimer);renderer.domElement.style.transform="";}
  },35);
  updateHUD();
  setTimeout(()=>{
@@ -827,45 +775,36 @@ function catchPlayer(){
    $("endMessage").textContent="You ran out of lives. The mansion has claimed another visitor.";
    setScreen("gameOver");
   }else{
-   // Respawn after each collision, with the demon still roaming.
    playerPosition.set(0,1.7,17);floorLevel=0;camera.position.copy(playerPosition);
    demonState="roaming";demonTarget=null;demonLastSeen=0;
    toast("YOU LOST A LIFE · "+lives+" REMAINING",2500);
-   updateHUD();
-   renderer.domElement.requestPointerLock?.();
+   updateHUD();renderer.domElement.requestPointerLock?.();
   }
   catchLock=false;
  },1100);
 }
 function winGame(){
- running=false;document.exitPointerLock?.();
- $("hud").classList.add("hidden");
+ running=false;document.exitPointerLock?.();$("hud").classList.add("hidden");
  $("endTitle").textContent="YOU ESCAPED";
- $("endMessage").textContent="You found the keys, cracked the code and escaped the mansion.";
+ $("endMessage").textContent="You found the keys, entered the code and escaped the mansion.";
  setScreen("gameOver");
 }
 function animate(){
  if(!running||paused)return;
  requestAnimationFrame(animate);
  const dt=Math.min(clock.getDelta(),.05);
- gameTime+=dt;
- movePlayer(dt);
- demonAI(dt);
- // Slightly intensify the ambience when the demon is hunting.
+ gameTime+=dt;movePlayer(dt);updateDoors(dt);demonAI(dt);
  if(demonState==="chasing"&&Math.random()<dt*.3)noiseSound(.12,.025,220);
  renderer.render(scene,camera);
 }
 function startLoading(){
  let p=0;
  const timer=setInterval(()=>{
-  p+=Math.random()*13+5;
-  $("loaderFill").style.width=Math.min(100,p)+"%";
+  p+=Math.random()*13+5;$("loaderFill").style.width=Math.min(100,p)+"%";
   $("loadText").textContent=p<35?"LOADING MANSION...":p<70?"PREPARING THE SECOND FLOOR...":"SOMETHING IS WAITING...";
   if(p>=100){clearInterval(timer);setTimeout(()=>{$("loading").classList.add("hidden");setScreen("menu");},450);}
  },140);
 }
-
-// Mobile buttons.
 function bindMobile(id,code){
  const el=$(id);
  el.addEventListener("touchstart",e=>{e.preventDefault();pressed[code]=true;},{passive:false});
@@ -874,7 +813,6 @@ function bindMobile(id,code){
 bindMobile("mForward","KeyW");bindMobile("mBack","KeyS");bindMobile("mLeft","KeyA");bindMobile("mRight","KeyD");
 $("mUse").addEventListener("click",()=>interact());
 $("mLight").addEventListener("click",()=>toggleFlashlight());
-
 $("play").onclick=()=>startGame();
 $("settingsButton").onclick=()=>setScreen("settings");
 $("settingsBack").onclick=()=>setScreen(gameStarted?"pause":"menu");
