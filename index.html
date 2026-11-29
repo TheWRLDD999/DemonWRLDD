@@ -8,13 +8,11 @@
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
-
 :root{--purple:#a66bff;--deep:#10091c}
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08060d;color:#f6efff;font-family:Inter,Arial,sans-serif}
-button,input{font:inherit}
-button{cursor:pointer}
-#game{position:fixed;inset:0;background:#171020}
+button,input,select{font:inherit}button{cursor:pointer}
+#game{position:fixed;inset:0;background:#100b17}
 #game canvas{display:block;width:100%;height:100%}
 .screen{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%,#28163c,#100a1b 55%,#050408);opacity:1;transition:opacity .85s ease}
 .screen.fade{opacity:0;pointer-events:none}
@@ -69,13 +67,7 @@ button{cursor:pointer}
 .tip-icon{font-size:16px;color:#c69aff}
 .tip-box strong{display:block;color:#d9c3ff;font-size:9px;letter-spacing:1.5px;margin-bottom:3px}
 .quality-info{font-size:9px;color:#8f7ba8;text-align:center;margin-top:10px;letter-spacing:1px}
-@media(max-width:650px){
- .panel{padding:23px}
- .hud-top{top:7px;left:7px;right:7px}
- .hud-card{padding:8px;font-size:10px}
- #objective{top:62px;left:7px;font-size:10px}
- #mobile{display:flex}
-}
+@media(max-width:650px){.panel{padding:23px}.hud-top{top:7px;left:7px;right:7px}.hud-card{padding:8px;font-size:10px}#objective{top:62px;left:7px;font-size:10px}#mobile{display:flex}}
 </style>
 
 <script type="importmap">
@@ -84,9 +76,7 @@ button{cursor:pointer}
 </head>
 
 <body>
-<div id="game"></div>
-<div id="threat"></div>
-<div id="toast"></div>
+<div id="game"></div><div id="threat"></div><div id="toast"></div>
 
 <div id="intro" class="screen">
  <div class="intro-content">
@@ -111,28 +101,18 @@ button{cursor:pointer}
   <div class="logo">DEMON <span>WRLDD</span></div>
   <div class="subtitle">A WRLDD STUDIOS EXPERIENCE</div>
   <div style="font-size:10px;letter-spacing:2px;color:#b9a8cf">SELECT YOUR EXPERIENCE</div>
-
   <div class="mode-row">
    <button class="mode-btn active" data-mode="normal">NORMAL</button>
    <button class="mode-btn" data-mode="easy">EASY</button>
    <button class="mode-btn" data-mode="hard">HARD</button>
    <button class="mode-btn" data-mode="explore">EXPLORE</button>
   </div>
-
   <div class="menu-layout">
    <button class="menu-btn" id="play">NEW GAME</button>
    <button class="menu-btn secondary" id="settingsopen">SETTINGS</button>
    <button class="menu-btn secondary" id="credits">CREDITS</button>
   </div>
-
-  <div class="tip-box">
-   <div class="tip-icon">✦</div>
-   <div>
-    <strong>GAME TIP</strong>
-    Tip: The game adjusts its graphics to your device’s capabilities.
-   </div>
-  </div>
-
+  <div class="tip-box"><div class="tip-icon">✦</div><div><strong>GAME TIP</strong>Tip: The game adjusts its graphics to your device’s capabilities.</div></div>
   <div class="quality-info" id="qualitylabel">AUTOMATIC GRAPHICS · DETECTING DEVICE</div>
   <div style="text-align:center;font-size:10px;color:#8f7ba8;margin-top:14px">WASD MOVE · MOUSE LOOK · E INTERACT · F FLASHLIGHT · ESC PAUSE</div>
  </div>
@@ -142,46 +122,24 @@ button{cursor:pointer}
  <div class="panel">
   <div class="logo" style="font-size:29px">SETTINGS</div>
   <div class="subtitle">MAKE THE MANSION YOURS</div>
-
   <div class="setting">
    <div class="setting-head"><span>GRAPHICS QUALITY</span><strong id="qualityval">AUTO</strong></div>
    <select id="qualityselect" style="width:100%;padding:11px;background:#170e27;color:white;border:1px solid #8858b5;border-radius:8px">
-    <option value="auto">Automatic</option>
-    <option value="high">High quality</option>
-    <option value="balanced">Balanced</option>
-    <option value="performance">Performance</option>
+    <option value="auto">Automatic</option><option value="high">High quality</option><option value="balanced">Balanced</option><option value="performance">Performance</option>
    </select>
    <div class="note" id="qualitynote">The game automatically selects settings for your device.</div>
   </div>
-
-  <div class="setting">
-   <div class="setting-head"><span>MANSION BRIGHTNESS</span><strong id="brightval">130%</strong></div>
-   <input id="brightness" type="range" min="60" max="200" value="130">
-  </div>
-
-  <div class="setting">
-   <div class="setting-head"><span>MUSIC VOLUME</span><strong id="musicval">65%</strong></div>
-   <input id="musicvol" type="range" min="0" max="100" value="65">
-  </div>
-
-  <div class="setting">
-   <div class="setting-head"><span>LOOK SENSITIVITY</span><strong id="sensval">100%</strong></div>
-   <input id="sensitivity" type="range" min="40" max="180" value="100">
-  </div>
-
-  <div class="setting">
-   <div class="setting-head"><span>SCREEN VIGNETTE</span><strong id="vignetteval">35%</strong></div>
-   <input id="vignette" type="range" min="0" max="100" value="35">
-  </div>
-
+  <div class="setting"><div class="setting-head"><span>MANSION BRIGHTNESS</span><strong id="brightval">60%</strong></div><input id="brightness" type="range" min="30" max="150" value="60"></div>
+  <div class="setting"><div class="setting-head"><span>MUSIC VOLUME</span><strong id="musicval">65%</strong></div><input id="musicvol" type="range" min="0" max="100" value="65"></div>
+  <div class="setting"><div class="setting-head"><span>LOOK SENSITIVITY</span><strong id="sensval">100%</strong></div><input id="sensitivity" type="range" min="40" max="180" value="100"></div>
+  <div class="setting"><div class="setting-head"><span>SCREEN VIGNETTE</span><strong id="vignetteval">35%</strong></div><input id="vignette" type="range" min="0" max="100" value="35"></div>
   <button class="menu-btn" id="settingsback">SAVE & RETURN</button>
  </div>
 </div>
 
 <div id="pause" class="screen hidden">
  <div class="panel">
-  <div class="logo" style="font-size:36px">PAUSED</div>
-  <div class="subtitle">TAKE A BREATHER</div>
+  <div class="logo" style="font-size:36px">PAUSED</div><div class="subtitle">TAKE A BREATHER</div>
   <button class="menu-btn" id="resume">RESUME</button>
   <button class="menu-btn secondary" id="pausesettings">SETTINGS</button>
   <button class="menu-btn secondary" id="quit">MAIN MENU</button>
@@ -190,8 +148,7 @@ button{cursor:pointer}
 
 <div id="end" class="screen hidden">
  <div class="panel" style="text-align:center">
-  <div class="logo" id="endtitle">CAUGHT</div>
-  <div class="subtitle" id="enddesc">THE MANSION HAS RESET</div>
+  <div class="logo" id="endtitle">CAUGHT</div><div class="subtitle" id="enddesc">THE MANSION HAS RESET</div>
   <div id="endinfo" style="font-size:12px;color:#c6b5d8;margin:15px"></div>
   <button class="menu-btn" id="again">TRY AGAIN</button>
   <button class="menu-btn secondary" id="endmenu">MAIN MENU</button>
@@ -205,8 +162,7 @@ button{cursor:pointer}
   <div class="hud-card">LOCKS: <b id="locks">0 / 4</b></div>
  </div>
  <div class="hud-card" id="objective">Find four keys and the access code.</div>
- <div id="crosshair"></div>
- <div id="prompt"></div>
+ <div id="crosshair"></div><div id="prompt"></div>
  <div class="hud-card" id="flashstate">FLASHLIGHT: OFF · F</div>
  <div class="hud-card" id="soundstate">AUDIO: READY</div>
 </div>
@@ -217,8 +173,7 @@ button{cursor:pointer}
  <input id="codeinput" maxlength="4" inputmode="numeric" placeholder="••••">
  <div id="codemsg" style="font-size:12px;min-height:18px;color:#cbb3e7"></div>
  <div style="display:flex;gap:8px;margin-top:12px">
-  <button class="smallbtn" id="codesubmit" style="flex:1">ENTER</button>
-  <button class="smallbtn" id="codeclose">CLOSE</button>
+  <button class="smallbtn" id="codesubmit" style="flex:1">ENTER</button><button class="smallbtn" id="codeclose">CLOSE</button>
  </div>
 </div>
 
@@ -227,10 +182,7 @@ button{cursor:pointer}
   <span></span><button data-move="forward">▲</button><span></span>
   <button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button>
  </div>
- <div style="display:flex;gap:7px;align-items:end">
-  <button id="mobilee">HOLD E</button>
-  <button id="mobilef">F</button>
- </div>
+ <div style="display:flex;gap:7px;align-items:end"><button id="mobilee">HOLD E</button><button id="mobilef">F</button></div>
 </div>
 
 <script type="module">
@@ -242,1710 +194,796 @@ const screens=['intro','loading','menu','settings','pause','end'];
 let scene,camera,renderer,clock;
 let player={yaw:0,pitch:0};
 let gameOn=false,paused=false,mode='normal';
-let brightness=1.3,sensitivity=1,vignette=.35;
+let brightness=.6,sensitivity=1,vignette=.35;
 let keysFound=0,locksOpen=0,hasCode=false,lives=3;
-let accessCode='0000',flashlightOn=false,blackout=false,blackoutClock=35;
-let audioCtx=null,master=null,ambientGain=null,threatGain=null;
-let musicTimer=null,noteStep=0;
+let accessCode='0000',flashlightOn=false,blackout=false,blackoutClock=40;
+let audioCtx=null,master=null,ambientGain=null,threatGain=null,musicTimer=null,noteStep=0;
 let flashlight,beam,demon;
-let interactables=[],searchContainers=[],keyMeshes=[],roomLights=[];
-let colliders=[],wallMeshes=[],doors=[],cabinetItems=[],demonEyes=[];
-let currentTarget=null,toastTimer=null,animationId=0;
+let interactables=[],searchContainers=[],keyMeshes=[],doors=[],cabinetItems=[],demonEyes=[];
+let colliders=[],wallMeshes=[],currentTarget=null,toastTimer=null,animationId=0;
 let lostSightTime=0,lastSeen=new THREE.Vector3(),demonAlert=false;
-let holdTimer=0,holdingE=false;
-let worldBuilt=false;
-let graphicsChoice='auto';
-let graphicsProfile='balanced';
-
-const down={};
-const mobile={forward:false,back:false,left:false,right:false};
+let holdTimer=0,holdingE=false,worldBuilt=false;
+let graphicsChoice='auto',graphicsProfile='balanced';
+let roomLights=[];
+const down={},mobile={forward:false,back:false,left:false,right:false};
 const raycaster=new THREE.Raycaster();
 const materials={};
-const playerRadius=.34;
+const playerRadius=.31;
 
-function show(id){
- screens.forEach(s=>$(s).classList.toggle('hidden',s!==id));
-}
-
+function show(id){screens.forEach(s=>$(s).classList.toggle('hidden',s!==id))}
 function toast(message){
- $('toast').textContent=message;
- $('toast').style.opacity='1';
- clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>$('toast').style.opacity='0',2300);
+ $('toast').textContent=message;$('toast').style.opacity='1';
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.opacity='0',2300);
 }
-
 function fadeTo(id){
  const current=screens.find(s=>!$(s).classList.contains('hidden'));
- if(current){
-  $(current).classList.add('fade');
-  setTimeout(()=>{
-   $(current).classList.add('hidden');
-   $(current).classList.remove('fade');
-   show(id);
-  },500);
- }else show(id);
+ if(!current){show(id);return}
+ $(current).classList.add('fade');
+ setTimeout(()=>{$(current).classList.add('hidden');$(current).classList.remove('fade');show(id)},500);
 }
 
-// Automatically choose graphics based on the available device information.
 function detectGraphics(){
  const cores=navigator.hardwareConcurrency||4;
  const memory=navigator.deviceMemory||4;
  const mobileDevice=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
  const smallScreen=Math.min(innerWidth,innerHeight)<650;
-
  if(mobileDevice||smallScreen||memory<=2||cores<=4)return 'performance';
  if(memory>=8&&cores>=8)return 'high';
  return 'balanced';
 }
-
 function applyGraphicsChoice(){
  graphicsProfile=graphicsChoice==='auto'?detectGraphics():graphicsChoice;
-
- const labels={
-  high:'HIGH QUALITY',
-  balanced:'BALANCED',
-  performance:'PERFORMANCE'
- };
-
+ const labels={high:'HIGH QUALITY',balanced:'BALANCED',performance:'PERFORMANCE'};
  $('qualitylabel').textContent='AUTOMATIC GRAPHICS · '+labels[graphicsProfile];
  $('qualityval').textContent=graphicsChoice.toUpperCase();
- $('qualitynote').textContent=graphicsChoice==='auto'
-  ?'Automatic mode currently selects '+labels[graphicsProfile]+'.'
-  :'Manual graphics setting: '+labels[graphicsProfile]+'.';
-
+ $('qualitynote').textContent=graphicsChoice==='auto'?'Automatic mode currently selects '+labels[graphicsProfile]+'.':'Manual graphics setting: '+labels[graphicsProfile]+'.';
  if(renderer){
   const dpr=graphicsProfile==='high'?1.5:graphicsProfile==='balanced'?1.2:1;
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,dpr));
   renderer.setSize(innerWidth,innerHeight);
   renderer.shadowMap.enabled=graphicsProfile==='high';
-  renderer.shadowMap.needsUpdate=true;
  }
 }
-
-function mat(color,roughness=.7,metalness=0){
- return new THREE.MeshStandardMaterial({color,roughness,metalness});
+function mat(color,roughness=.7,metalness=0,emissive=0x000000,emissiveIntensity=0){
+ return new THREE.MeshStandardMaterial({color,roughness,metalness,emissive,emissiveIntensity});
 }
-
-function proceduralTexture(base,grain,kind='noise'){
- const c=document.createElement('canvas');
- c.width=256;c.height=256;
- const ctx=c.getContext('2d');
- ctx.fillStyle=base;
- ctx.fillRect(0,0,256,256);
-
- const count=kind==='wood'?95:kind==='marble'?35:160;
-
+function texture(base,grain,kind='noise'){
+ const c=document.createElement('canvas');c.width=512;c.height=512;
+ const ctx=c.getContext('2d');ctx.fillStyle=base;ctx.fillRect(0,0,512,512);
+ const count=kind==='wood'?180:kind==='marble'?90:320;
  for(let i=0;i<count;i++){
-  const alpha=Math.random()*.11+.015;
-  ctx.strokeStyle=`rgba(${grain},${alpha})`;
+  ctx.strokeStyle=`rgba(${grain},${Math.random()*.12+.012})`;
   ctx.lineWidth=kind==='wood'?Math.random()*3+1:Math.random()*2+1;
   ctx.beginPath();
-
   if(kind==='wood'){
-   const y=Math.random()*256;
-   ctx.moveTo(0,y);
-   ctx.bezierCurveTo(70,y-8,160,y+8,256,y+(Math.random()-.5)*15);
+   const y=Math.random()*512;ctx.moveTo(0,y);
+   ctx.bezierCurveTo(140,y-10,330,y+10,512,y+(Math.random()-.5)*20);
   }else if(kind==='marble'){
-   ctx.moveTo(Math.random()*256,0);
-   ctx.bezierCurveTo(Math.random()*256,70,Math.random()*256,180,Math.random()*256,256);
+   ctx.moveTo(Math.random()*512,0);
+   ctx.bezierCurveTo(Math.random()*512,150,Math.random()*512,350,Math.random()*512,512);
   }else{
-   ctx.moveTo(Math.random()*256,Math.random()*256);
-   ctx.lineTo(Math.random()*256,Math.random()*256);
+   ctx.moveTo(Math.random()*512,Math.random()*512);
+   ctx.lineTo(Math.random()*512,Math.random()*512);
   }
   ctx.stroke();
  }
-
- const tex=new THREE.CanvasTexture(c);
- tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
- tex.colorSpace=THREE.SRGBColorSpace;
- return tex;
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;
+ return t;
 }
-
 function addCollider(x,z,w,d,tag='solid'){
- colliders.push({
-  minX:x-w/2,maxX:x+w/2,
-  minZ:z-d/2,maxZ:z+d/2,
-  tag
- });
+ colliders.push({minX:x-w/2,maxX:x+w/2,minZ:z-d/2,maxZ:z+d/2,tag});
 }
-
-function addBox(x,y,z,w,h,d,material,solid=true,extra={}){
+function addBox(x,y,z,w,h,d,material,solid=true,tag='solid'){
  const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
- mesh.position.set(x,y,z);
- scene.add(mesh);
-
- const shadows=graphicsProfile==='high';
- mesh.castShadow=shadows;
- mesh.receiveShadow=shadows;
-
- if(solid)addCollider(x,z,w,d,extra.tag||'solid');
+ mesh.position.set(x,y,z);scene.add(mesh);
+ mesh.castShadow=graphicsProfile==='high';mesh.receiveShadow=graphicsProfile==='high';
+ if(solid)addCollider(x,z,w,d,tag);
  return mesh;
 }
-
 function addWall(x,z,w,d,h=3.8){
- const mesh=addBox(x,h/2,z,w,h,d,materials.wall,true);
- wallMeshes.push(mesh);
- return mesh;
+ const mesh=addBox(x,h/2,z,w,h,d,materials.wall,true,'wall');
+ wallMeshes.push(mesh);return mesh;
 }
-
 function addArch(x,z,width,axis='x'){
- const curve=new THREE.TorusGeometry(width/2,.12,10,32,Math.PI);
- const arch=new THREE.Mesh(curve,materials.trim);
- arch.position.set(x,2.65,z);
- if(axis==='z')arch.rotation.y=Math.PI/2;
- scene.add(arch);
-
- const postGeo=new THREE.BoxGeometry(.2,2.7,.25);
+ const curve=new THREE.TorusGeometry(width/2,.1,10,32,Math.PI);
+ const arch=new THREE.Mesh(curve,materials.trim);arch.position.set(x,2.65,z);
+ if(axis==='z')arch.rotation.y=Math.PI/2;scene.add(arch);
  for(const side of [-1,1]){
-  const p=new THREE.Mesh(postGeo,materials.trim);
-  p.position.set(
-   x+(axis==='x'?side*width/2:0),
-   1.35,
-   z+(axis==='z'?side*width/2:0)
-  );
-  scene.add(p);
+  const p=new THREE.Mesh(new THREE.BoxGeometry(.18,2.7,.22),materials.trim);
+  p.position.set(x+(axis==='x'?side*width/2:0),1.35,z+(axis==='z'?side*width/2:0));scene.add(p);
  }
 }
 
-function addRoomLight(x,z){
- const fixture=new THREE.Mesh(
-  new THREE.BoxGeometry(.9,.12,.9),
-  materials.metal
- );
- fixture.position.set(x,3.55,z);
- scene.add(fixture);
-
- const bulb=new THREE.Mesh(
-  new THREE.BoxGeometry(.58,.04,.58),
-  new THREE.MeshBasicMaterial({color:0xffe5c7})
- );
- bulb.position.set(x,3.46,z);
- scene.add(bulb);
-
- const light=new THREE.PointLight(0xffd9ad,42,23,1.5);
- light.position.set(x,3.1,z);
- scene.add(light);
-
- roomLights.push({light,bulb});
+/* The new room lighting uses very low global illumination.
+   The entrance marker is the only visible fixture light. */
+function addEntranceIndicator(){
+ const housing=addBox(3.05,2.35,-26.42,.32,.48,.18,materials.metal,false);
+ const glow=new THREE.Mesh(new THREE.BoxGeometry(.13,.2,.035),new THREE.MeshBasicMaterial({color:0xb98cff}));
+ glow.position.set(3.05,2.35,-26.31);scene.add(glow);
+ const light=new THREE.PointLight(0x9d6cff,1.2,5,2);
+ light.position.set(3.05,2.4,-26.1);scene.add(light);
+ roomLights.push({light,bulb:glow});
 }
 
+/* Furniture collision boxes account for rotated furniture. */
+function furnitureCollider(x,z,w,d,rotation=0,tag='furniture'){
+ const quarter=Math.abs(Math.sin(rotation))>.7;
+ addCollider(x,z,quarter?d:w,quarter?w:d,tag);
+}
 function makeSofa(x,z,rotation=0){
- const g=new THREE.Group();
- g.position.set(x,0,z);
- g.rotation.y=rotation;
- scene.add(g);
-
- const base=new THREE.Mesh(new THREE.BoxGeometry(3.4,.48,1.25),materials.fabric);
- base.position.y=.43;g.add(base);
-
- const back=new THREE.Mesh(new THREE.BoxGeometry(3.4,.9,.3),materials.fabric);
- back.position.set(0,.9,-.48);g.add(back);
-
+ const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rotation;scene.add(g);
+ const base=new THREE.Mesh(new THREE.BoxGeometry(3.2,.48,1.2),materials.fabric);base.position.y=.43;g.add(base);
+ const back=new THREE.Mesh(new THREE.BoxGeometry(3.2,.88,.28),materials.fabric);back.position.set(0,.88,-.46);g.add(back);
  for(const side of [-1,1]){
-  const arm=new THREE.Mesh(new THREE.BoxGeometry(.32,.65,1.25),materials.fabric);
-  arm.position.set(side*1.55,.68,0);g.add(arm);
+  const arm=new THREE.Mesh(new THREE.BoxGeometry(.28,.62,1.2),materials.fabric);arm.position.set(side*1.46,.65,0);g.add(arm);
  }
-
  for(let i=-1;i<=1;i++){
-  const cushion=new THREE.Mesh(new THREE.BoxGeometry(.98,.16,.8),materials.purple);
-  cushion.position.set(i*1.05,.72,-.02);g.add(cushion);
+  const cushion=new THREE.Mesh(new THREE.BoxGeometry(.96,.15,.78),materials.purple);
+  cushion.position.set(i*1.02,.72,-.02);g.add(cushion);
  }
-
- addCollider(x,z,3.8,1.7,'furniture');
- return g;
+ furnitureCollider(x,z,3.6,1.65,rotation);return g;
 }
-
 function makeBed(x,z,rotation=0){
- const g=new THREE.Group();
- g.position.set(x,0,z);
- g.rotation.y=rotation;
- scene.add(g);
-
- const base=new THREE.Mesh(new THREE.BoxGeometry(2.8,.55,3.7),materials.dark);
- base.position.y=.36;g.add(base);
-
- const mattress=new THREE.Mesh(new THREE.BoxGeometry(2.72,.3,3.58),materials.white);
- mattress.position.y=.78;g.add(mattress);
-
- const cover=new THREE.Mesh(new THREE.BoxGeometry(2.68,.12,2.2),materials.purple);
- cover.position.set(0,.96,.55);g.add(cover);
-
- for(const xoff of [-.68,.68]){
-  const pillow=new THREE.Mesh(new THREE.BoxGeometry(.88,.18,.68),materials.white);
-  pillow.position.set(xoff,1,-1.18);g.add(pillow);
+ const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rotation;scene.add(g);
+ const base=new THREE.Mesh(new THREE.BoxGeometry(2.7,.52,3.5),materials.dark);base.position.y=.34;g.add(base);
+ const mattress=new THREE.Mesh(new THREE.BoxGeometry(2.65,.3,3.43),materials.white);mattress.position.y=.72;g.add(mattress);
+ const cover=new THREE.Mesh(new THREE.BoxGeometry(2.61,.12,2.1),materials.purple);cover.position.set(0,.9,.55);g.add(cover);
+ for(const xoff of [-.67,.67]){
+  const pillow=new THREE.Mesh(new THREE.BoxGeometry(.85,.16,.62),materials.white);pillow.position.set(xoff,.91,-1.15);g.add(pillow);
  }
-
- const headboard=new THREE.Mesh(new THREE.BoxGeometry(2.9,1.35,.18),materials.wood);
- headboard.position.set(0,1.02,-1.88);g.add(headboard);
-
- addCollider(x,z,3.25,4.1,'furniture');
- return g;
+ const head=new THREE.Mesh(new THREE.BoxGeometry(2.85,1.2,.16),materials.wood);head.position.set(0,.95,-1.78);g.add(head);
+ furnitureCollider(x,z,3,3.9,rotation);return g;
 }
-
 function makeWardrobe(x,z,rotation=0){
- const g=new THREE.Group();
- g.position.set(x,0,z);
- g.rotation.y=rotation;
- scene.add(g);
-
- const shell=new THREE.Mesh(new THREE.BoxGeometry(2,3,.9),materials.wood);
- shell.position.y=1.5;g.add(shell);
-
- const inner=new THREE.Mesh(new THREE.BoxGeometry(1.8,2.7,.04),materials.dark);
- inner.position.set(0,1.5,.47);g.add(inner);
-
+ const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rotation;scene.add(g);
+ const shell=new THREE.Mesh(new THREE.BoxGeometry(1.9,2.9,.85),materials.wood);shell.position.y=1.45;g.add(shell);
+ const inside=new THREE.Mesh(new THREE.BoxGeometry(1.72,2.65,.035),materials.dark);inside.position.set(0,1.45,.445);g.add(inside);
  for(const side of [-1,1]){
-  const panel=new THREE.Mesh(new THREE.BoxGeometry(.94,2.72,.09),materials.wood);
-  panel.position.set(side*.48,1.5,.52);g.add(panel);
-
-  const handle=new THREE.Mesh(new THREE.SphereGeometry(.045,10,8),materials.metal);
-  handle.position.set(side*.48+.3,1.5,.59);g.add(handle);
+  const panel=new THREE.Mesh(new THREE.BoxGeometry(.84,2.62,.07),materials.wood);panel.position.set(side*.43,1.45,.49);g.add(panel);
+  const handle=new THREE.Mesh(new THREE.SphereGeometry(.045,10,8),materials.metal);handle.position.set(side*.43+.25,1.45,.55);g.add(handle);
  }
-
- addCollider(x,z,2.25,1.15,'furniture');
- return g;
+ furnitureCollider(x,z,2.1,1.1,rotation);return g;
 }
 
+/* Proper open-front drawer boxes, with individual fronts and interiors. */
 function makeCabinet(x,z,name,index,rotation=0){
- const g=new THREE.Group();
- g.position.set(x,0,z);
- g.rotation.y=rotation;
- scene.add(g);
+ const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rotation;scene.add(g);
+ const body=new THREE.Mesh(new THREE.BoxGeometry(1.7,1.35,.78),materials.wood);body.position.y=.72;g.add(body);
+ const top=new THREE.Mesh(new THREE.BoxGeometry(1.84,.12,.9),materials.marble);top.position.y=1.43;g.add(top);
+ const toe=new THREE.Mesh(new THREE.BoxGeometry(1.55,.12,.7),materials.dark);toe.position.set(0,.12,0);g.add(toe);
 
- const body=new THREE.Mesh(new THREE.BoxGeometry(1.65,1.25,.75),materials.wood);
- body.position.y=.65;g.add(body);
-
- const top=new THREE.Mesh(new THREE.BoxGeometry(1.8,.12,.88),materials.marble);
- top.position.y=1.32;g.add(top);
-
- const drawerGroup=new THREE.Group();
- drawerGroup.position.set(0,.65,.39);
- g.add(drawerGroup);
-
- for(let i=0;i<2;i++){
-  const drawer=new THREE.Mesh(new THREE.BoxGeometry(.68,.46,.09),materials.dark);
-  drawer.position.set(i===0?-.4:.4,0,.04);
-  drawerGroup.add(drawer);
-
-  const handle=new THREE.Mesh(new THREE.SphereGeometry(.045,10,8),materials.metal);
-  handle.position.set(i===0?-.4:.4,0,.11);
-  drawerGroup.add(handle);
+ const drawers=[];
+ for(let i=0;i<3;i++){
+  const y=.38+i*.39;
+  const tray=new THREE.Group();tray.position.set(0,y,.39);g.add(tray);
+  const bottom=new THREE.Mesh(new THREE.BoxGeometry(1.48,.055,.62),materials.dark);bottom.position.z=.18;tray.add(bottom);
+  const left=new THREE.Mesh(new THREE.BoxGeometry(.055,.22,.62),materials.wood);left.position.set(-.71,.12,.18);tray.add(left);
+  const right=new THREE.Mesh(new THREE.BoxGeometry(.055,.22,.62),materials.wood);right.position.set(.71,.12,.18);tray.add(right);
+  const back=new THREE.Mesh(new THREE.BoxGeometry(1.48,.22,.055),materials.wood);back.position.set(0,.12,.47);tray.add(back);
+  const front=new THREE.Mesh(new THREE.BoxGeometry(1.62,.3,.09),materials.wood);front.position.set(0,.12,-.13);tray.add(front);
+  const inset=new THREE.Mesh(new THREE.BoxGeometry(1.38,.19,.018),materials.dark);inset.position.set(0,.12,-.077);tray.add(inset);
+  const handle=new THREE.Mesh(new THREE.BoxGeometry(.28,.045,.045),materials.metal);handle.position.set(0,.12,-.045);tray.add(handle);
+  drawers.push({tray,open:false});
  }
-
- const frontHit=new THREE.Mesh(
-  new THREE.BoxGeometry(1.55,1.15,.22),
-  new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false})
- );
- frontHit.position.set(0,.68,.47);
- g.add(frontHit);
-
- frontHit.userData={
-  type:'cabinet',name,index,open:false,
-  group:g,drawerGroup,contents:null,searched:false
- };
-
- interactables.push(frontHit);
- searchContainers.push(frontHit);
- cabinetItems.push({target:frontHit,group:g,drawerGroup});
-
- addCollider(x,z,1.9,1.15,'furniture');
+ const hit=new THREE.Mesh(new THREE.BoxGeometry(1.65,1.28,.2),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
+ hit.position.set(0,.72,.5);g.add(hit);
+ hit.userData={type:'cabinet',name,index,group:g,drawers,open:false,contents:null,searched:false};
+ interactables.push(hit);searchContainers.push(hit);cabinetItems.push({target:hit,group:g,drawers});
+ furnitureCollider(x,z,1.95,1.2,rotation);
  return g;
 }
-
-function makeTable(x,z,w=2.5,d=1.5){
- const g=new THREE.Group();
- g.position.set(x,0,z);
- scene.add(g);
-
- const top=new THREE.Mesh(new THREE.BoxGeometry(w,.16,d),materials.wood);
- top.position.y=.92;g.add(top);
-
- for(const dx of [-w*.42,w*.42]){
-  for(const dz of [-d*.38,d*.38]){
-   const leg=new THREE.Mesh(new THREE.BoxGeometry(.13,.9,.13),materials.metal);
-   leg.position.set(dx,.45,dz);g.add(leg);
-  }
+function makeTable(x,z,w=2.5,d=1.5,rotation=0){
+ const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rotation;scene.add(g);
+ const top=new THREE.Mesh(new THREE.BoxGeometry(w,.16,d),materials.wood);top.position.y=.92;g.add(top);
+ for(const dx of [-w*.42,w*.42])for(const dz of [-d*.38,d*.38]){
+  const leg=new THREE.Mesh(new THREE.BoxGeometry(.13,.9,.13),materials.metal);leg.position.set(dx,.45,dz);g.add(leg);
  }
-
- addCollider(x,z,w+.2,d+.2,'furniture');
- return g;
+ furnitureCollider(x,z,w+.2,d+.2,rotation);return g;
 }
-
 function makePlant(x,z){
- const pot=new THREE.Mesh(new THREE.CylinderGeometry(.25,.32,.48,16),materials.dark);
- pot.position.set(x,.24,z);
- scene.add(pot);
-
- const soil=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.04,16),materials.wood);
- soil.position.set(x,.49,z);
- scene.add(soil);
-
+ const pot=new THREE.Mesh(new THREE.CylinderGeometry(.25,.32,.48,16),materials.dark);pot.position.set(x,.24,z);scene.add(pot);
+ const soil=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.04,16),materials.wood);soil.position.set(x,.49,z);scene.add(soil);
  for(let i=0;i<6;i++){
   const leaf=new THREE.Mesh(new THREE.SphereGeometry(.23,10,8),materials.leaf);
-  leaf.scale.set(.7,1.8,.65);
-  leaf.position.set(x+Math.sin(i)*.24,.95+Math.cos(i*2)*.12,z+Math.cos(i)*.24);
-  leaf.rotation.z=Math.sin(i)*.4;
-  scene.add(leaf);
+  leaf.scale.set(.7,1.8,.65);leaf.position.set(x+Math.sin(i)*.24,.95+Math.cos(i*2)*.12,z+Math.cos(i)*.24);leaf.rotation.z=Math.sin(i)*.4;scene.add(leaf);
  }
-
  addCollider(x,z,.65,.65,'furniture');
 }
-
-function makeDoor(x,z,axis='x',name='Room door'){
- const hinge=new THREE.Group();
- hinge.position.set(x,0,z);
- scene.add(hinge);
-
- const width=1.5,height=3.2;
-
- const slab=new THREE.Mesh(new THREE.BoxGeometry(width,height,.13),materials.door);
- slab.position.set(width/2,height/2,0);
- hinge.add(slab);
-
- const inset=new THREE.Mesh(new THREE.BoxGeometry(width-.22,height-.3,.035),materials.wood);
- inset.position.set(width/2,height/2,.085);
- hinge.add(inset);
-
- const handle=new THREE.Mesh(new THREE.SphereGeometry(.065,12,10),materials.metal);
- handle.position.set(width-.18,1.55,.17);
- hinge.add(handle);
-
- const hit=new THREE.Mesh(
-  new THREE.BoxGeometry(width,3.4,.35),
-  new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false})
- );
- hit.position.set(width/2,1.65,0);
- hinge.add(hit);
-
- const tag='door-'+doors.length;
- hit.userData={type:'door',hinge,open:false,name,tag};
-
- interactables.push(hit);
- doors.push({hinge,hit,open:false,x,z,axis,tag});
-
- addCollider(
-  x+(axis==='x'?width/2:0),
-  z+(axis==='z'?width/2:0),
-  axis==='x'?width:.25,
-  axis==='z'?width:.25,
-  tag
- );
-
- return hinge;
+function makeTV(x,z){
+ addBox(x,1.65,z,3.8,2.05,.16,materials.black,false);
+ addBox(x,1.65,z-.095,3.55,1.78,.025,materials.screen,false);
 }
 
+/* Doors are centred in real openings and connect two walkable spaces. */
+function makeDoor(x,z,wallAxis='x',name='Room door'){
+ const hinge=new THREE.Group();hinge.position.set(x,0,z);scene.add(hinge);
+ const width=1.55,height=3.25;
+ const slab=new THREE.Mesh(new THREE.BoxGeometry(width,height,.12),materials.door);
+ slab.position.set(width/2,height/2,0);hinge.add(slab);
+ const panel=new THREE.Mesh(new THREE.BoxGeometry(width-.2,height-.25,.035),materials.wood);
+ panel.position.set(width/2,height/2,.08);hinge.add(panel);
+ const handle=new THREE.Mesh(new THREE.SphereGeometry(.06,12,10),materials.metal);
+ handle.position.set(width-.18,1.55,.14);hinge.add(handle);
+ if(wallAxis==='z')hinge.rotation.y=Math.PI/2;
+ const hit=new THREE.Mesh(new THREE.BoxGeometry(width,3.4,.3),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
+ hit.position.set(width/2,1.65,0);hinge.add(hit);
+ const tag='door-'+doors.length;
+ hit.userData={type:'door',hinge,open:false,name,tag};
+ interactables.push(hit);
+ doors.push({hinge,hit,open:false,x,z,axis:wallAxis,tag});
+ addCollider(x,z,wallAxis==='x'?width:.25,wallAxis==='z'?width:.25,tag);
+ return hinge;
+}
 function addKeyMesh(index){
  const key=new THREE.Group();
-
- const ring=new THREE.Mesh(new THREE.TorusGeometry(.14,.035,8,18),materials.metal);
- ring.rotation.x=Math.PI/2;
- key.add(ring);
-
- const stem=new THREE.Mesh(new THREE.BoxGeometry(.35,.045,.045),materials.metal);
- stem.position.x=.2;
- key.add(stem);
-
- const tooth=new THREE.Mesh(new THREE.BoxGeometry(.08,.1,.045),materials.metal);
- tooth.position.set(.3,-.06,0);
- key.add(tooth);
-
- key.visible=false;
- key.userData={type:'key',index,collected:false};
- scene.add(key);
- keyMeshes.push(key);
- interactables.push(key);
- return key;
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(.13,.035,8,18),materials.metal);ring.rotation.x=Math.PI/2;key.add(ring);
+ const stem=new THREE.Mesh(new THREE.BoxGeometry(.34,.045,.045),materials.metal);stem.position.x=.2;key.add(stem);
+ const tooth=new THREE.Mesh(new THREE.BoxGeometry(.08,.1,.045),materials.metal);tooth.position.set(.3,-.06,0);key.add(tooth);
+ key.visible=false;key.userData={type:'key',index,collected:false};scene.add(key);keyMeshes.push(key);interactables.push(key);return key;
 }
 
 function buildWorld(){
  scene=new THREE.Scene();
- scene.background=new THREE.Color(0x211a28);
- scene.fog=new THREE.FogExp2(0x211a28,.0028);
+ scene.background=new THREE.Color(0x100d18);
+ scene.fog=new THREE.FogExp2(0x100d18,.006);
 
  camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.08,220);
  camera.position.set(0,1.7,-22.5);
- scene.add(camera);
 
- renderer=new THREE.WebGLRenderer({
-  antialias:graphicsProfile!=='performance',
-  powerPreference:'high-performance'
- });
-
- renderer.setPixelRatio(
-  Math.min(devicePixelRatio||1,graphicsProfile==='high'?1.5:graphicsProfile==='balanced'?1.2:1)
- );
+ renderer=new THREE.WebGLRenderer({antialias:graphicsProfile!=='performance',powerPreference:'high-performance'});
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,graphicsProfile==='high'?1.5:graphicsProfile==='balanced'?1.2:1));
  renderer.setSize(innerWidth,innerHeight);
  renderer.shadowMap.enabled=graphicsProfile==='high';
  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;
- renderer.toneMappingExposure=1.35;
-
+ renderer.toneMappingExposure=1.05;
  $('game').replaceChildren(renderer.domElement);
  clock=new THREE.Clock();
 
- const woodTex=proceduralTexture('#50372d','210,170,140','wood');
- const wallTex=proceduralTexture('#776c78','220,210,225','noise');
- const floorTex=proceduralTexture('#655b60','230,220,230','marble');
- const marbleTex=proceduralTexture('#aaa3a8','255,255,255','marble');
-
+ const woodTex=texture('#49332c','210,170,140','wood');
+ const wallTex=texture('#504957','220,210,225','noise');
+ const floorTex=texture('#514b55','230,220,230','marble');
+ const marbleTex=texture('#aaa3a8','255,255,255','marble');
  for(const t of [woodTex,wallTex,floorTex,marbleTex])t.anisotropy=4;
 
- materials.wall=new THREE.MeshStandardMaterial({map:wallTex,roughness:.88});
- materials.floor=new THREE.MeshStandardMaterial({map:floorTex,roughness:.34});
- materials.wood=new THREE.MeshStandardMaterial({map:woodTex,roughness:.48});
- materials.door=mat(0x38252b,.38);
- materials.dark=mat(0x211923,.43);
- materials.marble=new THREE.MeshStandardMaterial({map:marbleTex,roughness:.23,metalness:.08});
- materials.metal=mat(0x9a8c9c,.24,.8);
- materials.trim=mat(0x9c829f,.35,.5);
- materials.fabric=mat(0x33273d,.92);
+ materials.wall=new THREE.MeshStandardMaterial({map:wallTex,roughness:.9});
+ materials.floor=new THREE.MeshStandardMaterial({map:floorTex,roughness:.4});
+ materials.wood=new THREE.MeshStandardMaterial({map:woodTex,roughness:.5});
+ materials.door=mat(0x30232f,.4);
+ materials.dark=mat(0x17121e,.5);
+ materials.marble=new THREE.MeshStandardMaterial({map:marbleTex,roughness:.25,metalness:.08});
+ materials.metal=mat(0x93869c,.25,.8);
+ materials.trim=mat(0x897494,.38,.45);
+ materials.fabric=mat(0x282033,.95);
  materials.purple=mat(0x67428a,.58);
- materials.white=mat(0xd8d0d5,.55);
- materials.black=mat(0x100d13,.5);
+ materials.white=mat(0xc9c1cd,.6);
+ materials.black=mat(0x0c0a11,.5);
  materials.leaf=mat(0x345b40,.8);
+ materials.screen=mat(0x171225,.2,.25,0x25123e,.25);
 
- const hemi=new THREE.HemisphereLight(0xffead4,0x45364f,1.65);
- const ambient=new THREE.AmbientLight(0xffdfc4,.65);
+ /* Very faint room visibility; no ceiling fixtures or room point lights. */
+ const hemi=new THREE.HemisphereLight(0x9b83b4,0x17121e,.22);
+ const ambient=new THREE.AmbientLight(0x88749e,.16);
  scene.add(hemi,ambient);
+ const rim=new THREE.DirectionalLight(0x6f5a8a,.12);rim.position.set(-10,15,8);scene.add(rim);
 
- const sun=new THREE.DirectionalLight(0xffe2c4,1.35);
- sun.position.set(-18,28,-12);
- sun.castShadow=graphicsProfile==='high';
-
- if(graphicsProfile==='high'){
-  sun.shadow.mapSize.set(1024,1024);
-  sun.shadow.camera.left=-35;
-  sun.shadow.camera.right=35;
-  sun.shadow.camera.top=35;
-  sun.shadow.camera.bottom=-35;
- }
- scene.add(sun);
-
- // Mansion floor and ceiling.
  addBox(0,-.22,0,54,.44,54,materials.floor,false);
  addBox(0,4.05,0,54,.3,54,materials.dark,false);
 
- // Exterior walls. The front entrance has a clear opening.
- addWall(-27,0,.4,54);
- addWall(27,0,.4,54);
- addWall(0,27,54,.4);
- addWall(-14,-27,26,.4);
- addWall(14,-27,26,.4);
+ /* Exterior walls and the front entrance opening. */
+ addWall(-27,0,.4,54);addWall(27,0,.4,54);addWall(0,27,54,.4);
+ addWall(-14,-27,26,.4);addWall(14,-27,26,.4);
 
- // Interior room divisions and wide arched openings.
+ /* Main interior walls are split around wide walk-through openings. */
  for(const x of [-9,9]){
-  addWall(x,-20,.25,14);
-  addWall(x,20,.25,14);
-  addWall(x,-2.5,.25,9);
-  addWall(x,2.5,.25,9);
+  addWall(x,-20,.25,14);addWall(x,20,.25,14);
+  addWall(x,-2.5,.25,9);addWall(x,2.5,.25,9);
   addArch(x,0,3.2,'z');
  }
-
  for(const z of [-9,9]){
-  addWall(-20,z,14,.25);
-  addWall(20,z,14,.25);
-  addWall(-2.5,z,9,.25);
-  addWall(2.5,z,9,.25);
+  addWall(-20,z,14,.25);addWall(20,z,14,.25);
+  addWall(-2.5,z,9,.25);addWall(2.5,z,9,.25);
   addArch(0,z,3.2,'x');
  }
 
- // Private-room partitions.
- addWall(-18,-17,18,.22);
- addWall(-18,-7,18,.22);
- addWall(-18,3,18,.22);
- addWall(-18,13,18,.22);
+ /* A few proper private-room partitions with matching door openings.
+    These doors open into rooms, not into a second wall. */
+ addWall(-18,-17,18,.22);addWall(-18,-7,18,.22);
+ addWall(-18,3,18,.22);addWall(-18,13,18,.22);
+ addWall(18,-17,18,.22);addWall(18,-7,18,.22);
+ addWall(18,3,18,.22);addWall(18,13,18,.22);
+ addWall(-18,-12,.22,10);addWall(18,-12,.22,10);
+ addWall(-18,8,.22,10);addWall(18,8,.22,10);
 
- addWall(18,-17,18,.22);
- addWall(18,-7,18,.22);
- addWall(18,3,18,.22);
- addWall(18,13,18,.22);
+ /* These doors sit at the ends of the short partitions. */
+ makeDoor(-18,-16,'z','Guest bedroom');
+ makeDoor(18,-16,'z','Office');
+ makeDoor(-18,4,'z','Bedroom');
+ makeDoor(18,4,'z','Bathroom');
 
- addWall(-18,-12,.22,10);
- addWall(18,-12,.22,10);
- addWall(-18,8,.22,10);
- addWall(18,8,.22,10);
+ for(const x of [-26.65,26.65])addBox(x,.13,0,.12,.25,52,materials.trim,false);
+ for(const z of [-26.65,26.65])addBox(0,.13,z,52,.25,.12,materials.trim,false);
 
- // Private room doors.
- makeDoor(-18,-16,'z','Guest bedroom door');
- makeDoor(16,-16,'z','Office door');
- makeDoor(-18,4,'z','Bedroom door');
- makeDoor(16,4,'z','Bathroom door');
-
- // Decorative perimeter trim.
- for(const x of [-26.65,26.65]){
-  addBox(x,.13,0,.12,.25,52,materials.trim,false);
- }
- for(const z of [-26.65,26.65]){
-  addBox(0,.13,z,52,.25,.12,materials.trim,false);
- }
-
- // Grand front entrance.
- const entrance=new THREE.Group();
- scene.add(entrance);
-
- const slab=new THREE.Mesh(new THREE.BoxGeometry(4.4,3.5,.25),materials.door);
- slab.position.set(0,1.75,0);
- entrance.add(slab);
-
- const inset=new THREE.Mesh(new THREE.BoxGeometry(3.8,3.05,.06),materials.wood);
- inset.position.set(0,1.75,.16);
- entrance.add(inset);
-
+ /* Front door and lock details. */
+ const entrance=new THREE.Group();scene.add(entrance);
+ const slab=new THREE.Mesh(new THREE.BoxGeometry(4.4,3.5,.25),materials.door);slab.position.set(0,1.75,0);entrance.add(slab);
+ const inset=new THREE.Mesh(new THREE.BoxGeometry(3.8,3.05,.06),materials.wood);inset.position.set(0,1.75,.16);entrance.add(inset);
  for(const x of [-1.35,1.35]){
-  const panel=new THREE.Mesh(new THREE.BoxGeometry(.8,2.45,.07),materials.door);
-  panel.position.set(x,1.75,.22);
-  entrance.add(panel);
+  const panel=new THREE.Mesh(new THREE.BoxGeometry(.8,2.45,.07),materials.door);panel.position.set(x,1.75,.22);entrance.add(panel);
  }
-
- entrance.position.set(0,0,-26.75);
- window.exitDoor=entrance;
-
+ entrance.position.set(0,0,-26.75);window.exitDoor=entrance;
  const keypad=addBox(2.85,1.5,-26.45,.25,.42,.12,materials.black,false);
- keypad.userData.type='keypad';
- interactables.push(keypad);
- window.keypad=keypad;
+ keypad.userData.type='keypad';interactables.push(keypad);window.keypad=keypad;
+ for(let i=0;i<4;i++)addBox(-1.3+i*.86,1.5,-26.58,.28,.42,.1,materials.metal,false);
 
- for(let i=0;i<4;i++){
-  const lock=addBox(-1.3+i*.86,1.5,-26.58,.28,.42,.1,materials.metal,false);
-  lock.userData.type='lock';
- }
+ addEntranceIndicator();
 
- // Lights are reduced on lower-powered devices.
- const lightPositions=[];
- for(const x of [-20,-10,0,10,20]){
-  for(const z of [-20,-10,0,10,20])lightPositions.push([x,z]);
- }
+ /* Lounge: properly grouped seating, coffee tables and side tables. */
+ makeSofa(-17,-18,Math.PI/2);makeSofa(-11,-18,Math.PI/2);
+ makeTable(-14,-18,2.3,1.15);
+ makeTable(-20,-14,1,1);makeTable(-9,-14,1,1);
+ makePlant(-23,-23);makePlant(-5,-23);
 
- const lightLimit=graphicsProfile==='high'?25:graphicsProfile==='balanced'?16:9;
- lightPositions.slice(0,lightLimit).forEach(p=>addRoomLight(p[0],p[1]));
-
- // Lounge.
- makeSofa(-17,-18,Math.PI/2);
- makeSofa(-11,-18,Math.PI/2);
- makeTable(-14,-18,2.7,1.5);
- makePlant(-23,-23);
- makePlant(-5,-23);
-
- // Dining room.
+ /* Dining room: table and evenly spaced chairs. */
  makeTable(0,-16,7,3.1);
- for(const x of [-2.5,0,2.5]){
-  for(const z of [-18.2,-13.8]){
-   addBox(x,.55,z,.75,1.05,.75,materials.fabric,true);
-  }
+ for(const x of [-2.5,0,2.5])for(const z of [-18.2,-13.8]){
+  const chair=new THREE.Group();chair.position.set(x,0,z);scene.add(chair);
+  const seat=new THREE.Mesh(new THREE.BoxGeometry(.72,.16,.72),materials.fabric);seat.position.y=.55;chair.add(seat);
+  const back=new THREE.Mesh(new THREE.BoxGeometry(.72,.85,.13),materials.fabric);back.position.set(0,.98,-.28);chair.add(back);
+  furnitureCollider(x,z,.85,.85);
  }
 
- // Kitchen.
- for(const x of [12,16,20,24]){
-  addBox(x,.65,-21,2.4,1.3,1.1,materials.marble,true);
- }
- makeTable(18,-14,5,2);
+ /* Kitchen counters and island. */
+ for(const x of [12,15,18,21,24])addBox(x,.65,-21,2.1,1.3,1.05,materials.marble,true,'furniture');
+ makeTable(18,-14,4.5,1.8);
+ for(const x of [12,15,18,21,24])addBox(x,2.15,-21,2.1,.12,.12,materials.wood,false);
 
- // Entertainment room.
- makeSofa(17,-4,Math.PI);
- makeSofa(22,1,Math.PI/2);
- addBox(17,1.6,5,4.8,2.1,.22,materials.black,true);
- addBox(17,1.62,4.86,4.2,1.5,.04,materials.dark,false);
+ /* Entertainment room. */
+ makeSofa(17,-4,Math.PI);makeSofa(22,1,Math.PI/2);
+ makeTV(17,5);
+ makeTable(20,-1,2.2,1.1);
 
- // Bedrooms.
- makeBed(-19,-3,Math.PI/2);
- makeWardrobe(-23,-7,Math.PI/2);
- makeBed(19,-3,Math.PI/2);
- makeWardrobe(23,-7,Math.PI/2);
- makeBed(-19,17,Math.PI/2);
- makeWardrobe(-23,13,Math.PI/2);
- makeBed(19,17,Math.PI/2);
- makeWardrobe(23,13,Math.PI/2);
-
- // Office and library.
+ /* Bedrooms and office. */
+ makeBed(-19,-3,Math.PI/2);makeWardrobe(-23,-7,Math.PI/2);
+ makeBed(19,-3,Math.PI/2);makeWardrobe(23,-7,Math.PI/2);
+ makeBed(-19,17,Math.PI/2);makeWardrobe(-23,13,Math.PI/2);
+ makeBed(19,17,Math.PI/2);makeWardrobe(23,13,Math.PI/2);
  makeTable(14,17,4.2,2);
- for(let z=11;z<=22;z+=2){
-  addBox(25,1.3,z,.65,2.6,1.5,materials.wood,true);
- }
+ makeTable(22,17,1.3,1);
+ for(let z=11;z<=22;z+=2)addBox(25,1.3,z,.65,2.6,1.5,materials.wood,true,'furniture');
 
- // Hallway furniture.
- makeTable(-4,3,2.5,1.1);
- makePlant(-24,0);
- makePlant(24,0);
- makePlant(-24,22);
- makePlant(24,22);
+ /* Hallway furniture is kept clear of doorways. */
+ makeTable(-4,3,2.2,1);
+ makePlant(-24,0);makePlant(24,0);makePlant(-24,22);makePlant(24,22);
 
- // Searchable drawers and cupboards.
+ /* Many more searchable drawers and cupboards, distributed around rooms. */
  const cabinets=[
-  [-23,-21,'Entrance console'],
-  [-7,-20,'Dining sideboard'],
-  [22,-22,'Kitchen cupboards'],
-  [11,-12,'Entertainment cabinet'],
-  [-23,-2,'Guest bedroom drawers'],
-  [22,-2,'Bedroom dresser'],
-  [-23,18,'Bedroom cabinet'],
-  [22,18,'Office drawers'],
-  [0,22,'Hall storage'],
-  [5,5,'Display cabinet']
+  [-23,-21,'Entrance console'],[-7,-20,'Dining sideboard'],[22,-22,'Kitchen drawers'],
+  [11,-12,'Entertainment cabinet'],[-23,-2,'Guest bedroom dresser'],
+  [22,-2,'Bedroom dresser'],[-23,18,'Bedroom cabinet'],[22,18,'Office drawers'],
+  [0,22,'Hall storage'],[5,5,'Display cabinet'],[-11,-12,'Lounge sideboard'],
+  [10,-3,'TV console'],[-5,12,'Hall dresser'],[24,7,'Storage drawers'],
+  [-24,7,'Guest storage'],[5,-23,'Entry storage']
  ];
+ cabinets.forEach((p,i)=>makeCabinet(p[0],p[1],p[2],i));
 
- cabinets.forEach((p,i)=>makeCabinet(p[0],p[1],p[2],i,0));
+ const note=new THREE.Mesh(new THREE.BoxGeometry(.42,.025,.3),mat(0xe5d9b8));
+ note.position.set(5,1.42,5);note.visible=false;scene.add(note);
+ note.userData={type:'note'};interactables.push(note);window.accessNote=note;
 
- // Access-code note.
- const note=new THREE.Mesh(
-  new THREE.BoxGeometry(.42,.025,.3),
-  mat(0xe5d9b8)
- );
- note.position.set(5,1.42,5);
- note.visible=false;
- scene.add(note);
- note.userData={type:'note'};
- interactables.push(note);
- window.accessNote=note;
-
- // Four collectible keys.
  for(let i=0;i<4;i++)addKeyMesh(i);
 
- // Fictional Demon character.
- demon=new THREE.Group();
- scene.add(demon);
-
- const torso=new THREE.Mesh(
-  new THREE.CapsuleGeometry(.42,1.05,5,12),
-  materials.black
- );
- torso.position.y=1.18;
- demon.add(torso);
-
- const coat=new THREE.Mesh(new THREE.BoxGeometry(.9,1.1,.5),materials.dark);
- coat.position.set(0,1.15,0);
- demon.add(coat);
-
- const head=new THREE.Mesh(new THREE.SphereGeometry(.35,18,14),mat(0x392532));
- head.position.y=2.12;
- demon.add(head);
-
- const hair=new THREE.Mesh(new THREE.SphereGeometry(.42,14,12),materials.black);
- hair.scale.set(1,1.1,1);
- hair.position.y=2.35;
- demon.add(hair);
-
+ /* Fictional Demon character with a faint purple edge-lit silhouette. */
+ demon=new THREE.Group();scene.add(demon);
+ const demonMat=mat(0x100b17,.85,0,0x24102e,.22);
+ const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.42,1.05,5,12),demonMat);torso.position.y=1.18;demon.add(torso);
+ const coat=new THREE.Mesh(new THREE.BoxGeometry(.9,1.1,.5),mat(0x17101e,.8,0,0x28123a,.18));coat.position.set(0,1.15,0);demon.add(coat);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.35,18,14),mat(0x211522,.9,0,0x24102e,.25));head.position.y=2.12;demon.add(head);
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(.42,14,12),materials.black);hair.scale.set(1,1.1,1);hair.position.y=2.35;demon.add(hair);
  for(let i=-3;i<=3;i++){
-  const dread=new THREE.Mesh(new THREE.CylinderGeometry(.045,.03,.7,8),materials.black);
-  dread.position.set(i*.105,1.92,.17);
-  demon.add(dread);
+  const dread=new THREE.Mesh(new THREE.CylinderGeometry(.045,.03,.7,8),materials.black);dread.position.set(i*.105,1.92,.17);demon.add(dread);
  }
-
  for(const x of [-.13,.13]){
-  const eye=new THREE.Mesh(
-   new THREE.SphereGeometry(.045,10,8),
-   new THREE.MeshBasicMaterial({color:0xb00027})
-  );
-  eye.position.set(x,2.14,.32);
-  demon.add(eye);
-  demonEyes.push(eye);
+  const eye=new THREE.Mesh(new THREE.SphereGeometry(.045,10,8),new THREE.MeshBasicMaterial({color:0xb00027}));
+  eye.position.set(x,2.14,.32);demon.add(eye);demonEyes.push(eye);
  }
-
  demon.position.set(0,0,15);
 
- // Flashlight attached to the camera.
- flashlight=new THREE.SpotLight(0xffe6c4,1500,42,.34,.48,1.2);
- flashlight.position.set(0,0,0);
- flashlight.target.position.set(0,0,-1);
- camera.add(flashlight);
- camera.add(flashlight.target);
- flashlight.visible=false;
-
- beam=new THREE.Mesh(
-  new THREE.ConeGeometry(2.5,14,32,1,true),
-  new THREE.MeshBasicMaterial({
-   color:0xffedcf,
-   transparent:true,
-   opacity:.035,
-   depthWrite:false,
-   side:THREE.DoubleSide
-  })
- );
- beam.rotation.x=-Math.PI/2;
- beam.position.set(0,-.22,-7);
- camera.add(beam);
- beam.visible=false;
+ flashlight=new THREE.SpotLight(0xffe6c4,110,35,.34,.48,1.2);
+ flashlight.position.set(0,0,0);flashlight.target.position.set(0,0,-1);
+ camera.add(flashlight);camera.add(flashlight.target);flashlight.visible=false;
+ beam=new THREE.Mesh(new THREE.ConeGeometry(2.1,12,32,1,true),new THREE.MeshBasicMaterial({color:0xffedcf,transparent:true,opacity:.025,depthWrite:false,side:THREE.DoubleSide}));
+ beam.rotation.x=-Math.PI/2;beam.position.set(0,-.22,-6);camera.add(beam);beam.visible=false;
 
  applyBrightness();
 }
 
 function applyBrightness(){
  if(!renderer||!scene)return;
-
- renderer.toneMappingExposure=.9+brightness*.48;
-
+ renderer.toneMappingExposure=.72+brightness*.55;
  scene.children.forEach(o=>{
-  if(o.isHemisphereLight)o.intensity=.8+brightness*.7;
-  if(o.isAmbientLight)o.intensity=.25+brightness*.38;
+  if(o.isHemisphereLight)o.intensity=.12+brightness*.22;
+  if(o.isAmbientLight)o.intensity=.08+brightness*.16;
+  if(o.isDirectionalLight)o.intensity=.07+brightness*.1;
  });
-
- roomLights.forEach(o=>{
-  o.light.intensity=blackout?0:17+brightness*25;
-  o.bulb.visible=!blackout;
- });
-
- scene.fog.density=Math.max(.0012,.004-brightness*.001);
+ roomLights.forEach(o=>{o.light.intensity=blackout?0:.65+brightness*.7;o.bulb.visible=!blackout});
+ scene.fog.density=Math.max(.002,.008-brightness*.006);
 }
-
 function setFlashlight(){
  if(!flashlight)return;
-
- flashlightOn=!flashlightOn;
- flashlight.visible=flashlightOn;
- beam.visible=flashlightOn;
-
+ flashlightOn=!flashlightOn;flashlight.visible=flashlightOn;beam.visible=flashlightOn;
  $('flashstate').textContent='FLASHLIGHT: '+(flashlightOn?'ON':'OFF')+' · F';
  toast(flashlightOn?'Flashlight switched on.':'Flashlight switched off.');
 }
 
-// Original atmospheric audio, started from the Play button.
+/* Original ambient audio generated in-browser. */
 function startAudio(){
  try{
   const AC=window.AudioContext||window.webkitAudioContext;
-
-  if(!AC){
-   $('soundstate').textContent='AUDIO: UNSUPPORTED';
-   return;
-  }
-
+  if(!AC){$('soundstate').textContent='AUDIO: UNSUPPORTED';return}
   if(!audioCtx){
-   audioCtx=new AC();
-
-   master=audioCtx.createGain();
-   master.gain.value=.65;
-   master.connect(audioCtx.destination);
-
-   ambientGain=audioCtx.createGain();
-   ambientGain.gain.value=.8;
-   ambientGain.connect(master);
-
-   threatGain=audioCtx.createGain();
-   threatGain.gain.value=0;
-   threatGain.connect(master);
-
-   const pad1=audioCtx.createOscillator();
-   const pad2=audioCtx.createOscillator();
-   const padFilter=audioCtx.createBiquadFilter();
-   const padGain=audioCtx.createGain();
-
-   pad1.type='sine';
-   pad1.frequency.value=55;
-   pad2.type='triangle';
-   pad2.frequency.value=82.41;
-
-   padFilter.type='lowpass';
-   padFilter.frequency.value=220;
-   padGain.gain.value=.13;
-
-   pad1.connect(padFilter);
-   pad2.connect(padFilter);
-   padFilter.connect(padGain);
-   padGain.connect(ambientGain);
-
-   pad1.start();
-   pad2.start();
-
-   const bass=audioCtx.createOscillator();
-   const bassGain=audioCtx.createGain();
-
-   bass.type='sine';
-   bass.frequency.value=41.2;
-   bassGain.gain.value=.035;
-   bass.connect(bassGain);
-   bassGain.connect(ambientGain);
-   bass.start();
-
-   const threatOsc=audioCtx.createOscillator();
-   const threatOsc2=audioCtx.createOscillator();
-   const threatFilter=audioCtx.createBiquadFilter();
-
-   threatOsc.type='sawtooth';
-   threatOsc.frequency.value=73.4;
-   threatOsc2.type='sine';
-   threatOsc2.frequency.value=110;
-
-   threatFilter.type='lowpass';
-   threatFilter.frequency.value=260;
-
-   threatOsc.connect(threatFilter);
-   threatOsc2.connect(threatFilter);
-   threatFilter.connect(threatGain);
-
-   threatOsc.start();
-   threatOsc2.start();
-
+   audioCtx=new AC();master=audioCtx.createGain();master.gain.value=.65;master.connect(audioCtx.destination);
+   ambientGain=audioCtx.createGain();ambientGain.gain.value=.8;ambientGain.connect(master);
+   threatGain=audioCtx.createGain();threatGain.gain.value=0;threatGain.connect(master);
+   const pad1=audioCtx.createOscillator(),pad2=audioCtx.createOscillator();
+   const filter=audioCtx.createBiquadFilter(),gain=audioCtx.createGain();
+   pad1.type='sine';pad1.frequency.value=55;pad2.type='triangle';pad2.frequency.value=82.41;
+   filter.type='lowpass';filter.frequency.value=220;gain.gain.value=.13;
+   pad1.connect(filter);pad2.connect(filter);filter.connect(gain);gain.connect(ambientGain);pad1.start();pad2.start();
+   const bass=audioCtx.createOscillator(),bassGain=audioCtx.createGain();
+   bass.type='sine';bass.frequency.value=41.2;bassGain.gain.value=.035;bass.connect(bassGain);bassGain.connect(ambientGain);bass.start();
+   const threatOsc=audioCtx.createOscillator(),threatOsc2=audioCtx.createOscillator(),threatFilter=audioCtx.createBiquadFilter();
+   threatOsc.type='sawtooth';threatOsc.frequency.value=73.4;threatOsc2.type='sine';threatOsc2.frequency.value=110;
+   threatFilter.type='lowpass';threatFilter.frequency.value=260;
+   threatOsc.connect(threatFilter);threatOsc2.connect(threatFilter);threatFilter.connect(threatGain);threatOsc.start();threatOsc2.start();
    const notes=[110,130.81,164.81,146.83,98,130.81,164.81,123.47];
-
    function playNote(){
     if(!audioCtx||audioCtx.state!=='running')return;
-
-    const osc=audioCtx.createOscillator();
-    const gain=audioCtx.createGain();
-    const filter=audioCtx.createBiquadFilter();
-
-    osc.type='triangle';
-    osc.frequency.value=notes[noteStep%notes.length];
-
-    filter.type='lowpass';
-    filter.frequency.value=420;
-
-    gain.gain.setValueAtTime(.0001,audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(.045,audioCtx.currentTime+.35);
-    gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+2.7);
-
-    osc.connect(filter);
-    filter.connect(gain);
-    gain.connect(ambientGain);
-
-    osc.start();
-    osc.stop(audioCtx.currentTime+2.8);
-    noteStep++;
+    const osc=audioCtx.createOscillator(),g=audioCtx.createGain(),f=audioCtx.createBiquadFilter();
+    osc.type='triangle';osc.frequency.value=notes[noteStep++%notes.length];f.type='lowpass';f.frequency.value=420;
+    g.gain.setValueAtTime(.0001,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.045,audioCtx.currentTime+.35);
+    g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+2.7);
+    osc.connect(f);f.connect(g);g.connect(ambientGain);osc.start();osc.stop(audioCtx.currentTime+2.8);
    }
-
-   musicTimer=setInterval(playNote,2100);
-   playNote();
+   musicTimer=setInterval(playNote,2100);playNote();
   }
-
   if(audioCtx.state==='suspended')audioCtx.resume();
   $('soundstate').textContent='AUDIO: ON';
-
- }catch(err){
-  console.error(err);
-  $('soundstate').textContent='AUDIO: ERROR';
- }
+ }catch(err){console.error(err);$('soundstate').textContent='AUDIO: ERROR'}
 }
-
-function setMusicVolume(v){
- if(master&&audioCtx){
-  master.gain.setTargetAtTime(v,audioCtx.currentTime,.08);
- }
- $('musicval').textContent=Math.round(v*100)+'%';
-}
-
+function setMusicVolume(v){if(master&&audioCtx)master.gain.setTargetAtTime(v,audioCtx.currentTime,.08);$('musicval').textContent=Math.round(v*100)+'%'}
 function setThreat(amount){
  if(!threatGain||!audioCtx)return;
-
- const target=mode==='explore'?0:Math.max(0,Math.min(.3,amount*.3));
- threatGain.gain.setTargetAtTime(target,audioCtx.currentTime,.45);
+ threatGain.gain.setTargetAtTime(mode==='explore'?0:Math.max(0,Math.min(.3,amount*.3)),audioCtx.currentTime,.45);
 }
 
 function resetGame(){
- keysFound=0;
- locksOpen=0;
- hasCode=false;
- lives=3;
-
+ keysFound=0;locksOpen=0;hasCode=false;lives=3;
  accessCode=String(Math.floor(1000+Math.random()*9000));
-
- blackout=false;
- blackoutClock=40;
- lostSightTime=0;
- demonAlert=false;
- lastSeen.set(0,0,15);
-
- keyMeshes.forEach(k=>{
-  k.visible=false;
-  k.userData.collected=false;
- });
-
- // Reset all searchable containers and their drawer positions.
- searchContainers.forEach(s=>{
-  s.userData.searched=false;
-  s.userData.open=false;
-  s.userData.contents=null;
- });
-
+ blackout=false;blackoutClock=40;lostSightTime=0;demonAlert=false;lastSeen.set(0,0,15);
+ keyMeshes.forEach(k=>{k.visible=false;k.userData.collected=false});
  cabinetItems.forEach(c=>{
-  c.target.userData.open=false;
-  c.target.userData.searched=false;
-  c.target.userData.contents=null;
-  c.drawerGroup.position.z=.39;
+  c.target.userData.open=false;c.target.userData.searched=false;c.target.userData.contents=null;
+  c.drawers.forEach(d=>{d.open=false;d.tray.position.z=.39});
  });
-
- // Reset room doors and their individual collision boxes.
  doors.forEach(d=>{
-  d.open=false;
-  d.hit.userData.open=false;
-  d.hinge.rotation.y=0;
+  d.open=false;d.hit.userData.open=false;d.hinge.rotation.y=d.axis==='z'?Math.PI/2:0;
   colliders=colliders.filter(c=>c.tag!==d.tag);
-
-  addCollider(
-   d.x+(d.axis==='x'?.75:0),
-   d.z+(d.axis==='z'?.75:0),
-   d.axis==='x'?1.5:.25,
-   d.axis==='z'?1.5:.25,
-   d.tag
-  );
+  addCollider(d.x,d.z,d.axis==='x'?1.55:.25,d.axis==='z'?1.55:.25,d.tag);
  });
-
- // Randomise the four keys and the code note.
  const shuffled=[...cabinetItems].sort(()=>Math.random()-.5);
-
- shuffled.slice(0,4).forEach((c,i)=>{
-  c.target.userData.contents={type:'key',index:i};
- });
-
+ shuffled.slice(0,4).forEach((c,i)=>c.target.userData.contents={type:'key',index:i});
  shuffled[4].target.userData.contents={type:'note'};
-
  if(window.accessNote)window.accessNote.visible=false;
-
- $('lives').textContent='3';
- updateHUD();
-
- camera.position.set(0,1.7,-22.5);
- player.yaw=0;
- player.pitch=0;
- camera.rotation.set(0,0,0);
-
- demon.position.set(0,0,15);
- demon.rotation.y=Math.PI;
- demon.visible=mode!=='explore';
-
+ $('lives').textContent='3';updateHUD();
+ camera.position.set(0,1.7,-22.5);player.yaw=0;player.pitch=0;camera.rotation.set(0,0,0);
+ demon.position.set(0,0,15);demon.rotation.y=Math.PI;demon.visible=mode!=='explore';
  demonEyes.forEach(e=>e.visible=false);
-
- flashlightOn=false;
- flashlight.visible=false;
- beam.visible=false;
-
+ flashlightOn=false;flashlight.visible=false;beam.visible=false;
  $('flashstate').textContent='FLASHLIGHT: OFF · F';
- $('objective').textContent=mode==='explore'
-  ?'Explore freely. The Demon is inactive.'
-  :'Search the mansion for four keys and the access code.';
-
+ $('objective').textContent=mode==='explore'?'Explore freely. The Demon is inactive.':'Search the mansion for four keys and the access code.';
  applyBrightness();
 }
-
-function updateHUD(){
- $('keys').textContent=keysFound+' / 4';
- $('locks').textContent=locksOpen+' / 4';
- $('lives').textContent=lives;
-}
-
-function setLoad(percent,status){
- $('loadstatus').textContent=status;
- $('loadbar').style.width=percent+'%';
- $('loadpercent').textContent=percent+'%';
-}
+function updateHUD(){$('keys').textContent=keysFound+' / 4';$('locks').textContent=locksOpen+' / 4';$('lives').textContent=lives}
+function setLoad(p,s){$('loadstatus').textContent=s;$('loadbar').style.width=p+'%';$('loadpercent').textContent=p+'%'}
 
 async function startGame(){
  if(gameOn)return;
-
  mode=document.querySelector('.mode-btn.active').dataset.mode;
-
- // Resume audio immediately during the user's Play click.
- startAudio();
-
- $('hud').style.display='none';
- $('codebox').classList.add('hidden');
- fadeTo('loading');
-
+ startAudio();$('hud').style.display='none';$('codebox').classList.add('hidden');fadeTo('loading');
  setLoad(5,'Preparing the mansion...');
- await new Promise(resolve=>setTimeout(resolve,80));
-
+ await new Promise(r=>setTimeout(r,80));
  try{
-  setLoad(15,'Checking device graphics capabilities...');
   applyGraphicsChoice();
-  await new Promise(resolve=>setTimeout(resolve,50));
-
   if(!worldBuilt){
-   setLoad(30,'Generating mansion textures and materials...');
-   await new Promise(resolve=>setTimeout(resolve,60));
-
-   setLoad(45,'Building the mansion architecture...');
-   await new Promise(resolve=>setTimeout(resolve,60));
-
-   buildWorld();
-   worldBuilt=true;
-  }else{
-   setLoad(65,'Restoring the mansion...');
-   await new Promise(resolve=>setTimeout(resolve,50));
+   setLoad(25,'Creating high-detail materials...');
+   await new Promise(r=>setTimeout(r,50));
+   setLoad(45,'Building mansion architecture and furniture...');
+   buildWorld();worldBuilt=true;
   }
-
-  setLoad(80,'Hiding keys and generating a new access code...');
-  resetGame();
-
-  setLoad(92,'Preparing lighting, controls and sound...');
-  await new Promise(resolve=>setTimeout(resolve,60));
-
+  setLoad(75,'Randomising keys and access code...');resetGame();
+  setLoad(92,'Preparing controls, lighting and sound...');
+  await new Promise(r=>setTimeout(r,100));
   setLoad(100,'The mansion is ready.');
-
-  await new Promise(resolve=>setTimeout(resolve,250));
-
+  await new Promise(r=>setTimeout(r,180));
   $('loading').classList.add('fade');
   setTimeout(()=>{
-   $('loading').classList.add('hidden');
-   $('loading').classList.remove('fade');
-
-   gameOn=true;
-   paused=false;
-   $('hud').style.display='block';
-
+   $('loading').classList.add('hidden');$('loading').classList.remove('fade');
+   gameOn=true;paused=false;$('hud').style.display='block';
    if(audioCtx?.state==='suspended')audioCtx.resume();
-
-   clock.start();
-   renderer.domElement.requestPointerLock?.();
-
-   cancelAnimationFrame(animationId);
-   animate();
-  },500);
-
+   clock.start();renderer.domElement.requestPointerLock?.();
+   cancelAnimationFrame(animationId);animate();
+  },450);
  }catch(err){
-  console.error(err);
-  gameOn=false;
+  console.error(err);gameOn=false;
   $('loadstatus').textContent='The 3D scene could not start. Check your internet connection and try again.';
-  $('loadpercent').textContent='ERROR';
-  toast('The 3D scene could not start.');
+  $('loadpercent').textContent='ERROR';toast('The 3D scene could not start.');
  }
 }
 
 function getInteractable(){
  if(!camera||!scene)return null;
-
  const direction=new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion);
- raycaster.set(camera.position,direction);
- raycaster.far=3.5;
-
+ raycaster.set(camera.position,direction);raycaster.far=3.5;
  const visible=interactables.filter(o=>o.visible!==false);
  const hits=raycaster.intersectObjects(visible,true);
-
  if(!hits.length)return null;
-
  let obj=hits[0].object;
-
  while(obj&&!obj.userData.type)obj=obj.parent;
-
  if(!obj||hits[0].distance>3.5)return null;
  return obj;
 }
-
-function setPrompt(t){
- $('prompt').textContent=t||'';
- $('prompt').style.opacity=t?'1':'0';
-}
+function setPrompt(t){$('prompt').textContent=t||'';$('prompt').style.opacity=t?'1':'0'}
 
 function toggleCabinet(target){
  const data=target.userData;
- const group=data.group;
-
  data.open=!data.open;
-
- if(data.drawerGroup){
-  data.drawerGroup.position.z=data.open?.68:.39;
- }
-
+ const available=data.drawers.find(d=>!d.open);
  if(data.open){
-  data.searched=true;
+  const drawer=data.drawers.find(d=>!d.open)||data.drawers[0];
+  drawer.open=true;drawer.tray.position.z=.87;
   const content=data.contents;
-
   if(content?.type==='key'){
    const key=keyMeshes[content.index];
-   key.position.set(group.position.x,1.52,group.position.z+.8);
-   key.visible=true;
-   toast('A key is tucked inside. Look at it and press E to collect it.');
+   key.position.set(data.group.position.x,drawer.tray.position.y+.55,data.group.position.z+.93);
+   key.rotation.set(0,0,0);key.visible=true;
+   toast('There is something inside the drawer. Look closely to collect it.');
   }else if(content?.type==='note'){
-   window.accessNote.position.set(group.position.x,1.48,group.position.z+.85);
-   window.accessNote.visible=true;
-   toast('You found a folded note. Look at it to read the access code.');
-  }else{
-   toast('The cupboard is empty.');
-  }
+   window.accessNote.position.set(data.group.position.x,1.1,data.group.position.z+.93);
+   window.accessNote.visible=true;toast('You found a folded note. Look at it to read the access code.');
+  }else toast('The drawer is empty.');
  }else{
-  toast('Cupboard closed.');
+  data.drawers.forEach(d=>{d.open=false;d.tray.position.z=.39});
+  toast('Drawers closed.');
  }
 }
 
 function interact(){
  if(!gameOn||paused||!$('codebox').classList.contains('hidden'))return;
-
  const target=currentTarget||getInteractable();
-
  if(target){
   const type=target.userData.type;
-
-  if(type==='cabinet'){
-   toggleCabinet(target);
-   return;
-  }
-
+  if(type==='cabinet'){toggleCabinet(target);return}
   if(type==='door'){
    const d=doors.find(x=>x.hit===target);
-
    if(d){
-    d.open=!d.open;
-    target.userData.open=d.open;
-
-    d.hinge.rotation.y=d.open
-     ?(d.axis==='x'?-Math.PI/2:Math.PI/2)
-     :0;
-
+    d.open=!d.open;target.userData.open=d.open;
+    d.hinge.rotation.y=d.axis==='z'?(d.open?0:Math.PI/2):(d.open?-Math.PI/2:0);
     colliders=colliders.filter(c=>c.tag!==d.tag);
-
-    if(!d.open){
-     addCollider(
-      d.x+(d.axis==='x'?.75:0),
-      d.z+(d.axis==='z'?.75:0),
-      d.axis==='x'?1.5:.25,
-      d.axis==='z'?1.5:.25,
-      d.tag
-     );
-    }
-
+    if(!d.open)addCollider(d.x,d.z,d.axis==='x'?1.55:.25,d.axis==='z'?1.55:.25,d.tag);
     toast(d.open?'Door opened.':'Door closed.');
-   }
-   return;
+   }return;
   }
-
-  if(type==='key'){
-   if(!target.userData.collected){
-    target.userData.collected=true;
-    target.visible=false;
-    keysFound++;
-    updateHUD();
-    toast('Key collected: '+keysFound+' of 4.');
-   }
-   return;
+  if(type==='key'&&!target.userData.collected){
+   target.userData.collected=true;target.visible=false;keysFound++;updateHUD();toast('Key collected: '+keysFound+' of 4.');return;
   }
-
   if(type==='note'){
-   target.visible=false;
-   hasCode=true;
-   toast('The access code is '+accessCode+'. Remember it.');
-   return;
+   target.visible=false;hasCode=true;toast('The access code is '+accessCode+'. Remember it.');return;
   }
-
   if(type==='keypad'){
-   $('codebox').classList.remove('hidden');
-   $('codeinput').value='';
-   $('codemsg').textContent='';
-   $('codeinput').focus();
-   return;
+   $('codebox').classList.remove('hidden');$('codeinput').value='';$('codemsg').textContent='';$('codeinput').focus();return;
   }
  }
-
- const x=camera.position.x;
- const z=camera.position.z;
-
+ const x=camera.position.x,z=camera.position.z;
  if(z<-24&&Math.abs(x)<3.2){
   if(locksOpen<4){
-   if(keysFound>locksOpen){
-    locksOpen++;
-    updateHUD();
-    toast('One front-door lock opened: '+locksOpen+' of 4.');
-   }else{
-    toast('You need another key for the next lock.');
-   }
-  }else if(!hasCode){
-   toast('All four locks are open. You still need the access code.');
-  }else{
-   winGame();
-  }
+   if(keysFound>locksOpen){locksOpen++;updateHUD();toast('One front-door lock opened: '+locksOpen+' of 4.')}
+   else toast('You need another key for the next lock.');
+  }else if(!hasCode)toast('All four locks are open. You still need the access code.');
+  else winGame();
   return;
  }
-
  if(Math.abs(x-2.85)<2&&z<-24){
-  $('codebox').classList.remove('hidden');
-  $('codeinput').value='';
-  $('codemsg').textContent='';
-  $('codeinput').focus();
-  return;
+  $('codebox').classList.remove('hidden');$('codeinput').value='';$('codemsg').textContent='';$('codeinput').focus();return;
  }
-
  toast('Nothing to interact with here.');
 }
-
 function checkCode(){
  if($('codeinput').value===accessCode){
-  hasCode=true;
-  $('codemsg').textContent='CODE ACCEPTED';
-  $('codemsg').style.color='#a8f0bd';
-  toast('Access code accepted.');
-  setTimeout(()=>$('codebox').classList.add('hidden'),700);
- }else{
-  $('codemsg').textContent='INCORRECT CODE';
-  $('codemsg').style.color='#ff9cba';
- }
+  hasCode=true;$('codemsg').textContent='CODE ACCEPTED';$('codemsg').style.color='#a8f0bd';
+  toast('Access code accepted.');setTimeout(()=>$('codebox').classList.add('hidden'),700);
+ }else{$('codemsg').textContent='INCORRECT CODE';$('codemsg').style.color='#ff9cba'}
 }
-
 function winGame(){
- gameOn=false;
- cancelAnimationFrame(animationId);
- document.exitPointerLock?.();
- $('hud').style.display='none';
-
- $('endtitle').textContent='YOU ESCAPED';
- $('enddesc').textContent='YOU MADE IT OUT';
- $('endinfo').textContent='You found the keys and unlocked the mansion.';
-
- show('end');
+ gameOn=false;cancelAnimationFrame(animationId);document.exitPointerLock?.();$('hud').style.display='none';
+ $('endtitle').textContent='YOU ESCAPED';$('enddesc').textContent='YOU MADE IT OUT';
+ $('endinfo').textContent='You found the keys and unlocked the mansion.';show('end');
 }
-
 function caught(){
- lives--;
- updateHUD();
-
+ lives--;updateHUD();
  if(lives<=0){
-  gameOn=false;
-  cancelAnimationFrame(animationId);
-  document.exitPointerLock?.();
-  $('hud').style.display='none';
-
-  $('endtitle').textContent='CAUGHT';
-  $('enddesc').textContent='THE MANSION HAS RESET';
-  $('endinfo').textContent='Your attempt is over. The keys and access code will be hidden again.';
-
-  show('end');
+  gameOn=false;cancelAnimationFrame(animationId);document.exitPointerLock?.();$('hud').style.display='none';
+  $('endtitle').textContent='CAUGHT';$('enddesc').textContent='THE MANSION HAS RESET';
+  $('endinfo').textContent='Your attempt is over. The keys and access code will be hidden again.';show('end');
  }else{
   toast('The Demon caught up with you. Lives remaining: '+lives);
-  camera.position.set(0,1.7,-22.5);
-  demon.position.set(0,0,15);
-  lostSightTime=0;
-  demonAlert=false;
+  camera.position.set(0,1.7,-22.5);demon.position.set(0,0,15);lostSightTime=0;demonAlert=false;
  }
 }
-
-// Collision detection with a small player radius.
 function blockedAt(x,z){
  for(const c of colliders){
-  if(
-   x+playerRadius>c.minX&&
-   x-playerRadius<c.maxX&&
-   z+playerRadius>c.minZ&&
-   z-playerRadius<c.maxZ
-  )return true;
+  if(x+playerRadius>c.minX&&x-playerRadius<c.maxX&&z+playerRadius>c.minZ&&z-playerRadius<c.maxZ)return true;
  }
  return false;
 }
-
 function move(dt){
  const speed=(down.ShiftLeft?5.3:3.6)*dt;
-
  let f=0,s=0;
-
  if(down.KeyW||down.ArrowUp||mobile.forward)f++;
  if(down.KeyS||down.ArrowDown||mobile.back)f--;
  if(down.KeyA||down.ArrowLeft||mobile.left)s--;
  if(down.KeyD||down.ArrowRight||mobile.right)s++;
-
- const length=Math.hypot(f,s)||1;
- f/=length;
- s/=length;
-
+ const length=Math.hypot(f,s)||1;f/=length;s/=length;
  const dx=(-Math.sin(player.yaw)*f+Math.cos(player.yaw)*s)*speed;
  const dz=(-Math.cos(player.yaw)*f-Math.sin(player.yaw)*s)*speed;
-
  const nx=Math.max(-26,Math.min(26,camera.position.x+dx));
  if(!blockedAt(nx,camera.position.z))camera.position.x=nx;
-
  const nz=Math.max(-26,Math.min(26,camera.position.z+dz));
  if(!blockedAt(camera.position.x,nz))camera.position.z=nz;
 }
-
 function safeZone(){
- const x=camera.position.x;
- const z=camera.position.z;
-
- return(
-  (Math.abs(x)<3.4&&z<-23.5)||
-  (Math.abs(x+19)<2.4&&Math.abs(z+3)<2.5)||
-  (Math.abs(x-19)<2.4&&Math.abs(z+3)<2.5)
- );
+ const x=camera.position.x,z=camera.position.z;
+ return(Math.abs(x)<3.4&&z<-23.5)||(Math.abs(x+19)<2.4&&Math.abs(z+3)<2.5)||(Math.abs(x-19)<2.4&&Math.abs(z+3)<2.5);
 }
-
 function demonCanSeePlayer(){
  const from=new THREE.Vector3(demon.position.x,2.05,demon.position.z);
  const to=new THREE.Vector3(camera.position.x,1.55,camera.position.z);
-
- const direction=to.clone().sub(from);
- const distance=direction.length();
-
+ const direction=to.clone().sub(from),distance=direction.length();
  if(distance>(mode==='easy'?9:mode==='hard'?27:18))return false;
-
  direction.normalize();
-
- const forward=new THREE.Vector3(
-  Math.sin(demon.rotation.y),
-  0,
-  Math.cos(demon.rotation.y)
- );
-
+ const forward=new THREE.Vector3(Math.sin(demon.rotation.y),0,Math.cos(demon.rotation.y));
  const flatTo=new THREE.Vector3(direction.x,0,direction.z).normalize();
- const dot=forward.dot(flatTo);
- const cone=mode==='easy'?.42:mode==='hard'?.12:.28;
-
+ const dot=forward.dot(flatTo),cone=mode==='easy'?.42:mode==='hard'?.12:.28;
  if(dot<cone)return false;
-
- // Walls block the Demon's line of sight.
  const wallRay=new THREE.Raycaster(from,direction,0,distance);
- const obstacles=wallRay.intersectObjects(wallMeshes,true);
-
- if(obstacles.length)return false;
-
- // Closed room doors also block visibility.
+ if(wallRay.intersectObjects(wallMeshes,true).length)return false;
  for(const d of doors){
   if(!d.open){
-   const center=new THREE.Vector3(
-    d.x+(d.axis==='x'?.75:0),
-    1.6,
-    d.z+(d.axis==='z'?.75:0)
-   );
-
-   if(
-    new THREE.Line3(from,to).closestPointToPoint(center,true,new THREE.Vector3())
-     .distanceTo(center)<.85
-   )return false;
+   const center=new THREE.Vector3(d.x,1.6,d.z);
+   if(new THREE.Line3(from,to).closestPointToPoint(center,true,new THREE.Vector3()).distanceTo(center)<.85)return false;
   }
  }
-
  return true;
 }
-
 function updateDemon(dt){
- if(mode==='explore'||!demon.visible){
-  setThreat(0);
-  $('threat').style.opacity='0';
-  return;
- }
-
- if(safeZone()){
-  setThreat(0);
-  $('threat').style.opacity='0';
-  demonAlert=false;
-  lostSightTime=0;
-  return;
- }
-
+ if(mode==='explore'||!demon.visible){setThreat(0);$('threat').style.opacity='0';return}
+ if(safeZone()){setThreat(0);$('threat').style.opacity='0';demonAlert=false;lostSightTime=0;return}
  const sees=demonCanSeePlayer();
-
- const dx=camera.position.x-demon.position.x;
- const dz=camera.position.z-demon.position.z;
- const dist=Math.hypot(dx,dz);
-
- if(sees){
-  demonAlert=true;
-  lostSightTime=0;
-  lastSeen.set(camera.position.x,0,camera.position.z);
- }else if(demonAlert){
-  lostSightTime+=dt;
-
-  if(lostSightTime>=8){
-   demonAlert=false;
-   lostSightTime=0;
-   toast('You lost the Demon.');
-  }
- }
-
+ const dx=camera.position.x-demon.position.x,dz=camera.position.z-demon.position.z,dist=Math.hypot(dx,dz);
+ if(sees){demonAlert=true;lostSightTime=0;lastSeen.set(camera.position.x,0,camera.position.z)}
+ else if(demonAlert){lostSightTime+=dt;if(lostSightTime>=8){demonAlert=false;lostSightTime=0;toast('You lost the Demon.')}}
  if(demonAlert){
   const speed=mode==='easy'?.85:mode==='hard'?2.65:1.65;
-
-  const targetX=sees?camera.position.x:lastSeen.x;
-  const targetZ=sees?camera.position.z:lastSeen.z;
-
-  const vx=targetX-demon.position.x;
-  const vz=targetZ-demon.position.z;
-  const d=Math.hypot(vx,vz)||1;
-
-  demon.position.x+=vx/d*speed*dt;
-  demon.position.z+=vz/d*speed*dt;
-  demon.rotation.y=Math.atan2(vx,vz);
-
-  const danger=Math.max(0,1-dist/18);
-  setThreat(danger);
-  $('threat').style.opacity=String(danger*.55);
-
+  const tx=sees?camera.position.x:lastSeen.x,tz=sees?camera.position.z:lastSeen.z;
+  const vx=tx-demon.position.x,vz=tz-demon.position.z,d=Math.hypot(vx,vz)||1;
+  demon.position.x+=vx/d*speed*dt;demon.position.z+=vz/d*speed*dt;demon.rotation.y=Math.atan2(vx,vz);
+  const danger=Math.max(0,1-dist/18);setThreat(danger);$('threat').style.opacity=String(danger*.55);
   if(sees&&dist<1.25)caught();
-
- }else{
-  setThreat(0);
-  $('threat').style.opacity='0';
- }
+ }else{setThreat(0);$('threat').style.opacity='0'}
 }
-
 function updateBlackout(dt){
  if(mode==='explore')return;
-
  blackoutClock-=dt;
-
  if(blackoutClock<=0){
-  blackout=!blackout;
-  blackoutClock=blackout
-   ?18+Math.random()*15
-   :45+Math.random()*35;
-
-  applyBrightness();
-  demonEyes.forEach(e=>e.visible=blackout);
-
-  toast(blackout
-   ?'The mansion lights have gone out...'
-   :'The power has returned.'
-  );
+  blackout=!blackout;blackoutClock=blackout?18+Math.random()*15:45+Math.random()*35;
+  applyBrightness();demonEyes.forEach(e=>e.visible=blackout);
+  toast(blackout?'The mansion lights have gone out...':'The power has returned.');
  }
 }
-
 function updateTarget(){
  currentTarget=getInteractable();
-
  if(currentTarget){
-  const type=currentTarget.userData.type;
-
-  if(type==='cabinet'){
-   setPrompt('HOLD E — OPEN '+currentTarget.userData.name.toUpperCase());
-  }else if(type==='door'){
-   setPrompt('HOLD E — OPEN DOOR');
-  }else if(type==='key'){
-   setPrompt('HOLD E — COLLECT KEY');
-  }else if(type==='note'){
-   setPrompt('HOLD E — READ NOTE');
-  }else if(type==='keypad'){
-   setPrompt('HOLD E — OPEN KEYPAD');
-  }else{
-   setPrompt('HOLD E — INTERACT');
-  }
-
- }else if(camera.position.z<-24&&Math.abs(camera.position.x)<3.2){
-  setPrompt('HOLD E — USE KEY ON NEXT LOCK');
- }else if(Math.abs(camera.position.x-2.85)<2&&camera.position.z<-24){
-  setPrompt('HOLD E — OPEN KEYPAD');
- }else{
-  setPrompt('');
- }
+  const t=currentTarget.userData.type;
+  if(t==='cabinet')setPrompt('HOLD E — OPEN '+currentTarget.userData.name.toUpperCase());
+  else if(t==='door')setPrompt('HOLD E — OPEN DOOR');
+  else if(t==='key')setPrompt('HOLD E — COLLECT KEY');
+  else if(t==='note')setPrompt('HOLD E — READ NOTE');
+  else if(t==='keypad')setPrompt('HOLD E — OPEN KEYPAD');
+  else setPrompt('HOLD E — INTERACT');
+ }else if(camera.position.z<-24&&Math.abs(camera.position.x)<3.2)setPrompt('HOLD E — USE KEY ON NEXT LOCK');
+ else if(Math.abs(camera.position.x-2.85)<2&&camera.position.z<-24)setPrompt('HOLD E — OPEN KEYPAD');
+ else setPrompt('');
 }
-
 function animate(){
  if(!gameOn)return;
-
  animationId=requestAnimationFrame(animate);
-
  const dt=Math.min(clock.getDelta(),.05);
-
- if(!paused){
-  move(dt);
-  updateDemon(dt);
-  updateBlackout(dt);
-  updateTarget();
-  holdUpdate(dt);
- }
-
+ if(!paused){move(dt);updateDemon(dt);updateBlackout(dt);updateTarget();holdUpdate(dt)}
  renderer.render(scene,camera);
 }
-
-function pauseGame(){
- if(!gameOn)return;
-
- paused=true;
- document.exitPointerLock?.();
- show('pause');
-}
-
+function pauseGame(){if(!gameOn)return;paused=true;document.exitPointerLock?.();show('pause')}
 function resumeGame(){
- if(!gameOn)return;
-
- paused=false;
- screens.forEach(s=>$(s).classList.add('hidden'));
- $('hud').style.display='block';
-
- renderer.domElement.requestPointerLock?.();
-
- if(audioCtx?.state==='suspended')audioCtx.resume();
- clock.getDelta();
+ if(!gameOn)return;paused=false;screens.forEach(s=>$(s).classList.add('hidden'));
+ $('hud').style.display='block';renderer.domElement.requestPointerLock?.();
+ if(audioCtx?.state==='suspended')audioCtx.resume();clock.getDelta();
 }
+function beginHold(){if(holdingE||!gameOn||paused)return;holdingE=true;holdTimer=0}
+function endHold(){if(!holdingE)return;holdingE=false;if(holdTimer>=.22)interact();holdTimer=0}
+function holdUpdate(dt){if(!holdingE)return;holdTimer+=dt;if(holdTimer>=.22){holdingE=false;interact();holdTimer=0}}
 
-// Hold interaction timing.
-function beginHold(){
- if(holdingE||!gameOn||paused)return;
-
- holdingE=true;
- holdTimer=0;
-}
-
-function endHold(){
- if(!holdingE)return;
-
- holdingE=false;
-
- if(holdTimer>=.22)interact();
-
- holdTimer=0;
-}
-
-function holdUpdate(dt){
- if(!holdingE)return;
-
- holdTimer+=dt;
-
- if(holdTimer>=.22){
-  holdingE=false;
-  interact();
-  holdTimer=0;
- }
-}
-
-// Menu and settings.
-document.querySelectorAll('.mode-btn').forEach(b=>{
- b.addEventListener('click',()=>{
-  document.querySelectorAll('.mode-btn').forEach(x=>x.classList.remove('active'));
-  b.classList.add('active');
-  mode=b.dataset.mode;
- });
-});
-
+/* Menu and settings events. */
+document.querySelectorAll('.mode-btn').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.mode-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.mode;
+}));
 $('play').addEventListener('click',startGame);
-
-$('settingsopen').addEventListener('click',()=>{
- show('settings');
-});
-
-$('settingsback').addEventListener('click',()=>{
- if(gameOn){
-  show('pause');
-  paused=true;
- }else{
-  show('menu');
- }
-});
-
-$('credits').addEventListener('click',()=>{
- toast('A WRLDD Studios original experience.');
-});
-
+$('settingsopen').addEventListener('click',()=>show('settings'));
+$('settingsback').addEventListener('click',()=>{if(gameOn){show('pause');paused=true}else show('menu')});
+$('credits').addEventListener('click',()=>toast('A WRLDD Studios original experience.'));
 $('resume').addEventListener('click',resumeGame);
-
-$('pausesettings').addEventListener('click',()=>{
- show('settings');
-});
-
+$('pausesettings').addEventListener('click',()=>show('settings'));
 $('quit').addEventListener('click',()=>{
- gameOn=false;
- paused=false;
- cancelAnimationFrame(animationId);
- document.exitPointerLock?.();
- $('hud').style.display='none';
- $('codebox').classList.add('hidden');
- show('menu');
+ gameOn=false;paused=false;cancelAnimationFrame(animationId);document.exitPointerLock?.();
+ $('hud').style.display='none';$('codebox').classList.add('hidden');show('menu');
 });
-
 $('again').addEventListener('click',startGame);
-
-$('endmenu').addEventListener('click',()=>{
- show('menu');
-});
-
-$('qualityselect').addEventListener('change',e=>{
- graphicsChoice=e.target.value;
- applyGraphicsChoice();
-});
-
-$('brightness').addEventListener('input',e=>{
- brightness=Number(e.target.value)/100;
- $('brightval').textContent=e.target.value+'%';
- applyBrightness();
-});
-
-$('musicvol').addEventListener('input',e=>{
- setMusicVolume(Number(e.target.value)/100);
-});
-
-$('sensitivity').addEventListener('input',e=>{
- sensitivity=Number(e.target.value)/100;
- $('sensval').textContent=e.target.value+'%';
-});
-
-$('vignette').addEventListener('input',e=>{
- vignette=Number(e.target.value)/100;
- $('vignetteval').textContent=e.target.value+'%';
- $('threat').style.boxShadow='inset 0 0 150px rgba(0,0,0,'+(vignette*.45)+')';
-});
+$('endmenu').addEventListener('click',()=>show('menu'));
+$('qualityselect').addEventListener('change',e=>{graphicsChoice=e.target.value;applyGraphicsChoice()});
+$('brightness').addEventListener('input',e=>{brightness=Number(e.target.value)/100;$('brightval').textContent=e.target.value+'%';applyBrightness()});
+$('musicvol').addEventListener('input',e=>setMusicVolume(Number(e.target.value)/100));
+$('sensitivity').addEventListener('input',e=>{sensitivity=Number(e.target.value)/100;$('sensval').textContent=e.target.value+'%'});
+$('vignette').addEventListener('input',e=>{vignette=Number(e.target.value)/100;$('vignetteval').textContent=e.target.value+'%';$('threat').style.boxShadow='inset 0 0 150px rgba(0,0,0,'+(vignette*.45)+')'});
 
 document.addEventListener('keydown',e=>{
  down[e.code]=true;
-
- if(e.code==='KeyF'&&gameOn&&!paused&&!e.repeat){
-  setFlashlight();
- }
-
- if(e.code==='KeyE'&&gameOn&&!paused&&!e.repeat){
-  beginHold();
- }
-
- if(e.code==='Escape'&&gameOn&&!paused&&$('codebox').classList.contains('hidden')){
-  pauseGame();
- }
+ if(e.code==='KeyF'&&gameOn&&!paused&&!e.repeat)setFlashlight();
+ if(e.code==='KeyE'&&gameOn&&!paused&&!e.repeat)beginHold();
+ if(e.code==='Escape'&&gameOn&&!paused&&$('codebox').classList.contains('hidden'))pauseGame();
 });
-
-document.addEventListener('keyup',e=>{
- down[e.code]=false;
- if(e.code==='KeyE')endHold();
-});
-
+document.addEventListener('keyup',e=>{down[e.code]=false;if(e.code==='KeyE')endHold()});
 document.addEventListener('mousemove',e=>{
  if(!gameOn||paused||document.pointerLockElement!==renderer?.domElement)return;
-
- player.yaw-=e.movementX*.002*sensitivity;
- player.pitch-=e.movementY*.002*sensitivity;
+ player.yaw-=e.movementX*.002*sensitivity;player.pitch-=e.movementY*.002*sensitivity;
  player.pitch=Math.max(-1.35,Math.min(1.35,player.pitch));
-
- camera.rotation.order='YXZ';
- camera.rotation.set(player.pitch,player.yaw,0);
+ camera.rotation.order='YXZ';camera.rotation.set(player.pitch,player.yaw,0);
 });
-
 $('codesubmit').addEventListener('click',checkCode);
-
-$('codeclose').addEventListener('click',()=>{
- $('codebox').classList.add('hidden');
-});
-
-$('codeinput').addEventListener('keydown',e=>{
- if(e.key==='Enter')checkCode();
-});
-
-$('mobilee').addEventListener('touchstart',e=>{
- e.preventDefault();
- beginHold();
-});
-
-$('mobilee').addEventListener('touchend',endHold);
-$('mobilee').addEventListener('touchcancel',endHold);
-$('mobilee').addEventListener('mousedown',beginHold);
-$('mobilee').addEventListener('mouseup',endHold);
-
+$('codeclose').addEventListener('click',()=>$('codebox').classList.add('hidden'));
+$('codeinput').addEventListener('keydown',e=>{if(e.key==='Enter')checkCode()});
+$('mobilee').addEventListener('touchstart',e=>{e.preventDefault();beginHold()});
+$('mobilee').addEventListener('touchend',endHold);$('mobilee').addEventListener('touchcancel',endHold);
+$('mobilee').addEventListener('mousedown',beginHold);$('mobilee').addEventListener('mouseup',endHold);
 $('mobilef').addEventListener('click',setFlashlight);
-
 document.querySelectorAll('[data-move]').forEach(b=>{
  const d=b.dataset.move;
-
- b.addEventListener('touchstart',e=>{
-  e.preventDefault();
-  mobile[d]=true;
- });
-
+ b.addEventListener('touchstart',e=>{e.preventDefault();mobile[d]=true});
  b.addEventListener('touchend',()=>mobile[d]=false);
  b.addEventListener('touchcancel',()=>mobile[d]=false);
  b.addEventListener('mouseleave',()=>mobile[d]=false);
 });
-
 window.addEventListener('resize',()=>{
  if(!camera||!renderer)return;
-
- camera.aspect=innerWidth/innerHeight;
- camera.updateProjectionMatrix();
-
- renderer.setSize(innerWidth,innerHeight);
- applyGraphicsChoice();
+ camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);applyGraphicsChoice();
 });
 
-// Intro retained. No 3D mansion is built behind the intro or menu.
+/* The 3D mansion is not created until the player starts a game. */
 setTimeout(()=>{
  $('intro').classList.add('fade');
-
  setTimeout(()=>{
-  $('intro').classList.add('hidden');
-  $('intro').classList.remove('fade');
-
-  applyGraphicsChoice();
-  show('menu');
+  $('intro').classList.add('hidden');$('intro').classList.remove('fade');
+  applyGraphicsChoice();show('menu');
  },850);
-
 },3600);
-
-// Initial graphics detection only; renderer and mansion wait until New Game.
 applyGraphicsChoice();
 </script>
 </body>
