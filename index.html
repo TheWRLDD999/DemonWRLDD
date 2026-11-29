@@ -67,6 +67,44 @@ button,input,select{font:inherit}button{cursor:pointer}
 .tip-icon{font-size:16px;color:#c69aff}
 .tip-box strong{display:block;color:#d9c3ff;font-size:9px;letter-spacing:1.5px;margin-bottom:3px}
 .quality-info{font-size:9px;color:#8f7ba8;text-align:center;margin-top:10px;letter-spacing:1px}
+
+/* JUMPSCARE */
+#demonScare{
+ position:fixed;inset:0;z-index:1000;
+ display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(ellipse at center,#35102c 0%,#120713 48%,#020103 100%);
+ opacity:0;visibility:hidden;pointer-events:none;overflow:hidden;
+}
+#demonScare.active{opacity:1;visibility:visible}
+.scareFace{
+ position:relative;width:min(75vw,460px);height:min(85vh,550px);
+ transform:scale(.65);transition:transform .12s;
+ filter:drop-shadow(0 0 35px #9d174f);
+}
+#demonScare.active .scareFace{transform:scale(1.12)}
+.scareHead{
+ position:absolute;width:72%;height:72%;left:14%;top:15%;
+ border-radius:48% 48% 42% 42%;
+ background:linear-gradient(145deg,#38283a,#100b14 65%,#050308);
+ border:3px solid #5a345d;
+ box-shadow:inset 0 0 45px #000,0 0 45px #9b174d66;
+}
+.scareHorn{position:absolute;top:3%;width:22%;height:27%;background:linear-gradient(90deg,#09060c,#403047,#08050a);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.scareHorn.left{left:15%;transform:rotate(-22deg)}
+.scareHorn.right{right:15%;transform:rotate(22deg)}
+.scareEye{position:absolute;top:39%;width:20%;height:8%;border-radius:50%;background:#ff163e;box-shadow:0 0 12px #ff1744,0 0 35px #ff003c,0 0 65px #a00035}
+.scareEye.left{left:20%;transform:rotate(12deg)}
+.scareEye.right{right:20%;transform:rotate(-12deg)}
+.scareBrow{position:absolute;top:33%;width:25%;height:7%;background:#09060d}
+.scareBrow.left{left:16%;transform:rotate(15deg)}
+.scareBrow.right{right:16%;transform:rotate(-15deg)}
+.scareMouth{position:absolute;left:29%;top:62%;width:42%;height:19%;border-radius:12% 12% 45% 45%;background:#030106;border:2px solid #6b284d;box-shadow:0 0 20px #a0003c55;overflow:hidden}
+.scareTeeth{position:absolute;left:8%;top:0;width:84%;height:35%;background:repeating-linear-gradient(90deg,#d9c9d8 0 9%,transparent 9% 17%)}
+.scareLabel{position:absolute;bottom:5%;left:0;right:0;text-align:center;font:900 clamp(18px,5vw,32px) Orbitron,sans-serif;letter-spacing:5px;color:#e3c5ff;text-shadow:0 0 20px #a000ff,0 0 45px #ff1744}
+.scareFlash{position:absolute;inset:0;background:#fff;opacity:0}
+#demonScare.active .scareFlash{animation:scareFlash .22s ease-out}
+@keyframes scareFlash{0%{opacity:.9}100%{opacity:0}}
+
 @media(max-width:650px){.panel{padding:23px}.hud-top{top:7px;left:7px;right:7px}.hud-card{padding:8px;font-size:10px}#objective{top:62px;left:7px;font-size:10px}#mobile{display:flex}}
 </style>
 
@@ -77,6 +115,22 @@ button,input,select{font:inherit}button{cursor:pointer}
 
 <body>
 <div id="game"></div><div id="threat"></div><div id="toast"></div>
+
+<div id="demonScare">
+ <div class="scareFlash"></div>
+ <div class="scareFace">
+  <div class="scareHorn left"></div>
+  <div class="scareHorn right"></div>
+  <div class="scareHead">
+   <div class="scareBrow left"></div>
+   <div class="scareBrow right"></div>
+   <div class="scareEye left"></div>
+   <div class="scareEye right"></div>
+   <div class="scareMouth"><div class="scareTeeth"></div></div>
+  </div>
+ </div>
+ <div class="scareLabel">DEMON WRLDD</div>
+</div>
 
 <div id="intro" class="screen">
  <div class="intro-content">
@@ -112,7 +166,7 @@ button,input,select{font:inherit}button{cursor:pointer}
    <button class="menu-btn secondary" id="settingsopen">SETTINGS</button>
    <button class="menu-btn secondary" id="credits">CREDITS</button>
   </div>
-  <div class="tip-box"><div class="tip-icon">✦</div><div><strong>GAME TIP</strong>Tip: The game adjusts its graphics to your device’s capabilities.</div></div>
+  <div class="tip-box"><div class="tip-icon">✦</div><div><strong>GAME TIP</strong>The flashlight is essential in the dark mansion. Keep an eye on your surroundings.</div></div>
   <div class="quality-info" id="qualitylabel">AUTOMATIC GRAPHICS · DETECTING DEVICE</div>
   <div style="text-align:center;font-size:10px;color:#8f7ba8;margin-top:14px">WASD MOVE · MOUSE LOOK · E INTERACT · F FLASHLIGHT · ESC PAUSE</div>
  </div>
@@ -131,6 +185,11 @@ button,input,select{font:inherit}button{cursor:pointer}
   </div>
   <div class="setting"><div class="setting-head"><span>MANSION BRIGHTNESS</span><strong id="brightval">60%</strong></div><input id="brightness" type="range" min="30" max="150" value="60"></div>
   <div class="setting"><div class="setting-head"><span>MUSIC VOLUME</span><strong id="musicval">65%</strong></div><input id="musicvol" type="range" min="0" max="100" value="65"></div>
+  <div class="setting">
+   <div class="setting-head"><span>JUMPSCARE SOUND</span><strong id="scareVolumeValue">55%</strong></div>
+   <input id="scareVolume" type="range" min="0" max="100" value="55">
+   <div class="note">Adjust the sudden drawer scare sound separately from the background music.</div>
+  </div>
   <div class="setting"><div class="setting-head"><span>LOOK SENSITIVITY</span><strong id="sensval">100%</strong></div><input id="sensitivity" type="range" min="40" max="180" value="100"></div>
   <div class="setting"><div class="setting-head"><span>SCREEN VIGNETTE</span><strong id="vignetteval">35%</strong></div><input id="vignette" type="range" min="0" max="100" value="35"></div>
   <button class="menu-btn" id="settingsback">SAVE & RETURN</button>
@@ -205,6 +264,8 @@ let lostSightTime=0,lastSeen=new THREE.Vector3(),demonAlert=false;
 let holdTimer=0,holdingE=false,worldBuilt=false;
 let graphicsChoice='auto',graphicsProfile='balanced';
 let roomLights=[];
+let jumpscareVolume=.55;
+let scareRunning=false;
 const down={},mobile={forward:false,back:false,left:false,right:false};
 const raycaster=new THREE.Raycaster();
 const materials={};
@@ -293,9 +354,6 @@ function addArch(x,z,width,axis='x'){
   p.position.set(x+(axis==='x'?side*width/2:0),1.35,z+(axis==='z'?side*width/2:0));scene.add(p);
  }
 }
-
-/* The new room lighting uses very low global illumination.
-   The entrance marker is the only visible fixture light. */
 function addEntranceIndicator(){
  const housing=addBox(3.05,2.35,-26.42,.32,.48,.18,materials.metal,false);
  const glow=new THREE.Mesh(new THREE.BoxGeometry(.13,.2,.035),new THREE.MeshBasicMaterial({color:0xb98cff}));
@@ -304,8 +362,6 @@ function addEntranceIndicator(){
  light.position.set(3.05,2.4,-26.1);scene.add(light);
  roomLights.push({light,bulb:glow});
 }
-
-/* Furniture collision boxes account for rotated furniture. */
 function furnitureCollider(x,z,w,d,rotation=0,tag='furniture'){
  const quarter=Math.abs(Math.sin(rotation))>.7;
  addCollider(x,z,quarter?d:w,quarter?w:d,tag);
@@ -344,14 +400,11 @@ function makeWardrobe(x,z,rotation=0){
  }
  furnitureCollider(x,z,2.1,1.1,rotation);return g;
 }
-
-/* Proper open-front drawer boxes, with individual fronts and interiors. */
 function makeCabinet(x,z,name,index,rotation=0){
  const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rotation;scene.add(g);
  const body=new THREE.Mesh(new THREE.BoxGeometry(1.7,1.35,.78),materials.wood);body.position.y=.72;g.add(body);
  const top=new THREE.Mesh(new THREE.BoxGeometry(1.84,.12,.9),materials.marble);top.position.y=1.43;g.add(top);
  const toe=new THREE.Mesh(new THREE.BoxGeometry(1.55,.12,.7),materials.dark);toe.position.set(0,.12,0);g.add(toe);
-
  const drawers=[];
  for(let i=0;i<3;i++){
   const y=.38+i*.39;
@@ -367,7 +420,7 @@ function makeCabinet(x,z,name,index,rotation=0){
  }
  const hit=new THREE.Mesh(new THREE.BoxGeometry(1.65,1.28,.2),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
  hit.position.set(0,.72,.5);g.add(hit);
- hit.userData={type:'cabinet',name,index,group:g,drawers,open:false,contents:null,searched:false};
+ hit.userData={type:'cabinet',name,index,group:g,drawers,open:false,contents:null,searched:false,jumpscare:false,jumpscareUsed:false};
  interactables.push(hit);searchContainers.push(hit);cabinetItems.push({target:hit,group:g,drawers});
  furnitureCollider(x,z,1.95,1.2,rotation);
  return g;
@@ -393,8 +446,6 @@ function makeTV(x,z){
  addBox(x,1.65,z,3.8,2.05,.16,materials.black,false);
  addBox(x,1.65,z-.095,3.55,1.78,.025,materials.screen,false);
 }
-
-/* Doors are centred in real openings and connect two walkable spaces. */
 function makeDoor(x,z,wallAxis='x',name='Room door'){
  const hinge=new THREE.Group();hinge.position.set(x,0,z);scene.add(hinge);
  const width=1.55,height=3.25;
@@ -429,6 +480,7 @@ function buildWorld(){
 
  camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.08,220);
  camera.position.set(0,1.7,-22.5);
+ camera.rotation.order='YXZ';
 
  renderer=new THREE.WebGLRenderer({antialias:graphicsProfile!=='performance',powerPreference:'high-performance'});
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,graphicsProfile==='high'?1.5:graphicsProfile==='balanced'?1.2:1));
@@ -436,7 +488,7 @@ function buildWorld(){
  renderer.shadowMap.enabled=graphicsProfile==='high';
  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;
- renderer.toneMappingExposure=1.05;
+ renderer.toneMappingExposure=.9;
  $('game').replaceChildren(renderer.domElement);
  clock=new THREE.Clock();
 
@@ -461,7 +513,6 @@ function buildWorld(){
  materials.leaf=mat(0x345b40,.8);
  materials.screen=mat(0x171225,.2,.25,0x25123e,.25);
 
- /* Very faint room visibility; no ceiling fixtures or room point lights. */
  const hemi=new THREE.HemisphereLight(0x9b83b4,0x17121e,.22);
  const ambient=new THREE.AmbientLight(0x88749e,.16);
  scene.add(hemi,ambient);
@@ -470,11 +521,10 @@ function buildWorld(){
  addBox(0,-.22,0,54,.44,54,materials.floor,false);
  addBox(0,4.05,0,54,.3,54,materials.dark,false);
 
- /* Exterior walls and the front entrance opening. */
- addWall(-27,0,.4,54);addWall(27,0,.4,54);addWall(0,27,54,.4);
+ for(const x of [-27,27])addWall(x,0,.4,54);
+ addWall(0,27,54,.4);
  addWall(-14,-27,26,.4);addWall(14,-27,26,.4);
 
- /* Main interior walls are split around wide walk-through openings. */
  for(const x of [-9,9]){
   addWall(x,-20,.25,14);addWall(x,20,.25,14);
   addWall(x,-2.5,.25,9);addWall(x,2.5,.25,9);
@@ -486,8 +536,6 @@ function buildWorld(){
   addArch(0,z,3.2,'x');
  }
 
- /* A few proper private-room partitions with matching door openings.
-    These doors open into rooms, not into a second wall. */
  addWall(-18,-17,18,.22);addWall(-18,-7,18,.22);
  addWall(-18,3,18,.22);addWall(-18,13,18,.22);
  addWall(18,-17,18,.22);addWall(18,-7,18,.22);
@@ -495,7 +543,6 @@ function buildWorld(){
  addWall(-18,-12,.22,10);addWall(18,-12,.22,10);
  addWall(-18,8,.22,10);addWall(18,8,.22,10);
 
- /* These doors sit at the ends of the short partitions. */
  makeDoor(-18,-16,'z','Guest bedroom');
  makeDoor(18,-16,'z','Office');
  makeDoor(-18,4,'z','Bedroom');
@@ -504,7 +551,6 @@ function buildWorld(){
  for(const x of [-26.65,26.65])addBox(x,.13,0,.12,.25,52,materials.trim,false);
  for(const z of [-26.65,26.65])addBox(0,.13,z,52,.25,.12,materials.trim,false);
 
- /* Front door and lock details. */
  const entrance=new THREE.Group();scene.add(entrance);
  const slab=new THREE.Mesh(new THREE.BoxGeometry(4.4,3.5,.25),materials.door);slab.position.set(0,1.75,0);entrance.add(slab);
  const inset=new THREE.Mesh(new THREE.BoxGeometry(3.8,3.05,.06),materials.wood);inset.position.set(0,1.75,.16);entrance.add(inset);
@@ -518,13 +564,11 @@ function buildWorld(){
 
  addEntranceIndicator();
 
- /* Lounge: properly grouped seating, coffee tables and side tables. */
  makeSofa(-17,-18,Math.PI/2);makeSofa(-11,-18,Math.PI/2);
  makeTable(-14,-18,2.3,1.15);
  makeTable(-20,-14,1,1);makeTable(-9,-14,1,1);
  makePlant(-23,-23);makePlant(-5,-23);
 
- /* Dining room: table and evenly spaced chairs. */
  makeTable(0,-16,7,3.1);
  for(const x of [-2.5,0,2.5])for(const z of [-18.2,-13.8]){
   const chair=new THREE.Group();chair.position.set(x,0,z);scene.add(chair);
@@ -533,17 +577,14 @@ function buildWorld(){
   furnitureCollider(x,z,.85,.85);
  }
 
- /* Kitchen counters and island. */
  for(const x of [12,15,18,21,24])addBox(x,.65,-21,2.1,1.3,1.05,materials.marble,true,'furniture');
  makeTable(18,-14,4.5,1.8);
  for(const x of [12,15,18,21,24])addBox(x,2.15,-21,2.1,.12,.12,materials.wood,false);
 
- /* Entertainment room. */
  makeSofa(17,-4,Math.PI);makeSofa(22,1,Math.PI/2);
  makeTV(17,5);
  makeTable(20,-1,2.2,1.1);
 
- /* Bedrooms and office. */
  makeBed(-19,-3,Math.PI/2);makeWardrobe(-23,-7,Math.PI/2);
  makeBed(19,-3,Math.PI/2);makeWardrobe(23,-7,Math.PI/2);
  makeBed(-19,17,Math.PI/2);makeWardrobe(-23,13,Math.PI/2);
@@ -552,11 +593,9 @@ function buildWorld(){
  makeTable(22,17,1.3,1);
  for(let z=11;z<=22;z+=2)addBox(25,1.3,z,.65,2.6,1.5,materials.wood,true,'furniture');
 
- /* Hallway furniture is kept clear of doorways. */
  makeTable(-4,3,2.2,1);
  makePlant(-24,0);makePlant(24,0);makePlant(-24,22);makePlant(24,22);
 
- /* Many more searchable drawers and cupboards, distributed around rooms. */
  const cabinets=[
   [-23,-21,'Entrance console'],[-7,-20,'Dining sideboard'],[22,-22,'Kitchen drawers'],
   [11,-12,'Entertainment cabinet'],[-23,-2,'Guest bedroom dresser'],
@@ -573,7 +612,6 @@ function buildWorld(){
 
  for(let i=0;i<4;i++)addKeyMesh(i);
 
- /* Fictional Demon character with a faint purple edge-lit silhouette. */
  demon=new THREE.Group();scene.add(demon);
  const demonMat=mat(0x100b17,.85,0,0x24102e,.22);
  const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.42,1.05,5,12),demonMat);torso.position.y=1.18;demon.add(torso);
@@ -589,11 +627,29 @@ function buildWorld(){
  }
  demon.position.set(0,0,15);
 
- flashlight=new THREE.SpotLight(0xffe6c4,110,35,.34,.48,1.2);
- flashlight.position.set(0,0,0);flashlight.target.position.set(0,0,-1);
- camera.add(flashlight);camera.add(flashlight.target);flashlight.visible=false;
- beam=new THREE.Mesh(new THREE.ConeGeometry(2.1,12,32,1,true),new THREE.MeshBasicMaterial({color:0xffedcf,transparent:true,opacity:.025,depthWrite:false,side:THREE.DoubleSide}));
- beam.rotation.x=-Math.PI/2;beam.position.set(0,-.22,-6);camera.add(beam);beam.visible=false;
+ // IMPORTANT: attach camera to scene so camera-mounted lights render.
+ scene.add(camera);
+
+ // Strong flashlight, intended to be the main way to see.
+ flashlight=new THREE.SpotLight(0xffe6c4,1500,42,.34,.48,1.2);
+ flashlight.position.set(0,0,0);
+ flashlight.target.position.set(0,0,-1);
+ flashlight.castShadow=false;
+ camera.add(flashlight);
+ camera.add(flashlight.target);
+ flashlight.visible=false;
+
+ beam=new THREE.Mesh(
+  new THREE.ConeGeometry(2.5,14,32,1,true),
+  new THREE.MeshBasicMaterial({
+   color:0xffedcf,transparent:true,opacity:.035,
+   depthWrite:false,side:THREE.DoubleSide
+  })
+ );
+ beam.rotation.x=-Math.PI/2;
+ beam.position.set(0,-.22,-7);
+ camera.add(beam);
+ beam.visible=false;
 
  applyBrightness();
 }
@@ -610,13 +666,15 @@ function applyBrightness(){
  scene.fog.density=Math.max(.002,.008-brightness*.006);
 }
 function setFlashlight(){
- if(!flashlight)return;
- flashlightOn=!flashlightOn;flashlight.visible=flashlightOn;beam.visible=flashlightOn;
+ if(!flashlight||scareRunning)return;
+ flashlightOn=!flashlightOn;
+ flashlight.visible=flashlightOn;
+ beam.visible=flashlightOn;
  $('flashstate').textContent='FLASHLIGHT: '+(flashlightOn?'ON':'OFF')+' · F';
  toast(flashlightOn?'Flashlight switched on.':'Flashlight switched off.');
 }
 
-/* Original ambient audio generated in-browser. */
+/* ORIGINAL AMBIENT AUDIO */
 function startAudio(){
  try{
   const AC=window.AudioContext||window.webkitAudioContext;
@@ -652,10 +710,72 @@ function startAudio(){
   $('soundstate').textContent='AUDIO: ON';
  }catch(err){console.error(err);$('soundstate').textContent='AUDIO: ERROR'}
 }
-function setMusicVolume(v){if(master&&audioCtx)master.gain.setTargetAtTime(v,audioCtx.currentTime,.08);$('musicval').textContent=Math.round(v*100)+'%'}
+function setMusicVolume(v){
+ if(master&&audioCtx)master.gain.setTargetAtTime(v,audioCtx.currentTime,.08);
+ $('musicval').textContent=Math.round(v*100)+'%';
+}
 function setThreat(amount){
  if(!threatGain||!audioCtx)return;
  threatGain.gain.setTargetAtTime(mode==='explore'?0:Math.max(0,Math.min(.3,amount*.3)),audioCtx.currentTime,.45);
+}
+
+/* JUMPSCARE AUDIO */
+function playDrawerScareSound(){
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  if(!audioCtx)startAudio();
+  if(!audioCtx)return;
+  if(audioCtx.state==='suspended')audioCtx.resume();
+
+  const now=audioCtx.currentTime;
+  const output=audioCtx.createGain();
+  output.gain.setValueAtTime(.0001,now);
+  output.gain.exponentialRampToValueAtTime(Math.max(.0001,jumpscareVolume*.65),now+.025);
+  output.gain.exponentialRampToValueAtTime(.0001,now+1.5);
+  output.connect(audioCtx.destination);
+
+  [92,116.54,155.56,233.08].forEach((frequency,index)=>{
+   const osc=audioCtx.createOscillator();
+   const gain=audioCtx.createGain();
+   const filter=audioCtx.createBiquadFilter();
+   osc.type=index===3?'sawtooth':'triangle';
+   osc.frequency.setValueAtTime(frequency,now);
+   osc.frequency.exponentialRampToValueAtTime(frequency*.48,now+1.25);
+   filter.type='lowpass';filter.frequency.value=750;
+   gain.gain.value=index===3?.12:.22;
+   osc.connect(filter);filter.connect(gain);gain.connect(output);
+   osc.start(now);osc.stop(now+1.55);
+  });
+
+  const length=Math.floor(audioCtx.sampleRate*.38);
+  const buffer=audioCtx.createBuffer(1,length,audioCtx.sampleRate);
+  const data=buffer.getChannelData(0);
+  for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*(1-i/length);
+
+  const noise=audioCtx.createBufferSource();
+  const noiseFilter=audioCtx.createBiquadFilter();
+  const noiseGain=audioCtx.createGain();
+  noise.buffer=buffer;noiseFilter.type='lowpass';noiseFilter.frequency.value=1200;
+  noiseGain.gain.setValueAtTime(jumpscareVolume*.35,now);
+  noiseGain.gain.exponentialRampToValueAtTime(.0001,now+.4);
+  noise.connect(noiseFilter);noiseFilter.connect(noiseGain);noiseGain.connect(output);
+  noise.start(now);
+ }catch(err){console.warn('Jumpscare audio unavailable:',err)}
+}
+
+function triggerDrawerScare(){
+ if(scareRunning||!gameOn||paused)return;
+ scareRunning=true;
+ const overlay=$('demonScare');
+ overlay.classList.add('active');
+ playDrawerScareSound();
+ paused=true;
+ setTimeout(()=>{
+  overlay.classList.remove('active');
+  paused=false;
+  scareRunning=false;
+ },1150);
 }
 
 function resetGame(){
@@ -665,6 +785,7 @@ function resetGame(){
  keyMeshes.forEach(k=>{k.visible=false;k.userData.collected=false});
  cabinetItems.forEach(c=>{
   c.target.userData.open=false;c.target.userData.searched=false;c.target.userData.contents=null;
+  c.target.userData.jumpscare=false;c.target.userData.jumpscareUsed=false;
   c.drawers.forEach(d=>{d.open=false;d.tray.position.z=.39});
  });
  doors.forEach(d=>{
@@ -675,6 +796,11 @@ function resetGame(){
  const shuffled=[...cabinetItems].sort(()=>Math.random()-.5);
  shuffled.slice(0,4).forEach((c,i)=>c.target.userData.contents={type:'key',index:i});
  shuffled[4].target.userData.contents={type:'note'};
+
+ // Pick exactly two different drawers for jumpscares.
+ const scareShuffle=[...cabinetItems].sort(()=>Math.random()-.5);
+ scareShuffle.slice(0,2).forEach(c=>c.target.userData.jumpscare=true);
+
  if(window.accessNote)window.accessNote.visible=false;
  $('lives').textContent='3';updateHUD();
  camera.position.set(0,1.7,-22.5);player.yaw=0;player.pitch=0;camera.rotation.set(0,0,0);
@@ -683,6 +809,8 @@ function resetGame(){
  flashlightOn=false;flashlight.visible=false;beam.visible=false;
  $('flashstate').textContent='FLASHLIGHT: OFF · F';
  $('objective').textContent=mode==='explore'?'Explore freely. The Demon is inactive.':'Search the mansion for four keys and the access code.';
+ $('demonScare').classList.remove('active');
+ scareRunning=false;
  applyBrightness();
 }
 function updateHUD(){$('keys').textContent=keysFound+' / 4';$('locks').textContent=locksOpen+' / 4';$('lives').textContent=lives}
@@ -702,7 +830,8 @@ async function startGame(){
    setLoad(45,'Building mansion architecture and furniture...');
    buildWorld();worldBuilt=true;
   }
-  setLoad(75,'Randomising keys and access code...');resetGame();
+  setLoad(75,'Randomising keys, code and hidden surprises...');
+  resetGame();
   setLoad(92,'Preparing controls, lighting and sound...');
   await new Promise(r=>setTimeout(r,100));
   setLoad(100,'The mansion is ready.');
@@ -738,8 +867,8 @@ function setPrompt(t){$('prompt').textContent=t||'';$('prompt').style.opacity=t?
 
 function toggleCabinet(target){
  const data=target.userData;
+ const wasOpen=data.open;
  data.open=!data.open;
- const available=data.drawers.find(d=>!d.open);
  if(data.open){
   const drawer=data.drawers.find(d=>!d.open)||data.drawers[0];
   drawer.open=true;drawer.tray.position.z=.87;
@@ -753,6 +882,11 @@ function toggleCabinet(target){
    window.accessNote.position.set(data.group.position.x,1.1,data.group.position.z+.93);
    window.accessNote.visible=true;toast('You found a folded note. Look at it to read the access code.');
   }else toast('The drawer is empty.');
+
+  if(data.jumpscare&&!data.jumpscareUsed){
+   data.jumpscareUsed=true;
+   setTimeout(()=>triggerDrawerScare(),180);
+  }
  }else{
   data.drawers.forEach(d=>{d.open=false;d.tray.position.z=.39});
   toast('Drawers closed.');
@@ -922,7 +1056,7 @@ function beginHold(){if(holdingE||!gameOn||paused)return;holdingE=true;holdTimer
 function endHold(){if(!holdingE)return;holdingE=false;if(holdTimer>=.22)interact();holdTimer=0}
 function holdUpdate(dt){if(!holdingE)return;holdTimer+=dt;if(holdTimer>=.22){holdingE=false;interact();holdTimer=0}}
 
-/* Menu and settings events. */
+/* MENU AND SETTINGS */
 document.querySelectorAll('.mode-btn').forEach(b=>b.addEventListener('click',()=>{
  document.querySelectorAll('.mode-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.mode;
 }));
@@ -941,6 +1075,10 @@ $('endmenu').addEventListener('click',()=>show('menu'));
 $('qualityselect').addEventListener('change',e=>{graphicsChoice=e.target.value;applyGraphicsChoice()});
 $('brightness').addEventListener('input',e=>{brightness=Number(e.target.value)/100;$('brightval').textContent=e.target.value+'%';applyBrightness()});
 $('musicvol').addEventListener('input',e=>setMusicVolume(Number(e.target.value)/100));
+$('scareVolume').addEventListener('input',e=>{
+ jumpscareVolume=Number(e.target.value)/100;
+ $('scareVolumeValue').textContent=e.target.value+'%';
+});
 $('sensitivity').addEventListener('input',e=>{sensitivity=Number(e.target.value)/100;$('sensval').textContent=e.target.value+'%'});
 $('vignette').addEventListener('input',e=>{vignette=Number(e.target.value)/100;$('vignetteval').textContent=e.target.value+'%';$('threat').style.boxShadow='inset 0 0 150px rgba(0,0,0,'+(vignette*.45)+')'});
 
@@ -976,7 +1114,7 @@ window.addEventListener('resize',()=>{
  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);applyGraphicsChoice();
 });
 
-/* The 3D mansion is not created until the player starts a game. */
+/* INTRO */
 setTimeout(()=>{
  $('intro').classList.add('fade');
  setTimeout(()=>{
@@ -984,6 +1122,7 @@ setTimeout(()=>{
   applyGraphicsChoice();show('menu');
  },850);
 },3600);
+
 applyGraphicsChoice();
 </script>
 </body>
