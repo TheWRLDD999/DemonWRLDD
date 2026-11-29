@@ -4,445 +4,1026 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>DEMON WRLDD</title>
 <meta name="theme-color" content="#090611">
+<title>DEMON WRLDD | WRLDD Studios</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;overflow:hidden;background:#08060e;color:#eee;font-family:Arial,sans-serif}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090811;color:#eee;font-family:Arial,Helvetica,sans-serif}
 canvas{display:block}
-#intro,#menu,#pause,#gameover{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at center,#21102b 0%,#090611 70%)}
-#intro h1{font-size:clamp(42px,9vw,100px);letter-spacing:8px;color:#c8a3ff;text-shadow:0 0 30px #8e35ff}
-#intro p{color:#a99ab8;letter-spacing:4px}
-.panel{width:min(92%,520px);padding:35px;background:#100d1beF;border:1px solid #704a91;border-radius:18px;box-shadow:0 0 70px #6a20a333}
-h1{margin:0 0 10px;font-size:clamp(36px,8vw,65px);letter-spacing:5px;color:#d3b3ff}
-.sub{color:#a99bb6;letter-spacing:3px;font-size:11px;margin-bottom:28px}
-button{border:1px solid #8155a8;background:#241333;color:white;padding:14px 22px;margin:6px;border-radius:8px;font-size:13px;letter-spacing:1px;cursor:pointer}
-button:hover{background:#4a2367;box-shadow:0 0 20px #9b4bdb55}
-button.primary{background:#7133a0;border-color:#c08aff}
-#hud{position:fixed;inset:0;pointer-events:none;z-index:2;display:none}
-#top{position:absolute;top:18px;left:18px;color:#ddd;font-size:13px;text-shadow:0 2px 5px black;line-height:1.8}
-#prompt{position:absolute;bottom:13%;left:50%;transform:translateX(-50%);padding:13px 20px;background:#100d1ddd;border:1px solid #9c6ac4;border-radius:8px;color:#fff;font-size:13px;letter-spacing:1px;display:none;white-space:nowrap}
-#message{position:absolute;top:20%;left:50%;transform:translateX(-50%);padding:12px 20px;background:#160e20dd;border:1px solid #7b4c9b;border-radius:8px;color:#eee;display:none}
-#crosshair{position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 5px white}
-#codebox{position:fixed;inset:0;z-index:8;background:#05030beF;display:none;align-items:center;justify-content:center}
-#codebox .panel input{width:100%;background:#090610;border:1px solid #8755aa;color:white;font-size:30px;letter-spacing:12px;text-align:center;padding:15px;margin:15px 0;border-radius:8px}
-#mobile{position:fixed;bottom:20px;left:20px;z-index:4;display:none}
-#mobile button{padding:20px;background:#20132dcc}
-#danger{position:absolute;inset:0;border:0 solid #9c101b;transition:border-width .4s}
-#pause,#gameover{display:none}
+button{font:inherit;cursor:pointer}
+.hidden{display:none!important}
+
+/* CINEMATIC INTRO */
+#intro{
+ position:fixed;inset:0;z-index:20;background:#05040a;
+ display:flex;align-items:center;justify-content:center;text-align:center;
+ overflow:hidden;
+}
+.intro-glow{
+ position:absolute;width:55vw;height:55vw;border-radius:50%;
+ background:radial-gradient(circle,#35104444,transparent 68%);
+ animation:glowPulse 4s infinite alternate;
+}
+.intro-lines{
+ position:absolute;inset:0;opacity:.12;
+ background:repeating-linear-gradient(0deg,transparent 0 3px,#fff 4px,transparent 5px);
+ pointer-events:none;
+}
+.intro-content{position:relative;z-index:2}
+#studioText{
+ color:#d8c8e8;font-size:clamp(12px,2vw,18px);
+ letter-spacing:clamp(5px,1.2vw,12px);
+ opacity:0;transform:translateY(15px);
+ animation:studioReveal 2.4s ease forwards;
+}
+#introTitle{
+ margin:28px 0 0;font-size:clamp(48px,11vw,125px);
+ letter-spacing:clamp(5px,1.4vw,17px);
+ line-height:.95;color:#e4d7ef;
+ text-shadow:0 0 15px #a34bdc,0 0 45px #6d249b;
+ opacity:0;transform:scale(1.18);
+}
+#introTag{
+ margin-top:24px;color:#9f8baa;letter-spacing:5px;font-size:11px;
+ opacity:0;
+}
+.intro-active #introTitle{animation:titleReveal 1.5s .7s cubic-bezier(.2,.8,.2,1) forwards}
+.intro-active #introTag{animation:fadeIn 1.4s 1.8s forwards}
+@keyframes studioReveal{to{opacity:1;transform:translateY(0)}}
+@keyframes titleReveal{to{opacity:1;transform:scale(1)}}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes glowPulse{to{transform:scale(1.25);opacity:.7}}
+
+/* LOADING SCREEN */
+#loading{
+ position:fixed;inset:0;z-index:19;display:none;
+ align-items:center;justify-content:center;text-align:center;
+ background:radial-gradient(ellipse at center,#21132d 0%,#090710 72%);
+}
+.loading-panel{width:min(540px,88vw)}
+.loading-title{font-size:clamp(35px,7vw,66px);letter-spacing:7px;color:#e1d1f1}
+.loading-sub{font-size:10px;letter-spacing:5px;color:#9b8ba8;margin:15px 0 45px}
+.loading-track{height:5px;background:#292032;border-radius:8px;overflow:hidden}
+#loadingBar{height:100%;width:0%;background:linear-gradient(90deg,#67338d,#d1a3ff);box-shadow:0 0 18px #b46cff}
+#loadingPercent{font-size:23px;letter-spacing:3px;margin-top:17px;color:#e5d4f6}
+#loadingStatus{font-size:11px;letter-spacing:2px;color:#a99bb7;margin-top:12px;min-height:16px}
+
+/* MENU */
+.overlay{
+ position:fixed;inset:0;z-index:10;display:none;
+ align-items:center;justify-content:center;text-align:center;
+ background:linear-gradient(90deg,#08060bd9,#100b17a8,#08060bd9);
+ backdrop-filter:blur(5px);
+}
+.menu-panel{
+ width:min(570px,92vw);padding:38px 25px;
+ border:1px solid #8a62a2;background:linear-gradient(145deg,#171020ed,#0b0912f2);
+ box-shadow:0 20px 90px #000a,0 0 45px #713c8b2a;
+ border-radius:15px;
+}
+.menu-kicker{font-size:10px;letter-spacing:5px;color:#a994b7}
+.menu-title{font-size:clamp(44px,9vw,76px);line-height:.92;letter-spacing:6px;margin:23px 0;color:#e6d8f2;text-shadow:0 0 28px #a14bd7}
+.menu-desc{font-size:13px;color:#b8aabe;line-height:1.7;margin:20px 0 28px}
+.menu-label{font-size:10px;letter-spacing:4px;color:#a891b8;margin-bottom:8px}
+button.game-button{
+ color:#eee;background:#21172d;border:1px solid #74538a;
+ border-radius:5px;padding:13px 20px;margin:5px;min-width:105px;
+ font-size:11px;letter-spacing:2px;transition:.2s;
+}
+button.game-button:hover{background:#49305d;border-color:#d0a2f1;box-shadow:0 0 20px #a64de455}
+button.game-button.selected{background:#653b83;border-color:#d7aaff}
+button.start-button{display:block;width:min(280px,90%);margin:22px auto 0;background:#693b88;border-color:#c39ae2}
+.menu-foot{font-size:9px;letter-spacing:2px;color:#76677f;margin-top:25px}
+
+/* HUD */
+#hud{position:fixed;inset:0;z-index:4;display:none;pointer-events:none}
+#hudTop{
+ position:absolute;left:22px;top:18px;line-height:1.9;
+ font-size:12px;letter-spacing:1px;color:#eee;
+ text-shadow:0 2px 5px #000;
+}
+#hudTop strong{color:#d8b4fa}
+#prompt{
+ position:absolute;bottom:12%;left:50%;transform:translateX(-50%);
+ background:#100c18eF;border:1px solid #9871b4;border-radius:5px;
+ padding:14px 22px;font-size:12px;letter-spacing:1px;
+ color:white;display:none;white-space:nowrap;box-shadow:0 5px 25px #0008;
+}
+#message{
+ position:absolute;top:18%;left:50%;transform:translateX(-50%);
+ padding:12px 20px;background:#110d19eF;border:1px solid #87649d;
+ border-radius:5px;font-size:12px;letter-spacing:1px;display:none;
+}
+#crosshair{
+ position:absolute;left:50%;top:50%;width:4px;height:4px;
+ background:#fff;border-radius:50%;box-shadow:0 0 6px white;
+}
+#vignette{
+ position:absolute;inset:0;opacity:0;
+ background:radial-gradient(ellipse,transparent 48%,#260b321c 100%);
+ transition:opacity .5s;
+}
+#codebox{
+ position:fixed;inset:0;z-index:15;display:none;
+ align-items:center;justify-content:center;background:#05030beF;
+}
+#codebox .menu-panel input{
+ display:block;width:100%;padding:16px;margin:22px 0;
+ border:1px solid #8c62a8;border-radius:5px;background:#090710;
+ color:white;text-align:center;font-size:30px;letter-spacing:12px;
+}
+#codefeedback{font-size:12px;color:#d4b5ed;min-height:18px}
+#pauseScreen,#caughtScreen,#winScreen{z-index:16}
+#mobileControls{display:none;position:fixed;bottom:15px;left:15px;z-index:8}
+#mobileControls button{pointer-events:auto;background:#1a1126dd;color:white;border:1px solid #8b65a8;padding:17px;border-radius:8px}
+@media(max-width:700px){#mobileControls{display:block}.menu-panel{padding:25px 15px}}
 </style>
 </head>
-<body>
-<div id="intro"><div><p>WRLDD STUDIOS PRESENTS</p><h1>DEMON WRLDD</h1><p>THE MANSION IS WAITING</p></div></div>
 
-<div id="menu" style="display:none">
- <div class="panel">
-  <div class="sub">WRLDD STUDIOS • SURVIVAL HORROR</div>
-  <h1>DEMON<br>WRLDD</h1>
-  <p style="color:#a99bb6">Find the keys. Discover the code. Get out.</p>
-  <p style="margin-top:25px">SELECT DIFFICULTY</p>
-  <button onclick="startGame('easy')">EASY</button>
-  <button class="primary" onclick="startGame('normal')">NORMAL</button>
-  <button onclick="startGame('hard')">HARD</button>
-  <button onclick="startGame('explore')">EXPLORE</button>
-  <p class="sub" style="margin:25px 0 0">WASD MOVE • MOUSE LOOK • E INTERACT • F FLASHLIGHT</p>
+<body>
+<div id="intro">
+ <div class="intro-glow"></div><div class="intro-lines"></div>
+ <div class="intro-content">
+  <div id="studioText">WRLDD STUDIOS PRESENTS</div>
+  <h1 id="introTitle">DEMON<br>WRLDD</h1>
+  <div id="introTag">SOME DOORS SHOULD STAY LOCKED</div>
  </div>
 </div>
 
-<div id="pause">
- <div class="panel"><h1>PAUSED</h1><p>The mansion is still there.</p><button class="primary" onclick="resumeGame()">RESUME</button><button onclick="location.reload()">RESTART</button></div>
+<div id="loading">
+ <div class="loading-panel">
+  <div class="menu-kicker">WRLDD STUDIOS • GAME INITIALISATION</div>
+  <div class="loading-title">DEMON WRLDD</div>
+  <div class="loading-sub">PREPARING YOUR ARRIVAL</div>
+  <div class="loading-track"><div id="loadingBar"></div></div>
+  <div id="loadingPercent">0%</div>
+  <div id="loadingStatus">Preparing mansion...</div>
+ </div>
 </div>
-<div id="gameover">
- <div class="panel"><h1>CAUGHT</h1><p>Your attempt has ended.</p><button class="primary" onclick="location.reload()">TRY AGAIN</button></div>
+
+<div id="menu" class="overlay">
+ <div class="menu-panel">
+  <div class="menu-kicker">WRLDD STUDIOS ORIGINAL</div>
+  <div class="menu-title">DEMON<br>WRLDD</div>
+  <div class="menu-desc">Four keys. One access code.<br>One mansion you should never have entered.</div>
+  <div class="menu-label">SELECT YOUR EXPERIENCE</div>
+  <div>
+   <button class="game-button" data-mode="easy">EASY</button>
+   <button class="game-button selected" data-mode="normal">NORMAL</button>
+   <button class="game-button" data-mode="hard">HARD</button>
+   <button class="game-button" data-mode="explore">EXPLORE</button>
+  </div>
+  <button id="startButton" class="game-button start-button">ENTER THE MANSION</button>
+  <div class="menu-foot">WASD MOVE • MOUSE LOOK • HOLD E INTERACT • F FLASHLIGHT</div>
+ </div>
 </div>
 
 <div id="hud">
- <div id="top">LIVES: <span id="lives">3</span><br>KEYS: <span id="keys">0/4</span><br>FLASHLIGHT: <span id="flashstatus">UNEQUIPPED</span><br><span id="status">SEARCH THE MANSION</span></div>
- <div id="crosshair"></div><div id="prompt"></div><div id="message"></div><div id="danger"></div>
+ <div id="hudTop">
+  <strong>DEMON WRLDD</strong><br>
+  LIVES: <span id="lives">3</span><br>
+  KEYS FOUND: <span id="keysFound">0/4</span><br>
+  LOCKS OPEN: <span id="locksOpen">0/4</span><br>
+  FLASHLIGHT: <span id="flashState">UNEQUIPPED</span><br>
+  <span id="roomStatus">SEARCH THE MANSION</span>
+ </div>
+ <div id="crosshair"></div>
+ <div id="prompt"></div>
+ <div id="message"></div>
+ <div id="vignette"></div>
 </div>
 
 <div id="codebox">
- <div class="panel"><h2>FRONT DOOR ACCESS</h2><p>Enter the four-digit access code.</p>
- <input id="codeinput" maxlength="4" inputmode="numeric" placeholder="••••">
- <button class="primary" onclick="submitCode()">ENTER CODE</button>
- <button onclick="closeCode()">CANCEL</button>
- <p id="codefeedback"></p></div>
+ <div class="menu-panel">
+  <div class="menu-kicker">FRONT ENTRANCE SECURITY</div>
+  <h2 style="letter-spacing:4px">ACCESS CODE</h2>
+  <p style="font-size:12px;color:#b9a9c3">Enter the four-digit code. You do not need the keys first.</p>
+  <input id="codeInput" maxlength="4" inputmode="numeric" placeholder="••••">
+  <button id="submitCode" class="game-button selected">SUBMIT CODE</button>
+  <button id="cancelCode" class="game-button">CANCEL</button>
+  <p id="codefeedback"></p>
+ </div>
 </div>
 
-<div id="mobile">
- <button onclick="moveMobile('forward')">▲</button><br>
- <button onclick="moveMobile('left')">◀</button>
- <button onclick="moveMobile('back')">▼</button>
- <button onclick="moveMobile('right')">▶</button>
+<div id="pauseScreen" class="overlay">
+ <div class="menu-panel"><h1>PAUSED</h1><p>The mansion is waiting.</p><button id="resumeButton" class="game-button selected">RESUME</button><button id="restartButton" class="game-button">RESTART</button></div>
+</div>
+<div id="caughtScreen" class="overlay">
+ <div class="menu-panel"><h1>CAUGHT</h1><p>Your attempt has ended.</p><button onclick="location.reload()" class="game-button selected">TRY AGAIN</button></div>
+</div>
+<div id="winScreen" class="overlay">
+ <div class="menu-panel"><h1>YOU ESCAPED</h1><p>You made it out of the mansion.</p><button onclick="location.reload()" class="game-button selected">PLAY AGAIN</button></div>
+</div>
+
+<div id="mobileControls">
+ <button data-move="forward">▲</button><br>
+ <button data-move="left">◀</button>
+ <button data-move="back">▼</button>
+ <button data-move="right">▶</button>
 </div>
 
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
 </script>
+
 <script type="module">
 import * as THREE from "three";
 
+/* -------------------------------------------------------
+   DEMON WRLDD - CINEMATIC FOUNDATION
+------------------------------------------------------- */
+
+const $=id=>document.getElementById(id);
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x090811);
-scene.fog=new THREE.FogExp2(0x090811,.012);
+scene.background=new THREE.Color(0x171521);
+scene.fog=new THREE.FogExp2(0x171521,.0065);
 
 const camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,180);
-camera.position.set(0,1.7,12);
-const renderer=new THREE.WebGLRenderer({antialias:true});
+camera.rotation.order="YXZ";
+
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
 renderer.setSize(innerWidth,innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.15;
+renderer.toneMappingExposure=1.25;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
 document.body.appendChild(renderer.domElement);
 
-scene.add(new THREE.HemisphereLight(0x9a83c7,0x17101b,1.15));
-const moon=new THREE.DirectionalLight(0xb5a0e8,.75);
-moon.position.set(-12,20,8);moon.castShadow=true;
-moon.shadow.mapSize.set(1024,1024);scene.add(moon);
+const clock=new THREE.Clock();
+const sceneObjects=[];
+const colliders=[];
+const interactables=[];
+const rooms=[];
+const roomMap=new Map();
 
-const mat=(c,r=.7,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-const wallMat=mat(0x292431,.85),floorMat=mat(0x29212c,.55),woodMat=mat(0x382536,.4),darkMat=mat(0x100d17,.3),metalMat=mat(0x81718b,.25,.8),glassMat=new THREE.MeshPhysicalMaterial({color:0x716783,roughness:.12,metalness:.3,transparent:true,opacity:.35});
-const colliders=[],interactables=[],rooms=[];
+const mats={
+ wall:new THREE.MeshStandardMaterial({color:0x77717b,roughness:.82}),
+ wallDark:new THREE.MeshStandardMaterial({color:0x38313f,roughness:.7}),
+ floor:new THREE.MeshStandardMaterial({color:0x625766,roughness:.3,metalness:.12}),
+ wood:new THREE.MeshStandardMaterial({color:0x49313b,roughness:.38}),
+ woodLight:new THREE.MeshStandardMaterial({color:0x795c55,roughness:.4}),
+ black:new THREE.MeshStandardMaterial({color:0x17141c,roughness:.35}),
+ metal:new THREE.MeshStandardMaterial({color:0xaaa3ac,roughness:.25,metalness:.85}),
+ gold:new THREE.MeshStandardMaterial({color:0xb99a59,roughness:.25,metalness:.8}),
+ fabric:new THREE.MeshStandardMaterial({color:0x48404e,roughness:.95}),
+ glass:new THREE.MeshPhysicalMaterial({color:0x9aa5b4,roughness:.12,metalness:.2,transparent:true,opacity:.35}),
+ screen:new THREE.MeshBasicMaterial({color:0x789f9c}),
+}
 const boxGeo=new THREE.BoxGeometry(1,1,1);
 
-function cube(x,y,z,sx,sy,sz,material,collide=true){
- const m=new THREE.Mesh(boxGeo,material);
- m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;m.receiveShadow=true;
- scene.add(m);if(collide)colliders.push(m);return m;
+function addBox(x,y,z,sx,sy,sz,material,collision=false,parent=scene){
+ const mesh=new THREE.Mesh(boxGeo,material);
+ mesh.position.set(x,y,z);mesh.scale.set(sx,sy,sz);
+ mesh.castShadow=true;mesh.receiveShadow=true;
+ parent.add(mesh);
+ if(collision)colliders.push(mesh);
+ sceneObjects.push(mesh);
+ return mesh;
 }
-function roomLight(x,z,intensity=.75){
- const l=new THREE.PointLight(0xc4a0ff,intensity,14,2);
- l.position.set(x,3.4,z);scene.add(l);return l;
+function addSphere(x,y,z,r,material,parent=scene){
+ const mesh=new THREE.Mesh(new THREE.SphereGeometry(r,18,14),material);
+ mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;
+ parent.add(mesh);sceneObjects.push(mesh);return mesh;
 }
-function labelObject(object,data){object.userData.interaction=data;interactables.push(object);}
+function addLight(x,y,z,color,intensity,distance,room){
+ const light=new THREE.PointLight(color,intensity,distance,1.7);
+ light.position.set(x,y,z);scene.add(light);
+ if(room)room.lights.push(light);
+ return light;
+}
+function addInteraction(mesh,data){
+ mesh.userData.interaction=data;
+ interactables.push(mesh);
+}
 
-const roomSize=10,step=11;
+/* -------------------------------------------------------
+   ROOM LAYOUT
+------------------------------------------------------- */
+
 const roomSpecs=[
- {name:"LOUNGE",x:-11,z:-11},
- {name:"DINING ROOM",x:0,z:-11},
- {name:"KITCHEN",x:11,z:-11},
- {name:"BEDROOM",x:-11,z:0,safe:true},
- {name:"ENTRANCE FOYER",x:0,z:0},
- {name:"ENTERTAINMENT ROOM",x:11,z:0},
- {name:"GARAGE",x:-11,z:11},
- {name:"STORAGE",x:0,z:11},
- {name:"BATHROOM",x:11,z:11,safe:true}
+ {name:"LOUNGE",x:-11,z:-11,kind:"living"},
+ {name:"DINING ROOM",x:0,z:-11,kind:"dining"},
+ {name:"KITCHEN",x:11,z:-11,kind:"kitchen"},
+ {name:"BEDROOM",x:-11,z:0,kind:"bedroom",safe:true},
+ {name:"ENTRANCE FOYER",x:0,z:0,kind:"foyer",safe:true},
+ {name:"ENTERTAINMENT ROOM",x:11,z:0,kind:"media"},
+ {name:"GARAGE",x:-11,z:11,kind:"garage"},
+ {name:"STORAGE ROOM",x:0,z:11,kind:"storage"},
+ {name:"BATHROOM",x:11,z:11,kind:"bathroom",safe:true}
 ];
+const STEP=11,ROOM=10.7;
 
-function buildRoom(r){
- rooms.push(r);
- cube(r.x, -.18,r.z,10,.36,10,floorMat);
- cube(r.x,4.15,r.z,10,.3,10,darkMat);
- // Wall sections with door openings between connected rooms
- const north=roomSpecs.some(a=>a.z===r.z-step&&a.x===r.x);
- const south=roomSpecs.some(a=>a.z===r.z+step&&a.x===r.x);
- const west=roomSpecs.some(a=>a.x===r.x-step&&a.z===r.z);
- const east=roomSpecs.some(a=>a.x===r.x+step&&a.z===r.z);
- function wall(x,z,w,d,opening=false){
-  if(opening){cube(x-3.2,2,z,w/2,4,d,wallMat);cube(x+3.2,2,z,w/2,4,d,wallMat);cube(x,3.8,z,w/2, .4,d,wallMat)}
-  else cube(x,2,z,w,4,d,wallMat);
- }
- wall(r.x,r.z-5,10,.35,north);
- wall(r.x,r.z+5,10,.35,south);
- wall(r.x-5,r.z,.35,10,west);
- wall(r.x+5,r.z,.35,10,east);
- const light=roomLight(r.x,r.z,r.safe?1.1:.7);
- r.light=light;r.baseIntensity=light.intensity;
- // Decorative ceiling detail and skirting
- cube(r.x,3.88,r.z,9.65,.09,9.65,woodMat,false);
- cube(r.x,3.55,r.z-4.78,9.5,.12,.12,metalMat,false);
+function getRoomKey(x,z){return `${x},${z}`}
+function hasRoom(x,z){return roomMap.has(getRoomKey(x,z))}
+
+function makeWallSegment(x,y,z,sx,sy,sz,material){
+ return addBox(x,y,z,sx,sy,sz,material,true);
 }
+function buildWallWithOpening(x,z,horizontal,opening){
+ const width=ROOM,thick=.32,half=width/2;
+ if(!opening){
+  makeWallSegment(x,2,z,horizontal?width:thick,4,horizontal?thick:width,mats.wall);
+  return;
+ }
+ if(horizontal){
+  makeWallSegment(x-3.65,2,z,2.7,4,thick,mats.wall);
+  makeWallSegment(x+3.65,2,z,2.7,4,thick,mats.wall);
+  makeWallSegment(x,3.82,z,4.2,.36,thick,mats.wallDark);
+ }else{
+  makeWallSegment(x,2,z-3.65,thick,4,2.7,mats.wall);
+  makeWallSegment(x,2,z+3.65,thick,4,2.7,mats.wall);
+  makeWallSegment(x,3.82,z,thick,.36,4.2,mats.wallDark);
+ }
+}
+
+function buildRoom(spec){
+ const r={...spec,lights:[],baseLights:[],searched:false};
+ rooms.push(r);roomMap.set(getRoomKey(r.x,r.z),r);
+
+ addBox(r.x,-.2,r.z,ROOM,.4,ROOM,mats.floor,true);
+ addBox(r.x,4.1,r.z,ROOM,.25,ROOM,mats.wallDark,false);
+
+ const north=hasRoom(r.x,r.z-STEP);
+ const south=hasRoom(r.x,r.z+STEP);
+ const west=hasRoom(r.x-STEP,r.z);
+ const east=hasRoom(r.x+STEP,r.z);
+
+ buildWallWithOpening(r.x,r.z-ROOM/2,true,north);
+ buildWallWithOpening(r.x,r.z+ROOM/2,true,south);
+ buildWallWithOpening(r.x-ROOM/2,r.z,false,west);
+ buildWallWithOpening(r.x+ROOM/2,r.z,false,east);
+
+ // Ceiling border and architectural trim
+ addBox(r.x,3.85,r.z-ROOM/2+.2,ROOM-.4,.12,.13,mats.wood,false);
+ addBox(r.x,3.85,r.z+ROOM/2-.2,ROOM-.4,.12,.13,mats.wood,false);
+ addBox(r.x-ROOM/2+.2,3.85,r.z,.13,.12,ROOM-.4,mats.wood,false);
+ addBox(r.x+ROOM/2-.2,3.85,r.z,.13,.12,ROOM-.4,mats.wood,false);
+
+ // Warm room lighting plus ceiling fixtures
+ const ceiling=addLight(r.x,3.25,r.z,0xffe5c1,2.4,17,r);
+ const fixture=addBox(r.x,3.88,r.z,1.5,.12,.8,mats.metal,false);
+ addBox(r.x,3.79,r.z,1.2,.06,.58,new THREE.MeshBasicMaterial({color:0xffe8c8}),false);
+ r.baseLights.push({light:ceiling,intensity:2.4});
+ return r;
+}
+
+// Register all room positions first so openings can be calculated.
+roomSpecs.forEach(r=>roomMap.set(getRoomKey(r.x,r.z),r));
+roomMap.clear();
 roomSpecs.forEach(buildRoom);
 
-// Front entrance door: four physical locking bars and a keypad.
-const doorGroup=new THREE.Group();scene.add(doorGroup);
-const door=cube(0,2,5,3.4,4,.32,woodMat);
-door.position.set(0,2,5);
-const locks=[];
+/* -------------------------------------------------------
+   FURNITURE AND ROOM DETAIL
+------------------------------------------------------- */
+
+function addTable(r,x,z,w=2,d=1){
+ const px=r.x+x,pz=r.z+z;
+ addBox(px,.82,pz,w,.16,d,mats.wood,true);
+ for(const dx of [-w/2+.12,w/2-.12]){
+  for(const dz of [-d/2+.12,d/2-.12])addBox(px+dx,.4,pz+dz,.13,.8,.13,mats.black,true);
+ }
+}
+function addCabinet(r,x,z,name){
+ const px=r.x+x,pz=r.z+z;
+ const body=addBox(px,.8,pz,1.45,1.5,.75,mats.wood,true);
+ addBox(px,.8,pz-.4,1.38,1.35,.06,mats.woodLight,false);
+ for(const dx of [-.42,.42]){
+  addBox(px+dx,.8,pz-.45,.035,.2,.05,mats.gold,false);
+ }
+ addInteraction(body,{type:"search",name});
+ return body;
+}
+function addWardrobe(r,x,z){
+ const px=r.x+x,pz=r.z+z;
+ addBox(px,.95,pz,1.65,1.9,.85,mats.wood,true);
+ addBox(px,.95,pz-.46,1.55,1.75,.08,mats.woodLight,false);
+ addBox(px-.52,.95,pz-.52,.04,.26,.06,mats.gold,false);
+ addBox(px+.52,.95,pz-.52,.04,.26,.06,mats.gold,false);
+ const door=addBox(px,.95,pz-.54,1.52,1.72,.045,mats.woodLight,false);
+ addInteraction(door,{type:"wardrobe",name:"Wardrobe"});
+ return door;
+}
+function addSofa(r,x,z){
+ const px=r.x+x,pz=r.z+z;
+ addBox(px,.48,pz,3,.55,1.15,mats.fabric,true);
+ addBox(px,1,pz+.42,3,.85,.28,mats.fabric,true);
+ for(const dx of [-1.25,1.25])addBox(px+dx,.85,pz-.25,.5,.7,.95,mats.fabric,true);
+}
+function addBed(r,x,z){
+ const px=r.x+x,pz=r.z+z;
+ addBox(px,.35,pz,3.2,.35,4,mats.wood,true);
+ addBox(px,.58,pz,3.05,.22,3.85,mats.fabric,true);
+ addBox(px,.83,pz-1.25,1.2,.24,.65,mats.wall,false);
+ addBox(px+1,pz?0:0,pz,0,0,0,mats.black,false);
+ addBox(px,1.05,pz+1.45,3.1,.85,.22,mats.wood,true);
+}
+function addPlant(r,x,z){
+ const pot=addBox(r.x+x,.28,r.z+z,.48,.55,.48,mats.black,true);
+ const stem=addBox(r.x+x,.9,r.z+z,.12,1.1,.12,new THREE.MeshStandardMaterial({color:0x344a39}),false);
+ for(let i=0;i<5;i++){
+  const leaf=addSphere(r.x+x+(Math.random()-.5)*.6,1.25+Math.random()*.35,r.z+z+(Math.random()-.5)*.6,.24,new THREE.MeshStandardMaterial({color:0x344e3b,roughness:.9}));
+  leaf.scale.set(.65,1.5,.5);
+ }
+}
+function addWindow(r,side){
+ const x=r.x+(side==="left"?-5.28:side==="right"?5.28:0);
+ const z=r.z+(side==="north"?-5.28:side==="south"?5.28:0);
+ const horizontal=side==="north"||side==="south";
+ const frame=addBox(x,2.25,z,horizontal?3.3:.12,2.0,horizontal?.12:3.3,mats.black,false);
+ addBox(x,2.25,z,horizontal?3.05:.05,1.75,horizontal?.05:3.05,mats.glass,false);
+ addBox(x,2.25,z,horizontal? .07: .05,1.85,horizontal?.05:.07,mats.metal,false);
+}
+function decorateRoom(r,index){
+ if(r.kind==="living"){
+  addSofa(r,0,1.5);addTable(r,0,-1.3,2.2,1);
+  addCabinet(r,-3,-2,"Lounge sideboard");addPlant(r,3,-3);
+ }else if(r.kind==="dining"){
+  addTable(r,0,0,3.2,2);addCabinet(r,-3,-2,"Dining room cabinet");addPlant(r,3,3);
+ }else if(r.kind==="kitchen"){
+  addCabinet(r,-3,-2,"Kitchen cupboard");addCabinet(r,3,-2,"Kitchen drawers");
+  addTable(r,0,1.5,2.2,1.3);
+  addBox(r.x,r.z?0:0,r.z,0,0,0,mats.black,false);
+ }else if(r.kind==="bedroom"){
+  addBed(r,0,-1);addWardrobe(r,-3,2);addCabinet(r,3,2,"Bedside cabinet");
+  addPlant(r,3,-3);
+ }else if(r.kind==="foyer"){
+  addTable(r,0,0,2,1.1);addPlant(r,-3,-3);addPlant(r,3,3);
+ }else if(r.kind==="media"){
+  addSofa(r,0,2);addCabinet(r,0,-2,"Entertainment cabinet");
+  addBox(r.x,1.8,r.z-2.35,2.6,1.45,.12,mats.black,false);
+  addBox(r.x,1.8,r.z-2.43,2.4,1.25,.035,mats.screen,false);
+ }else if(r.kind==="garage"){
+  addCabinet(r,-3,-2,"Garage storage");addTable(r,1,1,2,1.2);
+ }else if(r.kind==="storage"){
+  addCabinet(r,-3,-2,"Storage cupboard");addCabinet(r,3,2,"Utility drawers");
+  addBox(r.x,1.1,r.z,2,2,.8,mats.black,true);
+ }else if(r.kind==="bathroom"){
+  addBox(r.x-2,.45,r.z,1.5,.9,2.5,mats.glass,true);
+  addCabinet(r,2,1,"Bathroom vanity");
+  addBox(r.x,1.4,r.z-3,2.1,2.2,.15,mats.glass,false);
+ }
+}
+rooms.forEach(decorateRoom);
+
+/* -------------------------------------------------------
+   FRONT DOOR, LOCKS AND KEYPAD
+------------------------------------------------------- */
+
+const doorMaterial=new THREE.MeshStandardMaterial({color:0x36252f,roughness:.35});
+const frontDoor=addBox(0,2,-5.25,3.6,4,.25,doorMaterial,true);
+frontDoor.userData.isFrontDoor=true;
+
+const lockMeshes=[];
 for(let i=0;i<4;i++){
- const lock=cube(-1.15+i*.76,2.15,4.78,.23,.42,.12,metalMat,false);
- locks.push(lock);
+ const lock=addBox(-1.2+i*.8,2.05,-5.43,.28,.42,.12,mats.gold,false);
+ lockMeshes.push(lock);
 }
-const keypad=cube(2.05,1.7,4.72,.42,.65,.12,darkMat,false);
-const keypadScreen=cube(2.05,1.85,4.64,.25,.15,.03,mat(0x6b9c85,.2),false);
-const doorPrompt={type:"door"};
-labelObject(door,doorPrompt);
-labelObject(keypad,{type:"keypad"});
+const keypad=addBox(2.25,1.75,-5.45,.42,.72,.14,mats.black,false);
+addBox(2.25,1.9,-5.54,.25,.16,.025,mats.screen,false);
+addInteraction(frontDoor,{type:"frontDoor"});
+addInteraction(keypad,{type:"keypad"});
 
-// Furniture and searchable hiding places
-function furniture(r,x,z,type){
- const base=cube(r.x+x,.55,r.z+z,1.4,1.1,.8,woodMat);
- if(type==="wardrobe"){
-  cube(r.x+x,.15,r.z+z,.2,.2,.2,darkMat,false);
-  const frame=cube(r.x+x,.65,r.z+z-.43,1.35,1.2,.08,metalMat,false);
-  const panel=cube(r.x+x,.65,r.z+z-.49,1.22,1.08,.08,woodMat,false);
-  const handle=cube(r.x+x+.48,.65,r.z+z-.55,.04,.25,.04,metalMat,false);
-  labelObject(panel,{type:"wardrobe",name:"Wardrobe"});
- }else{
-  cube(r.x+x,.45,r.z+z,1.55,.12,.92,woodMat,false);
-  labelObject(base,{type:"search",name:type});
- }
-}
-roomSpecs.forEach((r,i)=>{
- if(i===3){furniture(r,-2,-1,"wardrobe");furniture(r,2,1,"bedside cabinet");}
- if(i===0){furniture(r,-2,1,"sideboard");furniture(r,2,-1,"cabinet");}
- if(i===1){furniture(r,0,0,"dining cabinet");}
- if(i===2){furniture(r,-2,0,"kitchen cupboard");furniture(r,2,1,"drawer");}
- if(i===5){furniture(r,2,1,"TV cabinet");}
- if(i===7){furniture(r,-2,-1,"storage cupboard");}
- if(i===8){furniture(r,0,1,"bathroom cabinet");}
-});
+// Door frame
+addBox(-1.95,2,-5.25,.22,4.3,.4,mats.wood,false);
+addBox(1.95,2,-5.25,.22,4.3,.4,mats.wood,false);
+addBox(0,4.1,-5.25,4.1,.25,.4,mats.wood,false);
 
-// Basic architectural details
-for(const r of roomSpecs){
- for(let i=0;i<3;i++){
-  cube(r.x-4.65+i*.2,.12,r.z-4.65,.06,.24,9.2,metalMat,false);
- }
-}
-// A staircase landmark for later upstairs development.
-cube(-4, .35,-2,1.7,.7,3,woodMat);
-cube(-4, .75,-2,1.7,.12,3,metalMat,false);
+/* -------------------------------------------------------
+   RANDOMIZED OBJECTIVES
+------------------------------------------------------- */
 
-// Demon model: intentionally original fictional character.
-const demon=new THREE.Group();scene.add(demon);
-const demonCloth=mat(0x17101f,.85),skin=mat(0x38252a,.8),hair=mat(0x08070d,.9);
-function demonPart(x,y,z,sx,sy,sz,material){
- const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material);
- m.position.set(x,y,z);m.castShadow=true;demon.add(m);return m;
+let keysFound=0,locksOpen=0,codeValue="",codeEntered=false,codeFound=false;
+let lives=3,extraLife=false;
+const objectiveSpots=[
+ {room:"LOUNGE",x:-3,z:-2},
+ {room:"DINING ROOM",x:3,z:2},
+ {room:"KITCHEN",x:-3,z:2},
+ {room:"BEDROOM",x:3,z:-2},
+ {room:"ENTERTAINMENT ROOM",x:-3,z:2},
+ {room:"STORAGE ROOM",x:3,z:-2},
+ {room:"GARAGE",x:2,z:-2},
+ {room:"BATHROOM",x:-2,z:2}
+];
+let hiddenKeys=[],hiddenNote=null;
+const keyMaterial=new THREE.MeshStandardMaterial({color:0xc9a75d,metalness:.85,roughness:.2});
+function createKey(x,y,z){
+ const group=new THREE.Group();
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(.13,.035,8,18),keyMaterial);
+ ring.rotation.x=Math.PI/2;ring.position.set(0,.12,0);group.add(ring);
+ const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.48,8),keyMaterial);
+ shaft.rotation.z=Math.PI/2;shaft.position.set(.27,.12,0);group.add(shaft);
+ const tooth=new THREE.Mesh(new THREE.BoxGeometry(.12,.12,.08),keyMaterial);
+ tooth.position.set(.43,.12,0);group.add(tooth);
+ group.position.set(x,y,z);scene.add(group);group.visible=false;
+ return group;
 }
-demonPart(0,1.25,0,.85,1.25,.48,demonCloth);
-demonPart(0,2.2,0,.58,.65,.55,skin);
-demonPart(0,2.55,0,.7,.22,.65,hair);
-for(let i=0;i<7;i++){
- const dread=demonPart(-.27+i*.09,2.05,.1,.07,.7,.08,hair);
- dread.rotation.z=(i-3)*.12;
-}
-demonPart(-.57,1.3,0,.23,1.1,.25,demonCloth);
-demonPart(.57,1.3,0,.23,1.1,.25,demonCloth);
-demonPart(-.22,.38,0,.3,.8,.35,darkMat);
-demonPart(.22,.38,0,.3,.8,.35,darkMat);
-const eyeMat=new THREE.MeshBasicMaterial({color:0xff182b});
-for(const x of [-.16,.16]){
- const eye=new THREE.Mesh(new THREE.SphereGeometry(.055,10,10),eyeMat);
- eye.position.set(x,2.25,-.29);demon.add(eye);
-}
-demon.position.set(11,0,-11);
-
-// Flashlight
-const flashlight=new THREE.SpotLight(0xe2d8ff,0,22,Math.PI/7,.45,1.3);
-flashlight.position.set(0,0,0);flashlight.target.position.set(0,0,-1);
-camera.add(flashlight);camera.add(flashlight.target);
-let flashlightEquipped=false,flashlightOn=false;
-
-// Objectives are hidden in furniture areas, not glowing in open space.
-let keyCount=0,keys=[],code="",codeFound=false,codeEntered=false;
-let lives=3,heartFound=false;
-function randomInt(max){return Math.floor(Math.random()*max)}
-function placeObjectives(){
- keys=[];keyCount=0;codeFound=false;codeEntered=false;code=String(1000+randomInt(9000));
- const spots=[
-  {x:-13,z:-12},{x:1,z:-13},{x:12,z:-12},{x:-12,z:2},
-  {x:12,z:2},{x:1,z:12},{x:-13,z:12},{x:13,z:12}
- ];
+function chooseUniqueSpots(){
+ const pool=[...objectiveSpots];
  const chosen=[];
- while(chosen.length<4){
-  const p=spots.splice(randomInt(spots.length),1)[0];chosen.push(p);
+ while(chosen.length<5){
+  chosen.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
  }
- chosen.forEach((p,i)=>{
-  const k=cube(p.x,.16,p.z,.3,.07,.09,metalMat,false);
-  k.rotation.z=.3;
-  keys.push({mesh:k,found:false});
-  labelObject(k,{type:"key",index:i});
+ return chosen;
+}
+function placeObjectives(){
+ const chosen=chooseUniqueSpots();
+ chosen.slice(0,4).forEach((spot,i)=>{
+  const r=rooms.find(a=>a.name===spot.room);
+  const key=createKey(r.x+spot.x,.95,r.z+spot.z);
+  const container=addCabinet(r,spot.x,spot.z,"Furniture");
+  // Hide key until the container is searched.
+  hiddenKeys.push({mesh:key,container,found:false,revealed:false,index:i});
+  addInteraction(container,{type:"objectiveContainer",keyIndex:i});
  });
- const note=cube(1,.72,-12,.28,.025,.2,mat(0xd9d1bd),false);
- labelObject(note,{type:"note"});
+ const noteSpot=chosen[4];
+ const nr=rooms.find(a=>a.name===noteSpot.room);
+ const note=addBox(nr.x+noteSpot.x,.96,nr.z+noteSpot.z,.28,.035,.22,new THREE.MeshStandardMaterial({color:0xd7cbb4}),false);
+ note.visible=false;
+ const noteContainer=addCabinet(nr,noteSpot.x,noteSpot.z,"Furniture");
+ hiddenNote={mesh:note,container:noteContainer,revealed:false};
+ addInteraction(noteContainer,{type:"noteContainer"});
 }
 placeObjectives();
 
-// Safe areas
-const safeRooms=roomSpecs.filter(r=>r.safe||r.name==="ENTRANCE FOYER");
-function currentRoom(){
- return rooms.reduce((best,r)=>{
-  const d=Math.hypot(camera.position.x-r.x,camera.position.z-r.z);
-  return d<best.d?{r,d}:best;
- },{r:null,d:Infinity}).r;
+/* -------------------------------------------------------
+   EXTRA LIFE HEART
+------------------------------------------------------- */
+
+function createHeart(){
+ const group=new THREE.Group();
+ const red=new THREE.MeshStandardMaterial({color:0xb51d50,emissive:0x4b071c,emissiveIntensity:1.2,roughness:.3});
+ const a=new THREE.Mesh(new THREE.SphereGeometry(.23,16,14),red);
+ const b=a.clone();a.position.set(-.13,.15,0);b.position.set(.13,.15,0);
+ const point=new THREE.Mesh(new THREE.ConeGeometry(.26,.42,4),red);
+ point.rotation.x=Math.PI;point.position.set(0,-.08,0);
+ group.add(a,b,point);group.position.set(-12,.8,10);group.visible=false;scene.add(group);
+ return group;
 }
-function isSafe(){
- const r=currentRoom();
- return !!(r&&r.safe&&Math.hypot(camera.position.x-r.x,camera.position.z-r.z)<4.3)
- ||(camera.position.z>4.0&&camera.position.z<7.5&&Math.abs(camera.position.x)<3.5);
+const heartObject=createHeart();
+let heartPlaced=false;
+if(Math.random()<.35){
+ const r=rooms.find(a=>a.name==="GARAGE");
+ heartObject.position.set(r.x+2,.9,r.z+2);heartPlaced=true;
 }
 
-// Movement and interaction
-const keysDown={};
-let gameStarted=false,paused=false,hidden=false,hideSpot=null;
-let yaw=0,pitch=0,nearObject=null,holdStart=0,holding=false;
-const raycaster=new THREE.Raycaster();
-const center=new THREE.Vector2(0,0);
-const clock=new THREE.Clock();
-let difficulty="normal",demonSpeed=1.15,demonActive=true;
-let messageTimer;
-const prompt=document.getElementById("prompt");
-const message=document.getElementById("message");
-function say(t){
- message.textContent=t;message.style.display="block";
- clearTimeout(messageTimer);messageTimer=setTimeout(()=>message.style.display="none",2300);
+/* -------------------------------------------------------
+   DEMON CHARACTER
+------------------------------------------------------- */
+
+const demon=new THREE.Group();scene.add(demon);
+const demonClothes=new THREE.MeshStandardMaterial({color:0x17101e,roughness:.78});
+const demonSkin=new THREE.MeshStandardMaterial({color:0x493039,roughness:.85});
+const demonHair=new THREE.MeshStandardMaterial({color:0x09070c,roughness:.95});
+const demonGold=new THREE.MeshStandardMaterial({color:0x9b8055,metalness:.8,roughness:.25});
+const redEyes=new THREE.MeshBasicMaterial({color:0xff102e});
+
+function demonBox(x,y,z,sx,sy,sz,material){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material);
+ m.position.set(x,y,z);m.castShadow=true;demon.add(m);return m;
 }
-function startGame(mode){
- difficulty=mode;
- demonSpeed=mode==="easy"?.55:mode==="hard"?1.65:1.05;
- demonActive=mode!=="explore";
- if(mode==="explore"){demon.position.set(0,0,5.5);}
- document.getElementById("menu").style.display="none";
- document.getElementById("hud").style.display="block";
- gameStarted=true;
- renderer.domElement.requestPointerLock?.();
- say("The front door is locked. Find a way out.");
+function demonSphere(x,y,z,r,material){
+ const m=new THREE.Mesh(new THREE.SphereGeometry(r,18,14),material);
+ m.position.set(x,y,z);m.castShadow=true;demon.add(m);return m;
 }
-function resumeGame(){
- paused=false;document.getElementById("pause").style.display="none";
- renderer.domElement.requestPointerLock?.();
+demonBox(0,1.25,0,.8,1.2,.48,demonClothes);
+demonBox(0,.55,0,.7,.55,.42,demonClothes);
+demonSphere(0,2.15,0,.36,demonSkin);
+demonBox(0,2.43,0,.68,.2,.58,demonHair);
+for(let i=0;i<9;i++){
+ const dread=demonBox(-.3+i*.075,1.98,.13,.075,.65,.08,demonHair);
+ dread.rotation.z=(i-4)*.1;
 }
-function closeCode(){document.getElementById("codebox").style.display="none";}
-function submitCode(){
- const input=document.getElementById("codeinput").value;
- if(input===code){
-  codeEntered=true;document.getElementById("codefeedback").textContent="CODE ACCEPTED";
-  say("Access code accepted. Four locks remain.");
-  setTimeout(closeCode,800);
- }else document.getElementById("codefeedback").textContent="INCORRECT CODE";
+const arms=[];
+for(const side of [-1,1]){
+ const arm=demonBox(side*.52,1.35,0,.22,.95,.25,demonClothes);
+ arm.rotation.z=side*.08;arms.push(arm);
+ demonBox(side*.55,.82,0,.19,.2,.22,demonSkin);
+ const leg=demonBox(side*.22,.08,0,.27,.85,.32,demonClothes);
+ leg.position.y=.43;
 }
-function doorUnlocked(){return keyCount===4&&codeEntered;}
-function openKeypad(){
- document.getElementById("codebox").style.display="flex";
- document.getElementById("codeinput").value="";
- document.getElementById("codefeedback").textContent="";
- document.exitPointerLock?.();
+for(const side of [-1,1]){
+ const eye=demonSphere(side*.13,2.19,-.32,.055,redEyes);
 }
-function interact(item){
- const d=item.userData.interaction;if(!d)return;
- if(d.type==="key"){
-  const k=keys.find(a=>a.mesh===item);
-  if(k&&!k.found){k.found=true;scene.remove(item);keyCount++;document.getElementById("keys").textContent=keyCount+"/4";say("You found a key.");}
+demonBox(0,1.72,-.25,.5,.08,.04,demonGold);
+demon.position.set(11,0,-11);
+demon.userData.home=demon.position.clone();
+
+/* -------------------------------------------------------
+   PLAYER, FLASHLIGHT AND SAFE AREAS
+------------------------------------------------------- */
+
+camera.position.set(0,1.7,-2.3);
+let yaw=0,pitch=0;
+let gameStarted=false,paused=false,hidden=false,hideObject=null;
+let selectedMode="normal";
+let flashlightEquipped=false,flashlightOn=false;
+
+const flashlight=new THREE.SpotLight(0xffedcf,0,30,Math.PI/7,.5,1.3);
+flashlight.position.set(0,0,0);
+flashlight.target.position.set(0,0,-1);
+camera.add(flashlight);camera.add(flashlight.target);
+const flashlightGlow=new THREE.PointLight(0xffedcf,0,5);
+flashlightGlow.position.set(0,0,-.5);camera.add(flashlightGlow);
+
+const safeRoomNames=["BEDROOM","BATHROOM","ENTRANCE FOYER"];
+function getCurrentRoom(){
+ let best=null,dist=Infinity;
+ for(const r of rooms){
+  const d=Math.hypot(camera.position.x-r.x,camera.position.z-r.z);
+  if(d<dist){best=r;dist=d;}
  }
- if(d.type==="note"){
-  if(!codeFound){codeFound=true;say("A note. The code is "+code);}
-  else say("The code is "+code);
- }
- if(d.type==="search"){
-  say("You search the "+d.name+".");
-  // A hidden objective may be close to this furniture.
-  const nearby=keys.find(k=>!k.found&&k.mesh.position.distanceTo(item.position)<3);
-  if(nearby)say("Something catches your eye...");
- }
- if(d.type==="wardrobe"){
-  if(hidden){hidden=false;hideSpot=null;camera.position.y=1.7;say("You leave the wardrobe.");}
-  else{
-   hidden=true;hideSpot=item;
-   camera.position.set(item.position.x,item.position.y+.25,item.position.z+.1);
-   say("You hide inside the wardrobe. Hold E to leave.");
+ return dist<7?best:null;
+}
+function isSafe(){
+ const r=getCurrentRoom();
+ if(r&&safeRoomNames.includes(r.name))return true;
+ // Front entrance keypad safe zone.
+ return camera.position.z>-6.5&&camera.position.z<-3.5&&Math.abs(camera.position.x)<3.5;
+}
+
+/* -------------------------------------------------------
+   AUDIO: ORIGINAL PROCEDURAL HORROR SOUNDTRACK
+------------------------------------------------------- */
+
+let audioContext=null,masterGain=null,ambientGain=null,threatGain=null;
+let audioStarted=false;
+let musicTimer=null;
+function startAudio(){
+ if(audioStarted)return;
+ const AudioCtx=window.AudioContext||window.webkitAudioContext;
+ if(!AudioCtx)return;
+ audioContext=new AudioCtx();
+ masterGain=audioContext.createGain();masterGain.gain.value=.32;
+ masterGain.connect(audioContext.destination);
+ ambientGain=audioContext.createGain();ambientGain.gain.value=.22;
+ ambientGain.connect(masterGain);
+ threatGain=audioContext.createGain();threatGain.gain.value=0;
+ threatGain.connect(masterGain);
+ audioStarted=true;
+ startAmbientMusic();
+}
+function tone(freq,duration,volume,type="sine",destination=ambientGain){
+ if(!audioContext||!destination)return;
+ const osc=audioContext.createOscillator();
+ const gain=audioContext.createGain();
+ osc.type=type;osc.frequency.value=freq;
+ gain.gain.setValueAtTime(.0001,audioContext.currentTime);
+ gain.gain.exponentialRampToValueAtTime(Math.max(.0001,volume),audioContext.currentTime+.08);
+ gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+duration);
+ osc.connect(gain);gain.connect(destination);
+ osc.start();osc.stop(audioContext.currentTime+duration+.05);
+}
+function startAmbientMusic(){
+ if(!audioContext)return;
+ const notes=[110,146.83,164.81,130.81,98,146.83,123.47,164.81];
+ let i=0;
+ musicTimer=setInterval(()=>{
+  if(!audioContext)return;
+  const f=notes[i++%notes.length];
+  tone(f,3,.075,"sine",ambientGain);
+  if(i%2===0)tone(f*2.01,2,.018,"triangle",ambientGain);
+ },1800);
+}
+function setThreatMusic(amount){
+ if(!audioContext||selectedMode==="explore")return;
+ const target=THREE.MathUtils.clamp(amount,0,1);
+ threatGain.gain.setTargetAtTime(target*.48,audioContext.currentTime,.7);
+}
+function proximityMusic(){
+ if(selectedMode==="explore"||!demonActive){setThreatMusic(0);return;}
+ const distance=roomDistanceToDemon();
+ let intensity=0;
+ if(distance<=5)intensity=THREE.MathUtils.mapLinear(distance,5,0,.08,1);
+ setThreatMusic(intensity);
+}
+function roomDistanceToDemon(){
+ const playerRoom=getCurrentRoom();
+ let demonRoom=rooms.reduce((best,r)=>{
+  const d=Math.hypot(demon.position.x-r.x,demon.position.z-r.z);
+  return d<best.d?{room:r,d}:best;
+ },{room:null,d:Infinity}).room;
+ if(!playerRoom||!demonRoom)return 99;
+ const queue=[[playerRoom,0]],visited=new Set([playerRoom.name]);
+ while(queue.length){
+  const [r,d]=queue.shift();
+  if(r===demonRoom)return d;
+  for(const [dx,dz] of [[0,-STEP],[0,STEP],[-STEP,0],[STEP,0]]){
+   const next=roomMap.get(getRoomKey(r.x+dx,r.z+dz));
+   if(next&&!visited.has(next.name)){visited.add(next.name);queue.push([next,d+1]);}
   }
  }
- if(d.type==="keypad")openKeypad();
- if(d.type==="door"){
-  if(doorUnlocked()){say("The front door unlocks. You're free.");gameWon();}
-  else say("The door needs all four locks and the access code.");
- }
+ return 99;
 }
-function gameWon(){
- paused=true;document.exitPointerLock?.();
- const p=document.getElementById("pause");
- p.style.display="flex";p.querySelector("h1").textContent="YOU ESCAPED";
- p.querySelector("p").textContent="You made it out of the mansion.";
+
+/* -------------------------------------------------------
+   POWER OUTAGES
+------------------------------------------------------- */
+
+let blackout=false,outageTimer=null,outageEndTimer=null;
+function setBlackout(state){
+ blackout=state;
+ for(const r of rooms){
+  for(const item of r.baseLights){
+   item.light.intensity=state?0:item.intensity;
+  }
+ }
+ // Soft emergency ambience remains during outages.
+ scene.fog.color.set(state?0x080710:0x171521);
+ scene.background.set(state?0x080710:0x171521);
+ say(state?"The electricity has cut out...":"The power has returned.");
+}
+function scheduleOutage(){
+ clearTimeout(outageTimer);clearTimeout(outageEndTimer);
+ outageTimer=setTimeout(()=>{
+  if(!gameStarted){scheduleOutage();return;}
+  setBlackout(true);
+  // Brief outages, with a varied automatic restoration time.
+  const duration=15000+Math.random()*30000;
+  outageEndTimer=setTimeout(()=>{
+   setBlackout(false);scheduleOutage();
+  },duration);
+ },45000+Math.random()*65000);
+}
+
+/* -------------------------------------------------------
+   INTERACTION SYSTEM
+------------------------------------------------------- */
+
+const raycaster=new THREE.Raycaster();
+const screenCenter=new THREE.Vector2(0,0);
+let currentTarget=null;
+let holdingE=false,holdStarted=0,holdDuration=0;
+const prompt=$("prompt");
+
+function showMessage(text){
+ $("message").textContent=text;
+ $("message").style.display="block";
+ clearTimeout(showMessage.timer);
+ showMessage.timer=setTimeout(()=>$("message").style.display="none",2600);
+}
+function showCodePanel(){
+ $("codebox").style.display="flex";
+ $("codeInput").value="";
+ $("codefeedback").textContent="";
+ document.exitPointerLock?.();
+}
+function closeCodePanel(){
+ $("codebox").style.display="none";
 }
 function updateTarget(){
- raycaster.setFromCamera(center,camera);
+ raycaster.setFromCamera(screenCenter,camera);
  const hits=raycaster.intersectObjects(interactables,false);
- nearObject=null;
- for(const h of hits){
-  if(h.distance<3.2){nearObject=h.object;break;}
+ currentTarget=null;
+ for(const hit of hits){
+  if(hit.distance<3.3){currentTarget=hit.object;break;}
  }
- if(nearObject){
-  const d=nearObject.userData.interaction;
-  let t="HOLD E — INTERACT";
-  if(d.type==="key")t="HOLD E — PICK UP KEY";
-  if(d.type==="note")t="HOLD E — READ NOTE";
-  if(d.type==="wardrobe")t=hidden?"HOLD E — LEAVE WARDROBE":"HOLD E — HIDE";
-  if(d.type==="keypad")t="HOLD E — ENTER ACCESS CODE";
-  if(d.type==="door")t=doorUnlocked()?"HOLD E — OPEN FRONT DOOR":"HOLD E — CHECK FRONT DOOR";
-  prompt.textContent=t;prompt.style.display="block";
- }else prompt.style.display="none";
+ if(!currentTarget){prompt.style.display="none";return;}
+ const data=currentTarget.userData.interaction;
+ let text="HOLD E — INTERACT";
+ if(data.type==="objectiveContainer")text="HOLD E — SEARCH";
+ if(data.type==="noteContainer")text="HOLD E — SEARCH";
+ if(data.type==="search")text="HOLD E — SEARCH "+data.name.toUpperCase();
+ if(data.type==="wardrobe")text=hidden?"HOLD E — LEAVE WARDROBE":"HOLD E — HIDE IN WARDROBE";
+ if(data.type==="keypad")text="HOLD E — ENTER ACCESS CODE";
+ if(data.type==="frontDoor"){
+  if(locksOpen<4&&keysFound>locksOpen)text="HOLD E — INSERT KEY & OPEN ONE LOCK";
+  else if(locksOpen<4)text="LOCKED — FIND A KEY";
+  else if(!codeEntered)text="FOUR LOCKS OPEN — ENTER THE CODE";
+  else text="HOLD E — OPEN FRONT DOOR";
+ }
+ if(data.type==="heart")text="HOLD E — COLLECT EXTRA LIFE";
+ prompt.textContent=text;prompt.style.display="block";
 }
-function updateHold(){
- if(holding&&performance.now()-holdStart>650){
-  holding=false;
-  if(nearObject)interact(nearObject);
+function interact(object){
+ if(!object)return;
+ const d=object.userData.interaction;
+ if(!d)return;
+
+ if(d.type==="objectiveContainer"){
+  const item=hiddenKeys.find(k=>k.container===object);
+  if(item&&!item.found&&!item.revealed){
+   item.revealed=true;item.mesh.visible=true;
+   showMessage("You found something hidden. Look carefully.");
+  }else if(item&&item.revealed){
+   item.found=true;keysFound++;scene.remove(item.mesh);
+   $("keysFound").textContent=keysFound+"/4";
+   showMessage("Key collected. "+keysFound+" of 4.");
+  }else showMessage("Nothing else inside.");
  }
+ if(d.type==="noteContainer"){
+  if(!hiddenNote.revealed){
+   hiddenNote.revealed=true;hiddenNote.mesh.visible=true;
+   addInteraction(hiddenNote.mesh,{type:"note"});
+   showMessage("There's a folded note inside.");
+  }else showMessage("The note is already open.");
+ }
+ if(d.type==="note"){
+  codeFound=true;showMessage("The access code is "+codeValue);
+ }
+ if(d.type==="search"){
+  showMessage("You search the "+d.name+".");
+ }
+ if(d.type==="wardrobe"){
+  if(!hidden){
+   hidden=true;hideObject=object;
+   camera.position.set(object.position.x,1.45,object.position.z+.35);
+   showMessage("You are hidden. Hold E to leave.");
+  }else{
+   hidden=false;hideObject=null;
+   camera.position.y=1.7;
+   showMessage("You leave the wardrobe.");
+  }
+ }
+ if(d.type==="keypad")showCodePanel();
+ if(d.type==="frontDoor"){
+  if(locksOpen<4&&keysFound>locksOpen){
+   locksOpen++;
+   $("locksOpen").textContent=locksOpen+"/4";
+   const lock=lockMeshes[locksOpen-1];
+   lock.material=mats.black;
+   lock.scale.set(.12,.12,.12);
+   showMessage("Lock "+locksOpen+" of 4 opened.");
+  }else if(locksOpen<4){
+   showMessage("You need another key for the next lock.");
+  }else if(!codeEntered){
+   showMessage("The four locks are open. Enter the access code.");
+  }else{
+   winGame();
+  }
+ }
+ if(d.type==="heart"&&!extraLife){
+  extraLife=true;lives++;
+  $("lives").textContent=lives;
+  scene.remove(heartObject);
+  showMessage("Extra life collected.");
+ }
+}
+
+/* -------------------------------------------------------
+   CODE AND ESCAPE LOGIC
+------------------------------------------------------- */
+
+codeValue=String(1000+Math.floor(Math.random()*9000));
+$("submitCode").addEventListener("click",()=>{
+ const value=$("codeInput").value.trim();
+ if(value===codeValue){
+  codeEntered=true;
+  $("codefeedback").textContent="ACCESS CODE ACCEPTED";
+  showMessage("Code accepted. The four locks still need to be opened.");
+  setTimeout(closeCodePanel,850);
+ }else $("codefeedback").textContent="INCORRECT CODE";
+});
+$("cancelCode").addEventListener("click",closeCodePanel);
+$("codeInput").addEventListener("input",e=>e.target.value=e.target.value.replace(/\D/g,"").slice(0,4));
+function winGame(){
+ gameStarted=false;paused=true;
+ document.exitPointerLock?.();
+ $("winScreen").style.display="flex";
+}
+function loseLife(){
+ lives--;
+ $("lives").textContent=lives;
+ if(lives<=0){
+  gameStarted=false;document.exitPointerLock?.();
+  $("caughtScreen").style.display="flex";
+ }else{
+  camera.position.set(0,1.7,-2.3);hidden=false;
+  showMessage("You escaped. Find somewhere safe.");
+ }
+}
+
+/* -------------------------------------------------------
+   MOVEMENT AND COLLISION
+------------------------------------------------------- */
+
+const down={};
+const PLAYER_RADIUS=.35;
+function canMoveTo(x,z){
+ // Keep the player inside the mansion footprint.
+ if(x<-16.2||x>16.2||z<-16.2||z>16.2)return false;
+ // Collision against wall/furniture meshes.
+ const p=new THREE.Vector3(x,1,z);
+ for(const mesh of colliders){
+  if(mesh===frontDoor)continue;
+  const b=new THREE.Box3().setFromObject(mesh);
+  b.expandByScalar(-.04);
+  if(p.x+PLAYER_RADIUS>b.min.x&&p.x-PLAYER_RADIUS<b.max.x&&
+     p.y+.5>b.min.y&&p.y-.5<b.max.y&&
+     p.z+PLAYER_RADIUS>b.min.z&&p.z-PLAYER_RADIUS<b.max.z){
+   return false;
+  }
+ }
+ return true;
 }
 function movePlayer(dt){
  if(hidden)return;
- const speed=(keysDown.ShiftLeft?5.3:3.1)*dt;
+ const speed=(down.ShiftLeft||down.ShiftRight?5.3:3.1)*dt;
  const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
  const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
  const move=new THREE.Vector3();
- if(keysDown.KeyW||keysDown.ArrowUp)move.add(forward);
- if(keysDown.KeyS||keysDown.ArrowDown)move.sub(forward);
- if(keysDown.KeyD||keysDown.ArrowRight)move.add(right);
- if(keysDown.KeyA||keysDown.ArrowLeft)move.sub(right);
+ if(down.KeyW||down.ArrowUp)move.add(forward);
+ if(down.KeyS||down.ArrowDown)move.sub(forward);
+ if(down.KeyD||down.ArrowRight)move.add(right);
+ if(down.KeyA||down.ArrowLeft)move.sub(right);
  if(move.lengthSq()>0){
   move.normalize().multiplyScalar(speed);
-  const next=camera.position.clone().add(move);
-  // Simple wall boundary collision
-  next.x=THREE.MathUtils.clamp(next.x,-15.5,15.5);
-  next.z=THREE.MathUtils.clamp(next.z,-15.5,15.5);
-  camera.position.x=next.x;camera.position.z=next.z;
+  const nx=camera.position.x+move.x;
+  const nz=camera.position.z+move.z;
+  if(canMoveTo(nx,camera.position.z))camera.position.x=nx;
+  if(canMoveTo(camera.position.x,nz))camera.position.z=nz;
  }
-}
-function updateDemon(dt){
- if(!demonActive||hidden||isSafe())return;
- const distance=demon.position.distanceTo(new THREE.Vector3(camera.position.x,0,camera.position.z));
- const huntRange=difficulty==="easy"?5:difficulty==="hard"?19:13;
- if(distance<huntRange){
-  const dir=new THREE.Vector3(camera.position.x-demon.position.x,0,camera.position.z-demon.position.z).normalize();
-  demon.position.addScaledVector(dir,demonSpeed*dt);
-  demon.lookAt(camera.position.x,0,camera.position.z);
-  if(distance<1.3)loseLife();
- }
-}
-function loseLife(){
- lives--;document.getElementById("lives").textContent=lives;
- if(lives<=0){
-  gameStarted=false;document.exitPointerLock?.();
-  document.getElementById("gameover").style.display="flex";
- }else{
-  camera.position.set(0,1.7,2);
-  say("You escaped. Be careful.");
- }
-}
-function updateHUD(){
- document.getElementById("flashstatus").textContent=flashlightEquipped?(flashlightOn?"ON":"OFF"):"UNEQUIPPED";
- document.getElementById("status").textContent=isSafe()?"SAFE ROOM":"SEARCH THE MANSION";
- document.getElementById("danger").style.borderWidth=demon.position.distanceTo(new THREE.Vector3(camera.position.x,0,camera.position.z))<8?"18px":"0";
 }
 
-// Input
-addEventListener("keydown",e=>{
- keysDown[e.code]=true;
- if(e.code==="KeyF"){
-  if(!flashlightEquipped){flashlightEquipped=true;flashlightOn=true;}
-  else flashlightOn=!flashlightOn;
-  flashlight.intensity=flashlightOn?4.5:0;
+/* -------------------------------------------------------
+   DEMON AI
+------------------------------------------------------- */
+
+let demonActive=true;
+let demonSpeed=1.1;
+let lastDemonAttack=0;
+function updateDemon(dt){
+ if(!demonActive||selectedMode==="explore"||hidden||isSafe())return;
+ const distance=Math.hypot(demon.position.x-camera.position.x,demon.position.z-camera.position.z);
+ const roomDistance=roomDistanceToDemon();
+ const maxDistance=selectedMode==="easy"?6:selectedMode==="hard"?20:14;
+ if(roomDistance>maxDistance)return;
+
+ // The Demon follows the player when he is within hunting range.
+ const target=new THREE.Vector3(camera.position.x,0,camera.position.z);
+ const direction=target.clone().sub(demon.position);direction.y=0;
+ if(direction.lengthSq()>.01){
+  direction.normalize();
+  const speed=demonSpeed*(selectedMode==="hard"?1.35:selectedMode==="easy"?.65:1);
+  demon.position.addScaledVector(direction,speed*dt);
+  demon.lookAt(camera.position.x,1,camera.position.z);
  }
- if(e.code==="KeyE"&&!holding){holding=true;holdStart=performance.now();}
- if(e.code==="Escape"&&gameStarted&&!document.getElementById("codebox").style.display.includes("flex")){
-  if(!paused){paused=true;document.getElementById("pause").style.display="flex";document.exitPointerLock?.();}
+ // Simple walk animation.
+ const t=performance.now()*.009;
+ arms[0].rotation.x=Math.sin(t)*.22;
+ arms[1].rotation.x=-Math.sin(t)*.22;
+ if(distance<1.4&&performance.now()-lastDemonAttack>1800){
+  lastDemonAttack=performance.now();loseLife();
+ }
+}
+function updateDemonAudio(){
+ if(selectedMode==="explore"){setThreatMusic(0);return;}
+ const roomsAway=roomDistanceToDemon();
+ let intensity=0;
+ if(roomsAway<=5){
+  intensity=THREE.MathUtils.clamp((5-roomsAway+1)/5,0,1);
+ }
+ setThreatMusic(intensity);
+}
+
+/* -------------------------------------------------------
+   FLASHLIGHT
+------------------------------------------------------- */
+
+function toggleFlashlight(){
+ if(!flashlightEquipped){
+  flashlightEquipped=true;flashlightOn=true;
+  showMessage("Flashlight equipped.");
+ }else{
+  flashlightOn=!flashlightOn;
+  showMessage(flashlightOn?"Flashlight switched on.":"Flashlight switched off.");
+ }
+ flashlight.intensity=flashlightOn?5.5:0;
+ flashlightGlow.intensity=flashlightOn?.5:0;
+}
+function updateFlashlight(){
+ flashlight.intensity=flashlightEquipped&&flashlightOn?5.5:0;
+ flashlightGlow.intensity=flashlightEquipped&&flashlightOn?.55:0;
+}
+
+/* -------------------------------------------------------
+   INPUT
+------------------------------------------------------- */
+
+function startHold(){
+ if(holdingE)return;
+ holdingE=true;holdStarted=performance.now();
+}
+function endHold(){
+ holdingE=false;
+}
+addEventListener("keydown",e=>{
+ down[e.code]=true;
+ if(e.code==="KeyE"&&!e.repeat)startHold();
+ if(e.code==="KeyF"&&!e.repeat&&gameStarted)toggleFlashlight();
+ if(e.code==="Escape"&&gameStarted){
+  if($("codebox").style.display==="flex"){closeCodePanel();return;}
+  paused=!paused;
+  $("pauseScreen").style.display=paused?"flex":"none";
+  if(paused)document.exitPointerLock?.();
+  else renderer.domElement.requestPointerLock?.();
  }
 });
 addEventListener("keyup",e=>{
- keysDown[e.code]=false;
- if(e.code==="KeyE")holding=false;
+ down[e.code]=false;
+ if(e.code==="KeyE")endHold();
 });
 renderer.domElement.addEventListener("click",()=>{
  if(gameStarted&&!paused&&!hidden)renderer.domElement.requestPointerLock?.();
@@ -452,40 +1033,148 @@ document.addEventListener("mousemove",e=>{
   yaw-=e.movementX*.002;
   pitch-=e.movementY*.002;
   pitch=THREE.MathUtils.clamp(pitch,-1.35,1.35);
-  camera.rotation.order="YXZ";camera.rotation.set(pitch,yaw,0);
+  camera.rotation.set(pitch,yaw,0);
  }
 });
-function moveMobile(dir){
- const map={forward:"KeyW",back:"KeyS",left:"KeyA",right:"KeyD"};
- keysDown[map[dir]]=true;setTimeout(()=>keysDown[map[dir]]=false,220);
-}
-window.moveMobile=moveMobile;
-window.startGame=startGame;window.resumeGame=resumeGame;
-window.submitCode=submitCode;window.closeCode=closeCode;
+$("resumeButton").addEventListener("click",()=>{
+ paused=false;$("pauseScreen").style.display="none";
+ renderer.domElement.requestPointerLock?.();
+});
+$("restartButton").addEventListener("click",()=>location.reload());
 
+document.querySelectorAll("[data-mode]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  selectedMode=button.dataset.mode;
+  document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("selected",b===button));
+ });
+});
+$("startButton").addEventListener("click",()=>{
+ startAudio();
+ if(audioContext?.state==="suspended")audioContext.resume();
+ beginGame();
+});
+
+/* Mobile directional controls */
+document.querySelectorAll("[data-move]").forEach(button=>{
+ const map={forward:"KeyW",back:"KeyS",left:"KeyA",right:"KeyD"};
+ const code=map[button.dataset.move];
+ button.addEventListener("pointerdown",e=>{e.preventDefault();down[code]=true;});
+ button.addEventListener("pointerup",()=>down[code]=false);
+ button.addEventListener("pointerleave",()=>down[code]=false);
+});
+
+/* -------------------------------------------------------
+   LOADING SEQUENCE
+------------------------------------------------------- */
+
+async function nextFrame(){return new Promise(resolve=>requestAnimationFrame(resolve))}
+async function runLoading(){
+ $("menu").style.display="none";
+ $("loading").style.display="flex";
+ const stages=[
+  ["Loading mansion architecture...",18],
+  ["Preparing room lighting...",34],
+  ["Placing furniture and details...",51],
+  ["Hiding keys and access code...",68],
+  ["Preparing the Demon...",82],
+  ["Initialising audio and controls...",94],
+  ["Finalising your arrival...",100]
+ ];
+ for(const [message,percent] of stages){
+  $("loadingStatus").textContent=message;
+  $("loadingBar").style.width=percent+"%";
+  $("loadingPercent").textContent=percent+"%";
+  await nextFrame();
+  await new Promise(resolve=>setTimeout(resolve,180));
+ }
+ await new Promise(resolve=>setTimeout(resolve,250));
+ $("loading").style.display="none";
+}
+async function beginGame(){
+ await runLoading();
+ $("hud").style.display="block";
+ gameStarted=true;paused=false;
+ demonActive=selectedMode!=="explore";
+ demon.position.copy(demon.userData.home);
+ if(selectedMode==="explore"){
+  showMessage("Explore mode: the Demon is inactive. Take your time.");
+ }else{
+  showMessage("The front door is locked. Find the keys and code.");
+ }
+ scheduleOutage();
+ renderer.domElement.requestPointerLock?.();
+}
+
+/* -------------------------------------------------------
+   INTRO ANIMATION
+------------------------------------------------------- */
+
+setTimeout(()=>{
+ $("intro").classList.add("intro-active");
+},150);
+setTimeout(()=>{
+ $("intro").style.transition="opacity 1s";
+ $("intro").style.opacity="0";
+ setTimeout(()=>{
+  $("intro").style.display="none";
+  $("menu").style.display="flex";
+ },1000);
+},4300);
+
+/* -------------------------------------------------------
+   GAME LOOP
+------------------------------------------------------- */
+
+let audioUpdateTimer=0;
+function updateHold(){
+ if(!holdingE||!currentTarget)return;
+ holdDuration=performance.now()-holdStarted;
+ if(holdDuration>=850){
+  holdingE=false;
+  interact(currentTarget);
+ }
+}
+function updateHUD(){
+ const r=getCurrentRoom();
+ $("roomStatus").textContent=isSafe()?"SAFE LOCATION":r?r.name:"MANSION";
+ $("flashState").textContent=!flashlightEquipped?"UNEQUIPPED":flashlightOn?"ON":"OFF";
+ // Subtle purple vignette only when the Demon is very close.
+ if(selectedMode!=="explore"&&demonActive){
+  const d=Math.hypot(demon.position.x-camera.position.x,demon.position.z-camera.position.z);
+  $("vignette").style.opacity=d<7?String((7-d)/7*.55):"0";
+ }else $("vignette").style.opacity="0";
+}
 function animate(){
  requestAnimationFrame(animate);
  const dt=Math.min(clock.getDelta(),.04);
  if(gameStarted&&!paused){
-  movePlayer(dt);updateTarget();updateHold();updateDemon(dt);updateHUD();
+  movePlayer(dt);
+  updateTarget();
+  updateHold();
+  updateDemon(dt);
+  updateFlashlight();
+  updateHUD();
+  audioUpdateTimer+=dt;
+  if(audioUpdateTimer>.5){audioUpdateTimer=0;updateDemonAudio();}
+  if(heartPlaced&&!extraLife){
+   heartObject.rotation.y+=dt*.8;
+   heartObject.position.y=.9+Math.sin(performance.now()*.002)*.12;
+  }
  }
- flashlight.intensity=flashlightEquipped&&flashlightOn?4.5:0;
  renderer.render(scene,camera);
 }
 animate();
 
-addEventListener("resize",()=>{
- camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
- renderer.setSize(innerWidth,innerHeight);
-});
+/* -------------------------------------------------------
+   RESIZE
+------------------------------------------------------- */
 
-setTimeout(()=>{
- document.getElementById("intro").style.opacity="0";
- setTimeout(()=>{
-  document.getElementById("intro").style.display="none";
-  document.getElementById("menu").style.display="flex";
- },900);
-},2600);
+addEventListener("resize",()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+});
 </script>
 </body>
 </html>
